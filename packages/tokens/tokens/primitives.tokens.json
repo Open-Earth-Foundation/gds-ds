@@ -1,209 +1,196 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
-  "$description": "GDS tier 1: raw values. The only file a brand replaces. v0.1 placeholders: Radix Colors scales (MIT) for ramps, Okabe-Ito for data categorical. Nothing here carries brand meaning.",
+  "$description": "GDS tier 1: raw values. Colours and typeface are the GCoM Digital Service brand (guideline by Parallel, 2026/7); scales for space, size, radius, elevation and motion are GDS's own, which the brand does not state.",
   "color": {
     "$type": "color",
+    "$description": "GCoM Digital Service brand colours, exactly as in the guideline (Parallel, 2026/7, pp. 2-4): ten hues of 11 steps, 1 lightest to 11 darkest, and the neutral family under the brand's own names. No modes: light and dark roles pick different steps of the same ramps.",
+    "white": { "$description": "Surface colour.", "1": { "$value": "#ffffff" } },
     "neutral": {
-      "light": {
-        "1": { "$value": "#fcfcfc", "$description": "App background" },
-        "2": { "$value": "#f9f9f9", "$description": "Subtle background" },
-        "3": { "$value": "#f0f0f0", "$description": "Component background, rest" },
-        "4": { "$value": "#e8e8e8", "$description": "Component background, hover" },
-        "5": { "$value": "#e0e0e0", "$description": "Component background, active" },
-        "6": { "$value": "#d9d9d9", "$description": "Border, subtle" },
-        "7": { "$value": "#cecece", "$description": "Border, default" },
-        "8": { "$value": "#bbbbbb", "$description": "Border, strong" },
-        "9": { "$value": "#8d8d8d", "$description": "Solid fill, rest" },
-        "10": { "$value": "#838383", "$description": "Solid fill, hover" },
-        "11": { "$value": "#646464", "$description": "Text, low contrast" },
-        "12": { "$value": "#202020", "$description": "Text, high contrast" }
-      },
-      "dark": {
-        "1": { "$value": "#111111" },
-        "2": { "$value": "#191919" },
-        "3": { "$value": "#222222" },
-        "4": { "$value": "#2a2a2a" },
-        "5": { "$value": "#313131" },
-        "6": { "$value": "#3a3a3a" },
-        "7": { "$value": "#484848" },
-        "8": { "$value": "#606060" },
-        "9": { "$value": "#6e6e6e" },
-        "10": { "$value": "#7b7b7b" },
-        "11": { "$value": "#b4b4b4" },
-        "12": { "$value": "#eeeeee" }
-      }
+      "$description": "Neutral 1 is the page background of the brand; Neutral 2 the next step down.",
+      "1": { "$value": "#f7f5f2" },
+      "2": { "$value": "#dcdad7" }
+    },
+    "grey": {
+      "$description": "Neutral scale between Neutral 2 and Black 1, lightest first.",
+      "1": { "$value": "#c0bfbc" },
+      "2": { "$value": "#a5a3a1" },
+      "3": { "$value": "#898886" },
+      "4": { "$value": "#6e6d6c" },
+      "5": { "$value": "#525251" },
+      "6": { "$value": "#373636" }
+    },
+    "black": {
+      "$description": "Black 1 is the soft black; Black 2 is pure black.",
+      "1": { "$value": "#1b1b1b" },
+      "2": { "$value": "#000000" }
+    },
+    "navy": {
+      "$description": "Core brand colour. Brand hue at step 7.",
+      "1": { "$value": "#eeeff3" },
+      "2": { "$value": "#dce0e8" },
+      "3": { "$value": "#b9c1d0" },
+      "4": { "$value": "#96a2b9" },
+      "5": { "$value": "#627396" },
+      "6": { "$value": "#2d4573" },
+      "7": { "$value": "#1c3567", "$description": "Brand hue" },
+      "8": { "$value": "#16294f" },
+      "9": { "$value": "#0f1d37" },
+      "10": { "$value": "#0b1428" },
+      "11": { "$value": "#040810" }
     },
     "blue": {
-      "$description": "Functional hue: info status, focus ring, links. Placeholder until the brand defines its accent.",
-      "light": {
-        "1": { "$value": "#fbfdff" },
-        "2": { "$value": "#f4faff" },
-        "3": { "$value": "#e6f4fe" },
-        "4": { "$value": "#d5efff" },
-        "5": { "$value": "#c2e5ff" },
-        "6": { "$value": "#acd8fc" },
-        "7": { "$value": "#8ec8f6" },
-        "8": { "$value": "#5eb1ef" },
-        "9": { "$value": "#0090ff" },
-        "10": { "$value": "#0588f0" },
-        "11": { "$value": "#0d74ce" },
-        "12": { "$value": "#113264" }
-      },
-      "dark": {
-        "1": { "$value": "#0d1520" },
-        "2": { "$value": "#111927" },
-        "3": { "$value": "#0d2847" },
-        "4": { "$value": "#003362" },
-        "5": { "$value": "#004074" },
-        "6": { "$value": "#104d87" },
-        "7": { "$value": "#205d9e" },
-        "8": { "$value": "#2870bd" },
-        "9": { "$value": "#0090ff" },
-        "10": { "$value": "#3b9eff" },
-        "11": { "$value": "#70b8ff" },
-        "12": { "$value": "#c2e6ff" }
-      }
+      "$description": "Core brand colour. Brand hue at step 7.",
+      "1": { "$value": "#ebf6fa" },
+      "2": { "$value": "#d8edf5" },
+      "3": { "$value": "#b1dceb" },
+      "4": { "$value": "#76c1dc" },
+      "5": { "$value": "#4eafd2" },
+      "6": { "$value": "#1495c3" },
+      "7": { "$value": "#008cbe", "$description": "Brand hue" },
+      "8": { "$value": "#0076a1" },
+      "9": { "$value": "#006184" },
+      "10": { "$value": "#004b66" },
+      "11": { "$value": "#003649" }
     },
     "green": {
-      "$description": "Functional hue: good status.",
-      "light": {
-        "1": { "$value": "#fbfefc" },
-        "2": { "$value": "#f4fbf6" },
-        "3": { "$value": "#e6f6eb" },
-        "4": { "$value": "#d6f1df" },
-        "5": { "$value": "#c4e8d1" },
-        "6": { "$value": "#adddc0" },
-        "7": { "$value": "#8eceaa" },
-        "8": { "$value": "#5bb98b" },
-        "9": { "$value": "#30a46c" },
-        "10": { "$value": "#2b9a66" },
-        "11": { "$value": "#1e7a51" },
-        "12": { "$value": "#193b2d" }
-      },
-      "dark": {
-        "1": { "$value": "#0e1512" },
-        "2": { "$value": "#121b17" },
-        "3": { "$value": "#132d21" },
-        "4": { "$value": "#113b29" },
-        "5": { "$value": "#174933" },
-        "6": { "$value": "#20573e" },
-        "7": { "$value": "#28684a" },
-        "8": { "$value": "#2f7c57" },
-        "9": { "$value": "#30a46c" },
-        "10": { "$value": "#33b074" },
-        "11": { "$value": "#3dd68c" },
-        "12": { "$value": "#b1f1cb" }
-      }
+      "$description": "Core brand colour. Brand hue at step 6.",
+      "1": { "$value": "#ecf6f0" },
+      "2": { "$value": "#d8ede2" },
+      "3": { "$value": "#b1dac5" },
+      "4": { "$value": "#77bf99" },
+      "5": { "$value": "#2a9a5f" },
+      "6": { "$value": "#038842", "$description": "Brand hue" },
+      "7": { "$value": "#037338" },
+      "8": { "$value": "#024924" },
+      "9": { "$value": "#013419" },
+      "10": { "$value": "#011f0f" },
+      "11": { "$value": "#00150a" }
     },
-    "amber": {
-      "$description": "Functional hue: warning status.",
-      "light": {
-        "1": { "$value": "#fefdfb" },
-        "2": { "$value": "#fefbe9" },
-        "3": { "$value": "#fff7c2" },
-        "4": { "$value": "#ffee9c" },
-        "5": { "$value": "#fbe577" },
-        "6": { "$value": "#f3d673" },
-        "7": { "$value": "#e9c162" },
-        "8": { "$value": "#e2a336" },
-        "9": {
-          "$value": "#d97706",
-          "$description": "Darker than Radix amber 9 so a solid warning fill meets 3:1 on light surfaces"
-        },
-        "10": { "$value": "#b45309" },
-        "11": { "$value": "#9a5a00" },
-        "12": { "$value": "#4f3422" }
-      },
-      "dark": {
-        "1": { "$value": "#16120c" },
-        "2": { "$value": "#1d180f" },
-        "3": { "$value": "#302008" },
-        "4": { "$value": "#3f2700" },
-        "5": { "$value": "#4d3000" },
-        "6": { "$value": "#5c3d05" },
-        "7": { "$value": "#714f19" },
-        "8": { "$value": "#8f6424" },
-        "9": { "$value": "#ffc53d" },
-        "10": { "$value": "#ffd60a" },
-        "11": { "$value": "#ffca16" },
-        "12": { "$value": "#ffe7b3" }
-      }
+    "lime": {
+      "$description": "Core brand colour. Brand hue at step 6.",
+      "1": { "$value": "#ebf2db" },
+      "2": { "$value": "#c4d892" },
+      "3": { "$value": "#b0ca6d" },
+      "4": { "$value": "#9cbd49" },
+      "5": { "$value": "#89b024" },
+      "6": { "$value": "#75a300", "$description": "Brand hue" },
+      "7": { "$value": "#648c00" },
+      "8": { "$value": "#547400" },
+      "9": { "$value": "#435d00" },
+      "10": { "$value": "#324600" },
+      "11": { "$value": "#212f00" }
+    },
+    "yellow": {
+      "$description": "Action and status colour. Brand hue at step 6.",
+      "1": { "$value": "#fffcec" },
+      "2": { "$value": "#fef5c6" },
+      "3": { "$value": "#fdeea0" },
+      "4": { "$value": "#fce153" },
+      "5": { "$value": "#fbda2d" },
+      "6": { "$value": "#fad307", "$description": "Brand hue" },
+      "7": { "$value": "#e7c306" },
+      "8": { "$value": "#c0a205" },
+      "9": { "$value": "#9a8204" },
+      "10": { "$value": "#736103" },
+      "11": { "$value": "#4d4102" }
     },
     "red": {
-      "$description": "Functional hue: critical status, destructive actions.",
-      "light": {
-        "1": { "$value": "#fffcfc" },
-        "2": { "$value": "#fff7f7" },
-        "3": { "$value": "#feebec" },
-        "4": { "$value": "#ffdbdc" },
-        "5": { "$value": "#ffcdce" },
-        "6": { "$value": "#fdbdbe" },
-        "7": { "$value": "#f4a9aa" },
-        "8": { "$value": "#eb8e90" },
-        "9": { "$value": "#e5484d" },
-        "10": { "$value": "#dc3e42" },
-        "11": { "$value": "#ce2c31" },
-        "12": { "$value": "#641723" }
-      },
-      "dark": {
-        "1": { "$value": "#191111" },
-        "2": { "$value": "#201314" },
-        "3": { "$value": "#3b1219" },
-        "4": { "$value": "#500f1c" },
-        "5": { "$value": "#611623" },
-        "6": { "$value": "#72232d" },
-        "7": { "$value": "#8c333a" },
-        "8": { "$value": "#b54548" },
-        "9": { "$value": "#e5484d" },
-        "10": { "$value": "#ec5d5e" },
-        "11": { "$value": "#ff9592" },
-        "12": { "$value": "#ffd1d9" }
-      }
+      "$description": "Action and status colour. Brand hue at step 7.",
+      "1": { "$value": "#fceeee" },
+      "2": { "$value": "#f6cdcc" },
+      "3": { "$value": "#f0aca9" },
+      "4": { "$value": "#ea8b87" },
+      "5": { "$value": "#e46a65" },
+      "6": { "$value": "#de4942" },
+      "7": { "$value": "#d82820", "$description": "Brand hue" },
+      "8": { "$value": "#b7221b" },
+      "9": { "$value": "#961c16" },
+      "10": { "$value": "#741611" },
+      "11": { "$value": "#530f0c" }
     },
-    "categorical": {
-      "$description": "Chart colors, not a ramp. Categorical set is Okabe-Ito, color-vision safe; the same eight serve both modes in v0.1.",
-      "1": { "$value": "#0072b2" },
-      "2": { "$value": "#e69f00" },
-      "3": { "$value": "#009e73" },
-      "4": { "$value": "#cc79a7" },
-      "5": { "$value": "#56b4e9" },
-      "6": { "$value": "#d55e00" },
-      "7": { "$value": "#f0e442" },
-      "8": { "$value": "#999999" }
+    "purple": {
+      "$description": "Secondary colour, charts first. Brand hue at step 6.",
+      "1": { "$value": "#f0e5fa" },
+      "2": { "$value": "#e1ccf5" },
+      "3": { "$value": "#d2b2f0" },
+      "4": { "$value": "#c398ec" },
+      "5": { "$value": "#a565e2" },
+      "6": { "$value": "#964bdd", "$description": "Brand hue" },
+      "7": { "$value": "#8140bd" },
+      "8": { "$value": "#6b369e" },
+      "9": { "$value": "#562b7e" },
+      "10": { "$value": "#40205f" },
+      "11": { "$value": "#2b153f" }
     },
-    "sequential": {
-      "1": { "$value": "#e6f4fe" },
-      "2": { "$value": "#acd8fc" },
-      "3": { "$value": "#5eb1ef" },
-      "4": { "$value": "#0d74ce" },
-      "5": { "$value": "#113264" }
+    "orange": {
+      "$description": "Secondary colour for charts. Brand hue at step 7.",
+      "1": { "$value": "#fff5eb" },
+      "2": { "$value": "#ffe0c4" },
+      "3": { "$value": "#fecc9d" },
+      "4": { "$value": "#feb776" },
+      "5": { "$value": "#fea34e" },
+      "6": { "$value": "#fd8e27" },
+      "7": { "$value": "#fd7a00", "$description": "Brand hue" },
+      "8": { "$value": "#ea7100" },
+      "9": { "$value": "#d66700" },
+      "10": { "$value": "#9c4b00" },
+      "11": { "$value": "#753800" }
     },
-    "diverging": {
-      "negative": { "$value": "#ce2c31" },
-      "neutral": { "$value": "#e8e8e8" },
-      "positive": { "$value": "#0d74ce" }
+    "pink": {
+      "$description": "Secondary colour for charts. Brand hue at step 7.",
+      "1": { "$value": "#fbdbeb" },
+      "2": { "$value": "#f8b6d7" },
+      "3": { "$value": "#f492c3" },
+      "4": { "$value": "#f16daf" },
+      "5": { "$value": "#ed499b" },
+      "6": { "$value": "#ea2487" },
+      "7": { "$value": "#e60073", "$description": "Brand hue" },
+      "8": { "$value": "#c50063" },
+      "9": { "$value": "#a40052" },
+      "10": { "$value": "#630031" },
+      "11": { "$value": "#420021" }
+    },
+    "ultramarine": {
+      "$description": "Secondary colour for charts. Brand hue at step 7.",
+      "1": { "$value": "#e3e5ff" },
+      "2": { "$value": "#c7cafe" },
+      "3": { "$value": "#abb0fe" },
+      "4": { "$value": "#8e96fe" },
+      "5": { "$value": "#727cfe" },
+      "6": { "$value": "#5661fd" },
+      "7": { "$value": "#3a47fd", "$description": "Brand hue" },
+      "8": { "$value": "#323dd9" },
+      "9": { "$value": "#212991" },
+      "10": { "$value": "#191e6c" },
+      "11": { "$value": "#111448" }
     },
     "alpha": {
-      "$description": "Overlays and scrims.",
-      "black": {
-        "40": { "$value": "#00000066" },
-        "60": { "$value": "#00000099" }
-      },
-      "white": {
-        "40": { "$value": "#ffffff66" }
-      }
+      "$description": "Colours with transparency. Black and white are scrims. The hue entries are the brand's glow colour: a ramp step at 40% (opacity.glow), named hue-step.",
+      "black": { "40": { "$value": "#00000066" }, "60": { "$value": "#00000099" } },
+      "white": { "40": { "$value": "#ffffff66" } },
+      "navy-6": { "40": { "$value": "#2d457366" } },
+      "navy-7": { "40": { "$value": "#1c356766" } },
+      "blue-6": { "40": { "$value": "#1495c366" } },
+      "blue-7": { "40": { "$value": "#008cbe66" } },
+      "green-6": { "40": { "$value": "#03884266" } },
+      "lime-6": { "40": { "$value": "#75a30066" } },
+      "yellow-6": { "40": { "$value": "#fad30766" } },
+      "purple-6": { "40": { "$value": "#964bdd66" } },
+      "orange-7": { "40": { "$value": "#fd7a0066" } },
+      "pink-7": { "40": { "$value": "#e6007366" } },
+      "ultramarine-7": { "40": { "$value": "#3a47fd66" } }
     }
   },
   "font": {
     "family": {
       "$type": "fontFamily",
       "display": {
-        "$value": ["ui-sans-serif", "system-ui", "sans-serif"],
-        "$description": "Placeholder. Brand display face in December."
+        "$value": ["Instrument Sans", "ui-sans-serif", "system-ui", "sans-serif"],
+        "$description": "Brand face. Medium and SemiBold for titles and labels read at a glance."
       },
       "text": {
-        "$value": ["ui-sans-serif", "system-ui", "sans-serif"],
-        "$description": "Placeholder. Brand text face in December."
+        "$value": ["Instrument Sans", "ui-sans-serif", "system-ui", "sans-serif"],
+        "$description": "Brand face. Regular and Medium for bodies, legends and descriptions."
       },
       "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"] }
     },
@@ -235,10 +222,12 @@
       "relaxed": { "$value": 1.6 }
     },
     "letter-spacing": {
-      "$type": "dimension",
-      "tight": { "$value": { "value": -0.01, "unit": "rem" } },
-      "normal": { "$value": { "value": 0, "unit": "rem" } },
-      "wide": { "$value": { "value": 0.04, "unit": "rem" } }
+      "$type": "number",
+      "$description": "A multiple of the font size, written out as em. The guideline gives -1 for display and -0.5 for text without a unit; read as percent of the size, to be confirmed by Parallel.",
+      "tight": { "$value": -0.01, "$description": "Display" },
+      "snug": { "$value": -0.005, "$description": "Text" },
+      "normal": { "$value": 0 },
+      "wide": { "$value": 0.05, "$description": "Uppercase overlines" }
     }
   },
   "space": {
@@ -273,15 +262,16 @@
       "264": { "$value": { "value": 264, "unit": "px" } },
       "1440": { "$value": { "value": 1440, "unit": "px" } }
     },
-    "rem": {
-      "42": { "$value": { "value": 42, "unit": "rem" } }
-    }
+    "rem": { "42": { "$value": { "value": 42, "unit": "rem" } } }
   },
   "radius": {
     "$type": "dimension",
     "0": { "$value": { "value": 0, "unit": "px" } },
     "1": { "$value": { "value": 2, "unit": "px" } },
-    "2": { "$value": { "value": 4, "unit": "px" } },
+    "2": {
+      "$value": { "value": 6, "unit": "px" },
+      "$description": "The corner of every button, tab, badge, field and card. The guideline says 5px (p. 10); GDS uses 6px."
+    },
     "3": { "$value": { "value": 8, "unit": "px" } },
     "4": { "$value": { "value": 12, "unit": "px" } },
     "full": { "$value": { "value": 9999, "unit": "px" } }
@@ -295,7 +285,7 @@
   },
   "shadow": {
     "$type": "shadow",
-    "$description": "Elevation. Dark mode uses the same shadows at lower opacity via the alpha primitives.",
+    "$description": "Elevation (1 to 3) and the brand glow. Elevation is neutral and offset downwards; the glow is a colour from color.alpha with no offset, and its blur follows the size of the element.",
     "1": {
       "$value": {
         "color": "#00000014",
@@ -322,6 +312,71 @@
         "blur": { "value": 32, "unit": "px" },
         "spread": { "value": 0, "unit": "px" }
       }
+    },
+    "glow": {
+      "$type": "number",
+      "$description": "Blur of a glow as a multiple of the element's diameter. The guideline writes 15% and 100%, which is not a unit a browser has; these two values are measured from its own drawings.",
+      "node": {
+        "$value": 0.55,
+        "$description": "Data node: fill with glow means growth, scale or completion"
+      },
+      "halo": { "$value": 0.3, "$description": "Large background disc" }
+    }
+  },
+  "gradient": {
+    "$type": "gradient",
+    "$description": "Radial glows for backgrounds, core brand colours only (yellow first). Stops are step 6 of the hue fading to transparent; the guideline says opacity 100 to 0%, its drawings peak near 70% and ease out, and the stops follow the drawings. Use as radial-gradient(closest-side, <stops>).",
+    "glow": {
+      "yellow": {
+        "$value": [
+          { "color": "#fad307b2", "position": 0 },
+          { "color": "#fad30780", "position": 0.2 },
+          { "color": "#fad30753", "position": 0.4 },
+          { "color": "#fad3072d", "position": 0.6 },
+          { "color": "#fad30710", "position": 0.8 },
+          { "color": "#fad30700", "position": 1 }
+        ]
+      },
+      "blue": {
+        "$value": [
+          { "color": "#1495c3b2", "position": 0 },
+          { "color": "#1495c380", "position": 0.2 },
+          { "color": "#1495c353", "position": 0.4 },
+          { "color": "#1495c32d", "position": 0.6 },
+          { "color": "#1495c310", "position": 0.8 },
+          { "color": "#1495c300", "position": 1 }
+        ]
+      },
+      "green": {
+        "$value": [
+          { "color": "#038842b2", "position": 0 },
+          { "color": "#03884280", "position": 0.2 },
+          { "color": "#03884253", "position": 0.4 },
+          { "color": "#0388422d", "position": 0.6 },
+          { "color": "#03884210", "position": 0.8 },
+          { "color": "#03884200", "position": 1 }
+        ]
+      },
+      "lime": {
+        "$value": [
+          { "color": "#75a300b2", "position": 0 },
+          { "color": "#75a30080", "position": 0.2 },
+          { "color": "#75a30053", "position": 0.4 },
+          { "color": "#75a3002d", "position": 0.6 },
+          { "color": "#75a30010", "position": 0.8 },
+          { "color": "#75a30000", "position": 1 }
+        ]
+      },
+      "navy": {
+        "$value": [
+          { "color": "#2d4573b2", "position": 0 },
+          { "color": "#2d457380", "position": 0.2 },
+          { "color": "#2d457353", "position": 0.4 },
+          { "color": "#2d45732d", "position": 0.6 },
+          { "color": "#2d457310", "position": 0.8 },
+          { "color": "#2d457300", "position": 1 }
+        ]
+      }
     }
   },
   "motion": {
@@ -341,7 +396,8 @@
   "opacity": {
     "$type": "number",
     "disabled": { "$value": 0.5 },
-    "muted": { "$value": 0.7 }
+    "muted": { "$value": 0.7 },
+    "glow": { "$value": 0.4, "$description": "Opacity of every brand glow colour in color.alpha" }
   },
   "z": {
     "$type": "number",

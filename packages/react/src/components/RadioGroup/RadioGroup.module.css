@@ -30,7 +30,7 @@
   transition: border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 .control:hover {
-  border-color: var(--gds-color-interactive-default);
+  border-color: var(--gds-color-interactive-selected-bg);
 }
 .control[data-checked] {
   border-color: var(--gds-color-interactive-selected-bg);

@@ -14,7 +14,7 @@
   font: var(--gds-key-figure-value-type);
   letter-spacing: var(--gds-key-figure-value-type-letter-spacing);
   font-variant-numeric: tabular-nums;
-  color: var(--gds-color-text-primary);
+  color: var(--gds-color-text-heading);
 }
 .unit {
   font: var(--gds-type-text-md);

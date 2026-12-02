@@ -45,6 +45,7 @@
   margin: 0;
   font: var(--gds-dialog-title-type);
   letter-spacing: var(--gds-dialog-title-type-letter-spacing);
+  color: var(--gds-color-text-heading);
 }
 .close {
   display: inline-grid;

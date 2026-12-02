@@ -7,7 +7,10 @@ const meta = {
   component: Button,
   args: { children: 'Save draft', variant: 'primary', size: 'md' },
   argTypes: {
-    variant: { control: 'select', options: ['primary', 'secondary', 'ghost', 'destructive'] },
+    variant: {
+      control: 'select',
+      options: ['primary', 'strong', 'secondary', 'ghost', 'destructive'],
+    },
     size: { control: 'select', options: ['sm', 'md', 'lg'] },
   },
 } satisfies Meta<typeof Button>;
@@ -15,6 +18,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {};
+/** The brand's blue call to action: a filled action that is not the view's main one. */
+export const Strong: Story = { args: { variant: 'strong', children: 'Open Monitor' } };
 export const Secondary: Story = { args: { variant: 'secondary' } };
 export const Ghost: Story = { args: { variant: 'ghost' } };
 export const Destructive: Story = {

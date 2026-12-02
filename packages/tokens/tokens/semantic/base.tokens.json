@@ -31,7 +31,7 @@
           "fontSize": "{font.size.400}",
           "fontWeight": "{font.weight.semibold}",
           "lineHeight": "{font.line-height.snug}",
-          "letterSpacing": "{font.letter-spacing.normal}"
+          "letterSpacing": "{font.letter-spacing.tight}"
         },
         "$description": "Section title"
       },
@@ -41,7 +41,7 @@
           "fontSize": "{font.size.300}",
           "fontWeight": "{font.weight.semibold}",
           "lineHeight": "{font.line-height.snug}",
-          "letterSpacing": "{font.letter-spacing.normal}"
+          "letterSpacing": "{font.letter-spacing.tight}"
         },
         "$description": "Card and panel title"
       },
@@ -51,7 +51,7 @@
           "fontSize": "{font.size.200}",
           "fontWeight": "{font.weight.semibold}",
           "lineHeight": "{font.line-height.snug}",
-          "letterSpacing": "{font.letter-spacing.normal}"
+          "letterSpacing": "{font.letter-spacing.tight}"
         },
         "$description": "Group title, table header"
       }
@@ -63,7 +63,7 @@
           "fontSize": "{font.size.300}",
           "fontWeight": "{font.weight.regular}",
           "lineHeight": "{font.line-height.relaxed}",
-          "letterSpacing": "{font.letter-spacing.normal}"
+          "letterSpacing": "{font.letter-spacing.snug}"
         },
         "$description": "Lead paragraph"
       },
@@ -73,7 +73,7 @@
           "fontSize": "{font.size.200}",
           "fontWeight": "{font.weight.regular}",
           "lineHeight": "{font.line-height.normal}",
-          "letterSpacing": "{font.letter-spacing.normal}"
+          "letterSpacing": "{font.letter-spacing.snug}"
         },
         "$description": "Body. The default."
       },
@@ -83,7 +83,7 @@
           "fontSize": "{font.size.100}",
           "fontWeight": "{font.weight.regular}",
           "lineHeight": "{font.line-height.normal}",
-          "letterSpacing": "{font.letter-spacing.normal}"
+          "letterSpacing": "{font.letter-spacing.snug}"
         },
         "$description": "Secondary text, table cells, chart legends"
       },
@@ -93,7 +93,7 @@
           "fontSize": "{font.size.50}",
           "fontWeight": "{font.weight.regular}",
           "lineHeight": "{font.line-height.normal}",
-          "letterSpacing": "{font.letter-spacing.normal}"
+          "letterSpacing": "{font.letter-spacing.snug}"
         },
         "$description": "Captions, chart axis labels. Minimum size in the system."
       }
@@ -105,7 +105,7 @@
           "fontSize": "{font.size.200}",
           "fontWeight": "{font.weight.medium}",
           "lineHeight": "{font.line-height.snug}",
-          "letterSpacing": "{font.letter-spacing.normal}"
+          "letterSpacing": "{font.letter-spacing.snug}"
         },
         "$description": "Buttons, inputs, tabs"
       },
@@ -115,7 +115,7 @@
           "fontSize": "{font.size.100}",
           "fontWeight": "{font.weight.medium}",
           "lineHeight": "{font.line-height.snug}",
-          "letterSpacing": "{font.letter-spacing.normal}"
+          "letterSpacing": "{font.letter-spacing.snug}"
         },
         "$description": "Badges, small controls"
       },
@@ -148,7 +148,7 @@
           "fontSize": "{font.size.200}",
           "fontWeight": "{font.weight.regular}",
           "lineHeight": "{font.line-height.normal}",
-          "letterSpacing": "{font.letter-spacing.normal}"
+          "letterSpacing": "{font.letter-spacing.snug}"
         },
         "$description": "Table figures"
       },
@@ -158,7 +158,7 @@
           "fontSize": "{font.size.100}",
           "fontWeight": "{font.weight.regular}",
           "lineHeight": "{font.line-height.normal}",
-          "letterSpacing": "{font.letter-spacing.normal}"
+          "letterSpacing": "{font.letter-spacing.snug}"
         },
         "$description": "Dense table figures, chart values"
       }
@@ -221,10 +221,16 @@
   },
   "radius": {
     "$type": "dimension",
-    "control": { "$value": "{radius.3}", "$description": "Inputs, chips, menu items" },
-    "container": { "$value": "{radius.4}", "$description": "Cards, panels, dialogs" },
-    "overlay": { "$value": "{radius.4}", "$description": "Popovers, toasts" },
-    "pill": { "$value": "{radius.full}" }
+    "control": {
+      "$value": "{radius.2}",
+      "$description": "Buttons, badges, inputs, chips, menu items"
+    },
+    "container": { "$value": "{radius.2}", "$description": "Cards, panels, dialogs" },
+    "overlay": { "$value": "{radius.2}", "$description": "Popovers, toasts" },
+    "pill": {
+      "$value": "{radius.full}",
+      "$description": "Round things only: switches, radios, round icon buttons, small type tags. Not buttons or status badges."
+    }
   },
   "border": {
     "$type": "dimension",
@@ -236,6 +242,22 @@
     "raised": { "$value": "{shadow.1}", "$description": "Cards that lift on hover" },
     "overlay": { "$value": "{shadow.2}", "$description": "Popovers, menus, toasts" },
     "modal": { "$value": "{shadow.3}", "$description": "Dialogs, drawers" }
+  },
+  "glow": {
+    "$description": "The brand's glow: a colour with no offset. blur is a multiple of the element's own size; gradient is the stop list of a radial-gradient that fades to transparent.",
+    "blur": {
+      "$type": "number",
+      "node": { "$value": "{shadow.glow.node}", "$description": "Around a status node" },
+      "halo": { "$value": "{shadow.glow.halo}", "$description": "Around a backdrop's halo" }
+    },
+    "gradient": {
+      "$type": "gradient",
+      "yellow": { "$value": "{gradient.glow.yellow}" },
+      "blue": { "$value": "{gradient.glow.blue}" },
+      "green": { "$value": "{gradient.glow.green}" },
+      "lime": { "$value": "{gradient.glow.lime}" },
+      "navy": { "$value": "{gradient.glow.navy}" }
+    }
   },
   "motion": {
     "duration": {

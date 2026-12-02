@@ -25,7 +25,7 @@
     border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 .box:hover {
-  border-color: var(--gds-color-interactive-default);
+  border-color: var(--gds-color-interactive-selected-bg);
 }
 .box[data-checked],
 .box[data-indeterminate] {

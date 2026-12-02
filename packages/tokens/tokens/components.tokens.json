@@ -16,14 +16,20 @@
       "fg": { "$type": "color", "$value": "{color.interactive.subtle.fg}" },
       "border": { "$type": "color", "$value": "{color.border.default}" }
     },
+    "strong": {
+      "bg": { "$type": "color", "$value": "{color.interactive.strong.default}" },
+      "bg-hover": { "$type": "color", "$value": "{color.interactive.strong.hover}" },
+      "bg-active": { "$type": "color", "$value": "{color.interactive.strong.active}" },
+      "fg": { "$type": "color", "$value": "{color.interactive.strong.fg}" }
+    },
     "destructive": {
       "bg": { "$type": "color", "$value": "{color.status.critical.solid}" },
       "fg": { "$type": "color", "$value": "{color.text.inverse}" }
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.pill}",
-      "$description": "Buttons are pills; inputs keep radius.control"
+      "$value": "{radius.control}",
+      "$description": "The brand's corner, the same as inputs"
     },
     "height": {
       "sm": { "$type": "dimension", "$value": "{size.control.sm}" },
@@ -33,7 +39,7 @@
     "padding-x": {
       "$type": "dimension",
       "$value": "{space.inset.lg}",
-      "$description": "The md size. One step per size, like height, and never less than half the height, so the label clears the pill's curve"
+      "$description": "The md size. One step per size, like height"
     },
     "padding-x-sm": { "$type": "dimension", "$value": "{space.inset.md}" },
     "padding-x-lg": { "$type": "dimension", "$value": "{space.inset.xl}" },
@@ -53,7 +59,7 @@
     "radius": {
       "$type": "dimension",
       "$value": "{radius.control}",
-      "$description": "Buttons are pills; inputs keep radius.control"
+      "$description": "The brand's corner, the same as buttons"
     },
     "height": { "$type": "dimension", "$value": "{size.control.md}" },
     "padding-x": {
@@ -96,7 +102,7 @@
     "title-type": { "$type": "typography", "$value": "{type.display.sm}" }
   },
   "badge": {
-    "radius": { "$type": "dimension", "$value": "{radius.pill}" },
+    "radius": { "$type": "dimension", "$value": "{radius.control}" },
     "padding-x": { "$type": "dimension", "$value": "{space.inset.sm}" },
     "type": { "$type": "typography", "$value": "{type.label.sm}" },
     "good": {
@@ -118,7 +124,10 @@
     "neutral": {
       "bg": { "$type": "color", "$value": "{color.status.neutral.bg}" },
       "fg": { "$type": "color", "$value": "{color.status.neutral.fg}" }
-    }
+    },
+    "draft": { "fg": { "$type": "color", "$value": "{color.workflow.draft}" } },
+    "working": { "fg": { "$type": "color", "$value": "{color.workflow.working}" } },
+    "ready": { "fg": { "$type": "color", "$value": "{color.workflow.ready}" } }
   },
   "alert": {
     "radius": { "$type": "dimension", "$value": "{radius.container}" },
@@ -175,11 +184,35 @@
     "elevation": { "$type": "shadow", "$value": "{elevation.overlay}" }
   },
   "tabs": {
-    "fg": { "$type": "color", "$value": "{color.text.secondary}" },
-    "fg-active": { "$type": "color", "$value": "{color.text.primary}" },
-    "indicator": { "$type": "color", "$value": "{color.interactive.default}" },
-    "border": { "$type": "color", "$value": "{color.border.subtle}" },
-    "type": { "$type": "typography", "$value": "{type.label.md}" }
+    "fg": {
+      "$type": "color",
+      "$value": "{color.interactive.selected.subtle-fg}",
+      "$description": "An unselected tab's label"
+    },
+    "fg-active": {
+      "$type": "color",
+      "$value": "{color.interactive.selected.fg}",
+      "$description": "The selected tab's label"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.interactive.selected.subtle-bg}",
+      "$description": "An unselected tab's fill"
+    },
+    "bg-hover": { "$type": "color", "$value": "{color.surface.emphasized}" },
+    "indicator": {
+      "$type": "color",
+      "$value": "{color.interactive.selected.bg}",
+      "$description": "The selected tab's fill"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.subtle}",
+      "$description": "Not drawn by the filled tabs; kept for apps that read it"
+    },
+    "type": { "$type": "typography", "$value": "{type.label.md}" },
+    "radius": { "$type": "dimension", "$value": "{radius.control}" },
+    "padding-x": { "$type": "dimension", "$value": "{space.inset.md}" }
   },
   "nav": {
     "$description": "App shell: top bar, side nav, module switcher. Principle 6: owned by the system, not by modules.",

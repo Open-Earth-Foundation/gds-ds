@@ -1,0 +1,118 @@
+/* The node's own variables: its size (the glow's blur is a share of it) and the four colours of its tone. */
+.root {
+  --node-size: calc(var(--gds-size-control-lg) * 2.25);
+  --node-tint: var(--gds-color-tone-navy-tint);
+  --node-fg: var(--gds-color-tone-navy-fg);
+  --node-line: var(--gds-color-tone-navy-line);
+  --node-glow: var(--gds-color-tone-navy-glow);
+
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+}
+.root[data-size='sm'] {
+  --node-size: var(--gds-size-control-lg);
+}
+.root[data-size='lg'] {
+  --node-size: calc(var(--gds-size-control-lg) * 3);
+}
+.root[data-tone='blue'] {
+  --node-tint: var(--gds-color-tone-blue-tint);
+  --node-fg: var(--gds-color-tone-blue-fg);
+  --node-line: var(--gds-color-tone-blue-line);
+  --node-glow: var(--gds-color-tone-blue-glow);
+}
+.root[data-tone='green'] {
+  --node-tint: var(--gds-color-tone-green-tint);
+  --node-fg: var(--gds-color-tone-green-fg);
+  --node-line: var(--gds-color-tone-green-line);
+  --node-glow: var(--gds-color-tone-green-glow);
+}
+.root[data-tone='lime'] {
+  --node-tint: var(--gds-color-tone-lime-tint);
+  --node-fg: var(--gds-color-tone-lime-fg);
+  --node-line: var(--gds-color-tone-lime-line);
+  --node-glow: var(--gds-color-tone-lime-glow);
+}
+.root[data-tone='yellow'] {
+  --node-tint: var(--gds-color-tone-yellow-tint);
+  --node-fg: var(--gds-color-tone-yellow-fg);
+  --node-line: var(--gds-color-tone-yellow-line);
+  --node-glow: var(--gds-color-tone-yellow-glow);
+}
+.root[data-tone='purple'] {
+  --node-tint: var(--gds-color-tone-purple-tint);
+  --node-fg: var(--gds-color-tone-purple-fg);
+  --node-line: var(--gds-color-tone-purple-line);
+  --node-glow: var(--gds-color-tone-purple-glow);
+}
+.root[data-tone='neutral'] {
+  --node-tint: var(--gds-color-tone-neutral-tint);
+  --node-fg: var(--gds-color-tone-neutral-fg);
+  --node-line: var(--gds-color-tone-neutral-line);
+  --node-glow: var(--gds-color-tone-neutral-glow);
+}
+
+/* The disc has no fill of its own: it shows the surface it sits on, as the brand's Neutral 1 node does on a
+   Neutral 1 page. A shadow is only painted outside its box, so the glow never tints the inside. */
+.disc {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  flex: none;
+  width: var(--node-size);
+  height: var(--node-size);
+  border: var(--gds-border-default) solid transparent;
+  border-radius: var(--gds-radius-pill);
+  color: var(--node-fg);
+}
+/* The brand's glow: the hue at 40%, no offset, a blur that follows the node's size. */
+.root[data-state='complete'] .disc,
+.root[data-state='highlight'] .disc {
+  box-shadow: 0 0 calc(var(--node-size) * var(--gds-glow-blur-node)) var(--node-glow);
+}
+.root[data-state='highlight'] .disc {
+  background: var(--node-tint);
+  border-color: var(--node-line);
+}
+.root[data-state='stagnant'] .disc {
+  border-color: var(--node-line);
+}
+.root[data-state='pending'] .disc {
+  border-style: dashed;
+  border-color: var(--node-line);
+}
+
+/* A circle is narrower above and below its middle than across it, so the value and the caption are each held
+   to a share of the diameter that fits where they sit. What does not fit ends in an ellipsis; it never spills. */
+.value,
+.caption {
+  max-width: calc(var(--node-size) * 0.72);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.value {
+  font: var(--gds-type-display-md);
+  letter-spacing: var(--gds-type-display-md-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+.root[data-size='sm'] .value {
+  font: var(--gds-type-label-sm);
+  font-weight: var(--gds-type-display-sm-font-weight);
+}
+.root[data-size='lg'] .value {
+  font: var(--gds-type-display-lg);
+  letter-spacing: var(--gds-type-display-lg-letter-spacing);
+}
+.caption {
+  font: var(--gds-type-label-overline);
+  letter-spacing: var(--gds-type-label-overline-letter-spacing);
+  text-transform: uppercase;
+}
+.below {
+  font: var(--gds-type-text-sm);
+  color: var(--gds-color-text-secondary);
+  white-space: nowrap;
+}
