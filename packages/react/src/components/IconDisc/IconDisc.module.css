@@ -1,0 +1,46 @@
+.root {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--gds-size-control-lg);
+  height: var(--gds-size-control-lg);
+  border-radius: var(--gds-radius-pill);
+  background: var(--gds-color-tone-navy-fill);
+  color: var(--gds-color-tone-navy-fg);
+}
+.root > :global(svg) {
+  width: var(--gds-size-icon-lg);
+  height: var(--gds-size-icon-lg);
+}
+.root[data-size='md'] {
+  width: var(--gds-size-control-md);
+  height: var(--gds-size-control-md);
+}
+.root[data-size='md'] > :global(svg) {
+  width: var(--gds-size-icon-md);
+  height: var(--gds-size-icon-md);
+}
+.root[data-tone='blue'] {
+  background: var(--gds-color-tone-blue-fill);
+  color: var(--gds-color-tone-blue-fg);
+}
+.root[data-tone='green'] {
+  background: var(--gds-color-tone-green-fill);
+  color: var(--gds-color-tone-green-fg);
+}
+.root[data-tone='lime'] {
+  background: var(--gds-color-tone-lime-fill);
+  color: var(--gds-color-tone-lime-fg);
+}
+.root[data-tone='yellow'] {
+  background: var(--gds-color-tone-yellow-fill);
+  color: var(--gds-color-tone-yellow-fg);
+}
+.root[data-tone='purple'] {
+  background: var(--gds-color-tone-purple-fill);
+  color: var(--gds-color-tone-purple-fg);
+}
+.root[data-tone='neutral'] {
+  background: var(--gds-color-tone-neutral-fill);
+  color: var(--gds-color-tone-neutral-fg);
+}

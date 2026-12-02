@@ -74,7 +74,7 @@ export const Welcome: Story = {
         </p>
         <div className={styles.badges}>
           <Badge kind="info">Version {pkg.version}</Badge>
-          <Badge kind="warning">Placeholder brand</Badge>
+          <Badge kind="good">GCoM brand</Badge>
           <Badge kind="neutral">MIT</Badge>
         </div>
       </header>
@@ -113,9 +113,11 @@ export const Welcome: Story = {
       <section className={styles.section}>
         <h2 className={styles.heading}>Where it stands</h2>
         <p className={styles.text}>
-          The colours and typefaces shown here are placeholders (Radix Colors, Okabe-Ito, system
-          fonts). The GCoM brand replaces the primitive values only: the roles, the components and
-          every screen built on them stay as they are.
+          The colours and the typeface are the GCoM Digital Service brand: its ramps are the
+          primitives, and the roles point at them. Dark mode and the hover, pressed and disabled
+          states are ours, taken from the same ramps, because the guideline does not state them.
+          Corners are 6px, one more than the guideline's 5px. Tabs are the brand's filled ones, and
+          its glows, halos and rings are built in CSS (StatusNode, Backdrop).
         </p>
         <p className={styles.text}>
           <Out href={REPO}>The repository</Out> ·{' '}

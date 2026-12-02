@@ -19,7 +19,6 @@ function List({ className, children, ...rest }: ListProps) {
   return (
     <BaseTabs.List className={join(styles.list, className)} {...rest}>
       {children}
-      <BaseTabs.Indicator className={styles.indicator} />
     </BaseTabs.List>
   );
 }
@@ -36,7 +35,7 @@ function Panel({ className, ...rest }: PanelProps) {
 }
 
 /**
- * Anatomy: root > list(tab*, indicator) + panel*
+ * Anatomy: root > list(tab*) + panel*. A tab is a filled block; the selected one takes the navy fill.
  * State from Base UI: data-active on the selected tab, data-disabled, data-orientation.
  */
 export const Tabs = { Root, List, Tab, Panel };

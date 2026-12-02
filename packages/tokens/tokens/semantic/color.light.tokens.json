@@ -1,163 +1,255 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
-  "$description": "GDS tier 2 color roles, light mode. Same paths as color.dark. References tier 1 only. Every role is a ladder; no role has a single value.",
+  "$description": "GDS tier 2 color roles, light mode. Same paths as color.dark. References tier 1 only. Every role is a ladder; no role has a single value. Steps follow the GCoM guideline (p. 8) where it names them; where the guideline contradicts itself or misses AA, the step that passes is used and the description says so.",
   "color": {
     "$type": "color",
     "surface": {
-      "base": { "$value": "{color.neutral.light.1}", "$description": "App background" },
+      "page": {
+        "$value": "{color.neutral.1}",
+        "$description": "The app background: the brand's warm Neutral 1, under white cards"
+      },
+      "base": {
+        "$value": "{color.white.1}",
+        "$description": "What sits on the page: cards, inputs, dialogs, popovers"
+      },
       "subtle": {
-        "$value": "{color.neutral.light.2}",
+        "$value": "{color.neutral.1}",
         "$description": "Table stripes, sidebars, secondary panels"
       },
       "muted": {
-        "$value": "{color.neutral.light.3}",
+        "$value": "{color.navy.1}",
         "$description": "Input backgrounds, disabled surfaces, code"
       },
       "emphasized": {
-        "$value": "{color.neutral.light.4}",
+        "$value": "{color.navy.2}",
         "$description": "Selected rows, active nav item"
       },
-      "inverse": { "$value": "{color.neutral.light.12}", "$description": "Tooltips, dark banners" },
+      "inverse": { "$value": "{color.navy.9}", "$description": "Tooltips, dark banners" },
       "overlay": {
         "$value": "{color.alpha.black.40}",
         "$description": "Scrim behind dialogs and drawers"
       }
     },
     "text": {
-      "primary": { "$value": "{color.neutral.light.12}" },
+      "primary": { "$value": "{color.black.1}" },
+      "heading": {
+        "$value": "{color.navy.7}",
+        "$description": "Headings, titles and key figures: the guideline sets them in Navy 7, body text in black"
+      },
       "secondary": {
-        "$value": "{color.neutral.light.11}",
-        "$description": "Descriptions, helper text. AA at body size."
+        "$value": "{color.navy.6}",
+        "$description": "Descriptions, helper text. AA at body size. The guideline draws these in Navy 5, which is 4.4:1 on the page colour."
       },
       "tertiary": {
-        "$value": "{color.neutral.light.10}",
-        "$description": "Placeholders, timestamps. AA only at 24px or 19px bold; never for essential text."
+        "$value": "{color.navy.5}",
+        "$description": "Placeholders, timestamps. AA on surface.base only; never for essential text."
       },
-      "disabled": { "$value": "{color.neutral.light.8}" },
+      "disabled": { "$value": "{color.navy.4}" },
       "inverse": {
-        "$value": "{color.neutral.light.1}",
+        "$value": "{color.white.1}",
         "$description": "Text on surface.inverse and on solid fills"
       },
-      "link": { "$value": "{color.blue.light.11}" }
+      "link": { "$value": "{color.green.7}" }
     },
     "icon": {
-      "primary": { "$value": "{color.neutral.light.12}" },
-      "secondary": { "$value": "{color.neutral.light.11}" },
-      "disabled": { "$value": "{color.neutral.light.8}" },
-      "inverse": { "$value": "{color.neutral.light.1}" }
+      "primary": { "$value": "{color.navy.7}" },
+      "secondary": { "$value": "{color.navy.5}" },
+      "disabled": { "$value": "{color.navy.4}" },
+      "inverse": { "$value": "{color.white.1}" }
     },
     "border": {
-      "subtle": { "$value": "{color.neutral.light.6}", "$description": "Dividers, table rules" },
-      "default": { "$value": "{color.neutral.light.7}", "$description": "Cards, inputs at rest" },
+      "subtle": { "$value": "{color.navy.2}", "$description": "Dividers, table rules" },
+      "default": { "$value": "{color.navy.3}", "$description": "Cards, inputs at rest" },
       "strong": {
-        "$value": "{color.neutral.light.8}",
+        "$value": "{color.navy.4}",
         "$description": "Inputs on hover, emphasized outlines"
       },
       "focus": {
-        "$value": "{color.blue.light.9}",
+        "$value": "{color.blue.7}",
         "$description": "Focus ring. Functional, stays visible whatever the brand."
       }
     },
     "interactive": {
-      "$description": "Primary actions. Placeholder maps to neutral; the brand accent replaces it.",
-      "default": { "$value": "{color.neutral.light.12}" },
-      "hover": { "$value": "{color.neutral.light.11}" },
-      "active": { "$value": "{color.neutral.light.10}" },
-      "disabled": { "$value": "{color.neutral.light.6}" },
-      "fg": {
-        "$value": "{color.neutral.light.1}",
-        "$description": "Text and icon on the primary fill"
+      "$description": "Primary actions only: yellow is the brand's action colour, Yellow 11 on Yellow 6. Never a surface, a band or an indicator; those are navy (interactive.selected).",
+      "default": {
+        "$value": "{color.yellow.6}",
+        "$description": "The guideline labels Yellow 7 and draws Yellow 6; Yellow 6 is the brand hue."
+      },
+      "hover": { "$value": "{color.yellow.5}" },
+      "active": { "$value": "{color.yellow.7}" },
+      "disabled": { "$value": "{color.neutral.2}" },
+      "fg": { "$value": "{color.yellow.11}", "$description": "Text and icon on the primary fill" },
+      "strong": {
+        "$description": "A filled action that is not the view's main one: the brand's blue call to action",
+        "default": {
+          "$value": "{color.blue.8}",
+          "$description": "The guideline draws white on Blue 7, which is 3.8:1; Blue 8 is 5.1:1"
+        },
+        "hover": { "$value": "{color.blue.9}" },
+        "active": { "$value": "{color.blue.10}" },
+        "fg": { "$value": "{color.white.1}" }
       },
       "subtle": {
-        "$description": "Secondary and tertiary controls.",
-        "default": { "$value": "{color.neutral.light.3}" },
-        "hover": { "$value": "{color.neutral.light.4}" },
-        "active": { "$value": "{color.neutral.light.5}" },
-        "fg": { "$value": "{color.neutral.light.12}" }
+        "$description": "Secondary and tertiary controls: the brand's stroke call to action, Navy 7 on the surface.",
+        "default": { "$value": "{color.white.1}" },
+        "hover": { "$value": "{color.navy.1}" },
+        "active": { "$value": "{color.navy.2}" },
+        "fg": { "$value": "{color.navy.7}" }
       },
       "selected": {
-        "$description": "Checked, selected, current.",
-        "bg": { "$value": "{color.neutral.light.12}" },
-        "fg": { "$value": "{color.neutral.light.1}" },
-        "subtle-bg": { "$value": "{color.blue.light.3}" },
-        "subtle-fg": { "$value": "{color.blue.light.11}" }
+        "$description": "Checked, selected, current. The brand's tab pair: White 1 on Navy 7 selected, Navy 7 on Navy 1 not.",
+        "bg": { "$value": "{color.navy.7}" },
+        "fg": { "$value": "{color.white.1}" },
+        "subtle-bg": { "$value": "{color.navy.1}" },
+        "subtle-fg": { "$value": "{color.navy.7}" }
       }
     },
     "status": {
       "$description": "Each status has bg (soft background), border, fg (text and icon on bg), solid (filled badge or bar).",
       "good": {
-        "bg": { "$value": "{color.green.light.3}" },
-        "border": { "$value": "{color.green.light.7}" },
-        "fg": { "$value": "{color.green.light.11}" },
-        "solid": { "$value": "{color.green.light.9}" }
+        "bg": { "$value": "{color.green.1}" },
+        "border": { "$value": "{color.green.4}" },
+        "fg": {
+          "$value": "{color.green.7}",
+          "$description": "The guideline labels Green 6 on Green 2 and draws Lime 7 on Lime 1; both are under 4.5:1. Green 7 on Green 1 passes."
+        },
+        "solid": { "$value": "{color.green.6}" }
       },
       "warning": {
-        "bg": { "$value": "{color.amber.light.3}" },
-        "border": { "$value": "{color.amber.light.7}" },
-        "fg": { "$value": "{color.amber.light.11}" },
-        "solid": { "$value": "{color.amber.light.9}" }
+        "bg": { "$value": "{color.orange.1}" },
+        "border": { "$value": "{color.orange.4}" },
+        "fg": {
+          "$value": "{color.orange.10}",
+          "$description": "The guideline gives Orange 9 on Orange 1, 3.4:1. Orange 10 passes."
+        },
+        "solid": { "$value": "{color.orange.9}" }
       },
       "critical": {
-        "bg": { "$value": "{color.red.light.3}" },
-        "border": { "$value": "{color.red.light.7}" },
-        "fg": { "$value": "{color.red.light.11}" },
-        "solid": { "$value": "{color.red.light.9}" }
+        "bg": { "$value": "{color.red.1}" },
+        "border": { "$value": "{color.red.4}" },
+        "fg": { "$value": "{color.red.9}" },
+        "solid": { "$value": "{color.red.7}" }
       },
       "info": {
-        "bg": { "$value": "{color.blue.light.3}" },
-        "border": { "$value": "{color.blue.light.7}" },
-        "fg": { "$value": "{color.blue.light.11}" },
-        "solid": { "$value": "{color.blue.light.9}" }
+        "bg": { "$value": "{color.purple.1}" },
+        "border": { "$value": "{color.purple.4}" },
+        "fg": { "$value": "{color.purple.7}" },
+        "solid": { "$value": "{color.purple.6}" }
       },
       "neutral": {
         "$description": "Pending, not estimated, not applicable.",
-        "bg": { "$value": "{color.neutral.light.3}" },
-        "border": { "$value": "{color.neutral.light.7}" },
-        "fg": { "$value": "{color.neutral.light.11}" },
-        "solid": { "$value": "{color.neutral.light.9}" }
+        "bg": { "$value": "{color.navy.1}" },
+        "border": { "$value": "{color.navy.3}" },
+        "fg": { "$value": "{color.navy.6}" },
+        "solid": { "$value": "{color.navy.5}" }
+      }
+    },
+    "workflow": {
+      "$description": "Where a piece of work stands (Draft, Working, Ready for report): the text and outline of the outlined badge",
+      "draft": {
+        "$value": "{color.yellow.10}",
+        "$description": "The guideline says Yellow 9, 3.5:1 on the page; Yellow 10 is 5.6:1"
+      },
+      "working": {
+        "$value": "{color.blue.8}",
+        "$description": "The guideline says Blue 7, 3.5:1 on the page; Blue 8 is 4.7:1"
+      },
+      "ready": { "$value": "{color.green.7}" }
+    },
+    "tone": {
+      "$description": "The brand's hues as a set, for what is drawn in a colour of its own: a status node, an icon on a disc, a backdrop. tint is the node's fill (step 1), fill the disc behind an icon (step 2), fg the text and icon on either and on the page, line the outline (the brand hue), glow the shadow colour (the brand hue at 40%). neutral is for a node with nothing to report.",
+      "navy": {
+        "tint": { "$value": "{color.navy.1}" },
+        "fill": { "$value": "{color.navy.2}" },
+        "fg": { "$value": "{color.navy.7}" },
+        "line": { "$value": "{color.navy.7}" },
+        "glow": { "$value": "{color.alpha.navy-7.40}" }
+      },
+      "blue": {
+        "tint": { "$value": "{color.blue.1}" },
+        "fill": { "$value": "{color.blue.2}" },
+        "fg": { "$value": "{color.blue.8}" },
+        "line": { "$value": "{color.blue.7}" },
+        "glow": { "$value": "{color.alpha.blue-7.40}" }
+      },
+      "green": {
+        "tint": { "$value": "{color.green.1}" },
+        "fill": { "$value": "{color.green.2}" },
+        "fg": { "$value": "{color.green.7}" },
+        "line": { "$value": "{color.green.6}" },
+        "glow": { "$value": "{color.alpha.green-6.40}" }
+      },
+      "lime": {
+        "tint": { "$value": "{color.lime.1}" },
+        "fill": { "$value": "{color.lime.1}" },
+        "fg": { "$value": "{color.lime.8}" },
+        "line": { "$value": "{color.lime.6}" },
+        "glow": { "$value": "{color.alpha.lime-6.40}" }
+      },
+      "yellow": {
+        "tint": { "$value": "{color.yellow.1}" },
+        "fill": { "$value": "{color.yellow.2}" },
+        "fg": { "$value": "{color.yellow.10}" },
+        "line": { "$value": "{color.yellow.8}" },
+        "glow": { "$value": "{color.alpha.yellow-6.40}" }
+      },
+      "purple": {
+        "tint": { "$value": "{color.purple.1}" },
+        "fill": { "$value": "{color.purple.2}" },
+        "fg": { "$value": "{color.purple.7}" },
+        "line": { "$value": "{color.purple.6}" },
+        "glow": { "$value": "{color.alpha.purple-6.40}" }
+      },
+      "neutral": {
+        "tint": { "$value": "{color.navy.1}" },
+        "fill": { "$value": "{color.navy.2}" },
+        "fg": { "$value": "{color.navy.6}" },
+        "line": { "$value": "{color.navy.3}" },
+        "glow": { "$value": "{color.alpha.navy-6.40}" }
       }
     },
     "data": {
       "categorical": {
-        "1": { "$value": "{color.categorical.1}" },
-        "2": { "$value": "{color.categorical.2}" },
-        "3": { "$value": "{color.categorical.3}" },
-        "4": { "$value": "{color.categorical.4}" },
-        "5": { "$value": "{color.categorical.5}" },
-        "6": { "$value": "{color.categorical.6}" },
-        "7": { "$value": "{color.categorical.7}" },
-        "8": { "$value": "{color.categorical.8}" }
+        "$description": "The brand's eight chart colours in its priority order. 1 to 5 hold up under colour-vision simulation; from the sixth series on, lime and orange come too close for some viewers, so a chart with more than five series needs a second cue (fill, stroke or dash, or direct labels).",
+        "1": { "$value": "{color.navy.7}" },
+        "2": { "$value": "{color.blue.7}" },
+        "3": { "$value": "{color.green.6}" },
+        "4": { "$value": "{color.lime.6}" },
+        "5": { "$value": "{color.purple.6}" },
+        "6": { "$value": "{color.orange.7}" },
+        "7": { "$value": "{color.pink.7}" },
+        "8": { "$value": "{color.ultramarine.7}" }
       },
       "sequential": {
-        "1": { "$value": "{color.sequential.1}" },
-        "2": { "$value": "{color.sequential.2}" },
-        "3": { "$value": "{color.sequential.3}" },
-        "4": { "$value": "{color.sequential.4}" },
-        "5": { "$value": "{color.sequential.5}" }
+        "1": { "$value": "{color.blue.2}" },
+        "2": { "$value": "{color.blue.4}" },
+        "3": { "$value": "{color.blue.6}" },
+        "4": { "$value": "{color.blue.8}" },
+        "5": { "$value": "{color.blue.10}" }
       },
       "diverging": {
-        "negative": { "$value": "{color.diverging.negative}" },
-        "neutral": { "$value": "{color.diverging.neutral}" },
-        "positive": { "$value": "{color.diverging.positive}" }
+        "negative": { "$value": "{color.red.7}" },
+        "neutral": { "$value": "{color.neutral.2}" },
+        "positive": { "$value": "{color.blue.8}" }
       },
       "reference": {
-        "$value": "{color.neutral.light.9}",
+        "$value": "{color.navy.5}",
         "$description": "Target lines, baselines, annotations"
       },
-      "axis": { "$value": "{color.neutral.light.8}" },
-      "grid": { "$value": "{color.neutral.light.6}" },
-      "label": { "$value": "{color.neutral.light.11}" },
+      "axis": { "$value": "{color.navy.4}" },
+      "grid": { "$value": "{color.navy.2}" },
+      "label": { "$value": "{color.navy.6}" },
       "estimated": {
-        "$value": "{color.neutral.light.7}",
+        "$value": "{color.navy.3}",
         "$description": "Hatched or dimmed fill for estimated values"
       }
     },
     "ai": {
       "$description": "AI-marked content. Principle 12: anything an AI produced or revised is marked. One shared treatment, no module invents its own.",
-      "bg": { "$value": "{color.blue.light.2}" },
-      "border": { "$value": "{color.blue.light.6}" },
-      "fg": { "$value": "{color.blue.light.11}" },
-      "marker": { "$value": "{color.blue.light.9}" }
+      "bg": { "$value": "{color.purple.1}" },
+      "border": { "$value": "{color.purple.3}" },
+      "fg": { "$value": "{color.purple.7}" },
+      "marker": { "$value": "{color.purple.6}" }
     }
   }
 }

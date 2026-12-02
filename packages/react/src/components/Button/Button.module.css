@@ -82,6 +82,22 @@
   background: var(--gds-color-status-critical-fg);
 }
 
+.root[data-variant='strong'] {
+  background: var(--gds-button-strong-bg);
+  color: var(--gds-button-strong-fg);
+}
+.root[data-variant='strong']:hover {
+  background: var(--gds-button-strong-bg-hover);
+}
+.root[data-variant='strong']:active {
+  background: var(--gds-button-strong-bg-active);
+}
+.root[data-variant='strong'][data-disabled],
+.root[data-variant='destructive'][data-disabled] {
+  background: var(--gds-button-primary-bg-disabled);
+  color: var(--gds-color-text-disabled);
+}
+
 .root[data-icon-only] {
   width: var(--gds-button-height-md);
   padding: 0;

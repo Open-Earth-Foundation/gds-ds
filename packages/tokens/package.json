@@ -1,7 +1,7 @@
 {
   "name": "@open-earth-foundation/gds-tokens",
   "version": "0.1.2",
-  "description": "GDS design tokens: W3C DTCG source files and the generated CSS variables, TypeScript constants, Figma variables and Highcharts theme.",
+  "description": "GDS design tokens: W3C DTCG source files and the generated CSS variables, TypeScript constants, Figma variables, Highcharts theme and the brand font files.",
   "license": "MIT",
   "author": "Carlos Graffi <carlos.graffi@gmail.com>",
   "repository": {
@@ -30,6 +30,8 @@
       "import": "./dist/tokens.js"
     },
     "./css": "./dist/variables.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./fonts/*": "./dist/fonts/*",
     "./highcharts": {
       "types": "./dist/highcharts.d.ts",
       "import": "./dist/highcharts.js"
@@ -45,6 +47,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
+    "@fontsource-variable/instrument-sans": "5.3.0",
     "style-dictionary": "^5.8.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.0"

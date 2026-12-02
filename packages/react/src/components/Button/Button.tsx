@@ -3,11 +3,14 @@ import type { ComponentProps, ReactNode } from 'react';
 import { join } from '../../utils';
 import styles from './Button.module.css';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
+export type ButtonVariant = 'primary' | 'strong' | 'secondary' | 'ghost' | 'destructive';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends Omit<ComponentProps<typeof BaseButton>, 'className'> {
-  /** Visual weight. Default `primary`; one primary per view (principle 7). */
+  /**
+   * Visual weight. Default `primary`, the yellow one: one per view (principle 7). `strong` is the blue fill,
+   * for an action that matters but is not the view's main one.
+   */
   variant?: ButtonVariant;
   size?: ButtonSize;
   /** Icon before the label. */

@@ -23,6 +23,7 @@
   margin: 0;
   font: var(--gds-type-display-xl);
   letter-spacing: var(--gds-type-display-xl-letter-spacing);
+  color: var(--gds-color-text-heading);
 }
 .lede {
   margin: 0;
@@ -37,11 +38,13 @@
   margin: 0;
   font: var(--gds-type-display-sm);
   letter-spacing: var(--gds-type-display-sm-letter-spacing);
+  color: var(--gds-color-text-heading);
 }
 .subheading {
   margin: 0;
   font: var(--gds-type-display-xs);
   letter-spacing: var(--gds-type-display-xs-letter-spacing);
+  color: var(--gds-color-text-heading);
 }
 .text {
   margin: 0;
@@ -159,7 +162,8 @@
 }
 .ramp {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   overflow: hidden;
   border: var(--gds-border-default) solid var(--gds-color-border-subtle);
   border-radius: var(--gds-radius-control);
@@ -189,7 +193,7 @@
 }
 .bar {
   height: var(--gds-size-icon-sm);
-  background: var(--gds-color-interactive-default);
+  background: var(--gds-color-interactive-selected-bg);
 }
 .box {
   width: var(--gds-size-control-lg);

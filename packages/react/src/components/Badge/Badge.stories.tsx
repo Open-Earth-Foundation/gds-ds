@@ -44,6 +44,16 @@ export const AllKinds: Story = {
     </div>
   ),
 };
+/** Where a piece of work stands: outlined and upper-case, as the brand draws it. */
+export const Workflow: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--gds-space-gap-sm)', flexWrap: 'wrap' }}>
+      <Badge kind="draft">Draft</Badge>
+      <Badge kind="working">Working</Badge>
+      <Badge kind="ready">Ready for report</Badge>
+    </div>
+  ),
+};
 /** A label is always one line. Where the space is too narrow it ends in an ellipsis; it never wraps. */
 export const LongLabel: Story = {
   args: { children: 'Waiting for the data owner to confirm' },

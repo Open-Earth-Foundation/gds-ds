@@ -1,121 +1,185 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
-  "$description": "GDS tier 2 color roles, dark mode. Same paths as color.light. References tier 1 only.",
+  "$description": "GDS tier 2 color roles, dark mode. Same paths as color.light. References tier 1 only. The GCoM guideline has no dark mode: these roles take the dark end of the same brand ramps and pass the same contrast checks, but the brand has not reviewed them.",
   "color": {
     "$type": "color",
     "surface": {
-      "base": { "$value": "{color.neutral.dark.1}" },
-      "subtle": { "$value": "{color.neutral.dark.2}" },
-      "muted": { "$value": "{color.neutral.dark.3}" },
-      "emphasized": { "$value": "{color.neutral.dark.4}" },
-      "inverse": { "$value": "{color.neutral.dark.12}" },
+      "page": { "$value": "{color.navy.11}" },
+      "base": { "$value": "{color.navy.11}" },
+      "subtle": { "$value": "{color.navy.10}" },
+      "muted": { "$value": "{color.navy.9}" },
+      "emphasized": { "$value": "{color.navy.8}" },
+      "inverse": { "$value": "{color.neutral.1}" },
       "overlay": { "$value": "{color.alpha.black.60}" }
     },
     "text": {
-      "primary": { "$value": "{color.neutral.dark.12}" },
-      "secondary": { "$value": "{color.neutral.dark.11}" },
-      "tertiary": { "$value": "{color.neutral.dark.10}" },
-      "disabled": { "$value": "{color.neutral.dark.8}" },
-      "inverse": { "$value": "{color.neutral.dark.1}" },
-      "link": { "$value": "{color.blue.dark.11}" }
+      "primary": { "$value": "{color.neutral.1}" },
+      "heading": { "$value": "{color.neutral.1}" },
+      "secondary": { "$value": "{color.navy.3}" },
+      "tertiary": { "$value": "{color.navy.4}" },
+      "disabled": { "$value": "{color.navy.5}" },
+      "inverse": { "$value": "{color.navy.11}" },
+      "link": { "$value": "{color.green.4}" }
     },
     "icon": {
-      "primary": { "$value": "{color.neutral.dark.12}" },
-      "secondary": { "$value": "{color.neutral.dark.11}" },
-      "disabled": { "$value": "{color.neutral.dark.8}" },
-      "inverse": { "$value": "{color.neutral.dark.1}" }
+      "primary": { "$value": "{color.navy.2}" },
+      "secondary": { "$value": "{color.navy.4}" },
+      "disabled": { "$value": "{color.navy.5}" },
+      "inverse": { "$value": "{color.navy.11}" }
     },
     "border": {
-      "subtle": { "$value": "{color.neutral.dark.6}" },
-      "default": { "$value": "{color.neutral.dark.7}" },
-      "strong": { "$value": "{color.neutral.dark.8}" },
-      "focus": { "$value": "{color.blue.dark.9}" }
+      "subtle": { "$value": "{color.navy.8}" },
+      "default": { "$value": "{color.navy.7}" },
+      "strong": { "$value": "{color.navy.6}" },
+      "focus": { "$value": "{color.blue.5}" }
     },
     "interactive": {
-      "default": { "$value": "{color.neutral.dark.12}" },
-      "hover": { "$value": "{color.neutral.dark.11}" },
-      "active": { "$value": "{color.neutral.dark.10}" },
-      "disabled": { "$value": "{color.neutral.dark.6}" },
-      "fg": { "$value": "{color.neutral.dark.1}" },
+      "default": { "$value": "{color.yellow.6}" },
+      "hover": { "$value": "{color.yellow.5}" },
+      "active": { "$value": "{color.yellow.7}" },
+      "disabled": { "$value": "{color.navy.8}" },
+      "fg": { "$value": "{color.yellow.11}" },
+      "strong": {
+        "default": { "$value": "{color.blue.5}" },
+        "hover": { "$value": "{color.blue.4}" },
+        "active": { "$value": "{color.blue.6}" },
+        "fg": { "$value": "{color.navy.11}" }
+      },
       "subtle": {
-        "default": { "$value": "{color.neutral.dark.3}" },
-        "hover": { "$value": "{color.neutral.dark.4}" },
-        "active": { "$value": "{color.neutral.dark.5}" },
-        "fg": { "$value": "{color.neutral.dark.12}" }
+        "default": { "$value": "{color.navy.11}" },
+        "hover": { "$value": "{color.navy.10}" },
+        "active": { "$value": "{color.navy.9}" },
+        "fg": { "$value": "{color.navy.2}" }
       },
       "selected": {
-        "bg": { "$value": "{color.neutral.dark.12}" },
-        "fg": { "$value": "{color.neutral.dark.1}" },
-        "subtle-bg": { "$value": "{color.blue.dark.3}" },
-        "subtle-fg": { "$value": "{color.blue.dark.11}" }
+        "bg": { "$value": "{color.navy.2}" },
+        "fg": { "$value": "{color.navy.9}" },
+        "subtle-bg": { "$value": "{color.navy.8}" },
+        "subtle-fg": { "$value": "{color.navy.1}" }
       }
     },
     "status": {
       "good": {
-        "bg": { "$value": "{color.green.dark.3}" },
-        "border": { "$value": "{color.green.dark.7}" },
-        "fg": { "$value": "{color.green.dark.11}" },
-        "solid": { "$value": "{color.green.dark.9}" }
+        "bg": { "$value": "{color.green.11}" },
+        "border": { "$value": "{color.green.8}" },
+        "fg": { "$value": "{color.green.3}" },
+        "solid": { "$value": "{color.green.5}" }
       },
       "warning": {
-        "bg": { "$value": "{color.amber.dark.3}" },
-        "border": { "$value": "{color.amber.dark.7}" },
-        "fg": { "$value": "{color.amber.dark.11}" },
-        "solid": { "$value": "{color.amber.dark.9}" }
+        "bg": { "$value": "{color.orange.11}" },
+        "border": { "$value": "{color.orange.10}" },
+        "fg": { "$value": "{color.orange.3}" },
+        "solid": { "$value": "{color.orange.6}" }
       },
       "critical": {
-        "bg": { "$value": "{color.red.dark.3}" },
-        "border": { "$value": "{color.red.dark.7}" },
-        "fg": { "$value": "{color.red.dark.11}" },
-        "solid": { "$value": "{color.red.dark.9}" }
+        "bg": { "$value": "{color.red.11}" },
+        "border": { "$value": "{color.red.9}" },
+        "fg": { "$value": "{color.red.3}" },
+        "solid": { "$value": "{color.red.5}" }
       },
       "info": {
-        "bg": { "$value": "{color.blue.dark.3}" },
-        "border": { "$value": "{color.blue.dark.7}" },
-        "fg": { "$value": "{color.blue.dark.11}" },
-        "solid": { "$value": "{color.blue.dark.9}" }
+        "bg": { "$value": "{color.purple.11}" },
+        "border": { "$value": "{color.purple.9}" },
+        "fg": { "$value": "{color.purple.3}" },
+        "solid": { "$value": "{color.purple.5}" }
       },
       "neutral": {
-        "bg": { "$value": "{color.neutral.dark.3}" },
-        "border": { "$value": "{color.neutral.dark.7}" },
-        "fg": { "$value": "{color.neutral.dark.11}" },
-        "solid": { "$value": "{color.neutral.dark.9}" }
+        "bg": { "$value": "{color.navy.9}" },
+        "border": { "$value": "{color.navy.7}" },
+        "fg": { "$value": "{color.navy.3}" },
+        "solid": { "$value": "{color.navy.4}" }
+      }
+    },
+    "workflow": {
+      "draft": { "$value": "{color.yellow.4}" },
+      "working": { "$value": "{color.blue.4}" },
+      "ready": { "$value": "{color.green.4}" }
+    },
+    "tone": {
+      "navy": {
+        "tint": { "$value": "{color.navy.10}" },
+        "fill": { "$value": "{color.navy.9}" },
+        "fg": { "$value": "{color.navy.2}" },
+        "line": { "$value": "{color.navy.4}" },
+        "glow": { "$value": "{color.alpha.navy-7.40}" }
+      },
+      "blue": {
+        "tint": { "$value": "{color.blue.11}" },
+        "fill": { "$value": "{color.blue.10}" },
+        "fg": { "$value": "{color.blue.3}" },
+        "line": { "$value": "{color.blue.5}" },
+        "glow": { "$value": "{color.alpha.blue-7.40}" }
+      },
+      "green": {
+        "tint": { "$value": "{color.green.11}" },
+        "fill": { "$value": "{color.green.10}" },
+        "fg": { "$value": "{color.green.3}" },
+        "line": { "$value": "{color.green.5}" },
+        "glow": { "$value": "{color.alpha.green-6.40}" }
+      },
+      "lime": {
+        "tint": { "$value": "{color.lime.11}" },
+        "fill": { "$value": "{color.lime.10}" },
+        "fg": { "$value": "{color.lime.3}" },
+        "line": { "$value": "{color.lime.5}" },
+        "glow": { "$value": "{color.alpha.lime-6.40}" }
+      },
+      "yellow": {
+        "tint": { "$value": "{color.yellow.11}" },
+        "fill": { "$value": "{color.yellow.10}" },
+        "fg": { "$value": "{color.yellow.3}" },
+        "line": { "$value": "{color.yellow.5}" },
+        "glow": { "$value": "{color.alpha.yellow-6.40}" }
+      },
+      "purple": {
+        "tint": { "$value": "{color.purple.11}" },
+        "fill": { "$value": "{color.purple.10}" },
+        "fg": { "$value": "{color.purple.3}" },
+        "line": { "$value": "{color.purple.5}" },
+        "glow": { "$value": "{color.alpha.purple-6.40}" }
+      },
+      "neutral": {
+        "tint": { "$value": "{color.navy.10}" },
+        "fill": { "$value": "{color.navy.9}" },
+        "fg": { "$value": "{color.navy.4}" },
+        "line": { "$value": "{color.navy.7}" },
+        "glow": { "$value": "{color.alpha.navy-6.40}" }
       }
     },
     "data": {
       "categorical": {
-        "1": { "$value": "{color.categorical.1}" },
-        "2": { "$value": "{color.categorical.2}" },
-        "3": { "$value": "{color.categorical.3}" },
-        "4": { "$value": "{color.categorical.4}" },
-        "5": { "$value": "{color.categorical.5}" },
-        "6": { "$value": "{color.categorical.6}" },
-        "7": { "$value": "{color.categorical.7}" },
-        "8": { "$value": "{color.categorical.8}" }
+        "1": { "$value": "{color.navy.3}" },
+        "2": { "$value": "{color.blue.5}" },
+        "3": { "$value": "{color.green.5}" },
+        "4": { "$value": "{color.lime.5}" },
+        "5": { "$value": "{color.purple.5}" },
+        "6": { "$value": "{color.orange.6}" },
+        "7": { "$value": "{color.pink.5}" },
+        "8": { "$value": "{color.ultramarine.5}" }
       },
       "sequential": {
-        "1": { "$value": "{color.sequential.1}" },
-        "2": { "$value": "{color.sequential.2}" },
-        "3": { "$value": "{color.sequential.3}" },
-        "4": { "$value": "{color.sequential.4}" },
-        "5": { "$value": "{color.sequential.5}" }
+        "1": { "$value": "{color.blue.10}" },
+        "2": { "$value": "{color.blue.5}" },
+        "3": { "$value": "{color.blue.6}" },
+        "4": { "$value": "{color.blue.4}" },
+        "5": { "$value": "{color.blue.2}" }
       },
       "diverging": {
-        "negative": { "$value": "{color.diverging.negative}" },
-        "neutral": { "$value": "{color.diverging.neutral}" },
-        "positive": { "$value": "{color.diverging.positive}" }
+        "negative": { "$value": "{color.red.5}" },
+        "neutral": { "$value": "{color.navy.7}" },
+        "positive": { "$value": "{color.blue.5}" }
       },
-      "reference": { "$value": "{color.neutral.dark.9}" },
-      "axis": { "$value": "{color.neutral.dark.8}" },
-      "grid": { "$value": "{color.neutral.dark.6}" },
-      "label": { "$value": "{color.neutral.dark.11}" },
-      "estimated": { "$value": "{color.neutral.dark.7}" }
+      "reference": { "$value": "{color.navy.4}" },
+      "axis": { "$value": "{color.navy.5}" },
+      "grid": { "$value": "{color.navy.8}" },
+      "label": { "$value": "{color.navy.3}" },
+      "estimated": { "$value": "{color.navy.6}" }
     },
     "ai": {
-      "bg": { "$value": "{color.blue.dark.2}" },
-      "border": { "$value": "{color.blue.dark.6}" },
-      "fg": { "$value": "{color.blue.dark.11}" },
-      "marker": { "$value": "{color.blue.dark.9}" }
+      "bg": { "$value": "{color.purple.11}" },
+      "border": { "$value": "{color.purple.9}" },
+      "fg": { "$value": "{color.purple.3}" },
+      "marker": { "$value": "{color.purple.5}" }
     }
   }
 }

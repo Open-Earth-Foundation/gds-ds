@@ -31,11 +31,11 @@ Dark mode follows `prefers-color-scheme`; set `data-theme="dark"` or `"light"` o
 
 ## How it is built
 
-Three tiers of tokens. Primitives hold raw values and are the only thing a brand replaces. Semantic roles name a job and come in ladders (`surface.base / subtle / muted / emphasized`), so "a bit darker" has one answer everywhere. Component aliases point at roles and never at values. The rule in one sentence: **anyone can create an alias, nobody can create a value.** [`packages/tokens/TOKENS.md`](./packages/tokens/TOKENS.md) has the full set.
+Three tiers of tokens. Primitives hold raw values: the brand's colours and typeface as delivered, and GDS's own scales for everything the brand does not state. Semantic roles name a job and come in ladders (`surface.base / subtle / muted / emphasized`), so "a bit darker" has one answer everywhere. Component aliases point at roles and never at values. The rule in one sentence: **anyone can create an alias, nobody can create a value.** [`packages/tokens/TOKENS.md`](./packages/tokens/TOKENS.md) has the full set.
 
 Components take behavior from Base UI (headless, accessible, state exposed as data attributes) and take every visual value from the tokens through CSS Modules. One root class per component (`gds-button`), parts as `gds-button__icon`, variants and sizes as `data-variant` / `data-size`, state as Base UI sets it (`data-disabled`, `data-checked`, `data-active`, `data-open`). [`docs/component-conventions.md`](./docs/component-conventions.md) spells it out.
 
-Three things fail the build: a raw value outside primitives, a token referencing the wrong tier, and a light/dark mismatch (`tools/check.py`); a raw colour, length or duration in a component stylesheet (`gds/no-raw-values`); a contrast ratio below the rule for its ramp step.
+Three things fail the build: a raw value outside primitives, a token referencing the wrong tier, and a light/dark mismatch (`tools/check.py`); a raw colour, length or duration in a component stylesheet (`gds/no-raw-values`); a contrast ratio below the rule for a pair of roles, or chart colours that merge under colour-vision simulation.
 
 ## Work in this repository
 
@@ -51,12 +51,12 @@ Branches `feature/<thing>` or `fix/<thing>`, one reviewer, the pull request temp
 
 - [Design principles](https://claude.ai/artifact/YXpw4QWUCALTg9r4HBDaA8): the 17 principles, the brand-application checklist, the timeline.
 - [Tokens, visually](https://claude.ai/artifact/GHkWLkqbgxJWoTEDcr1QJp): naming, ladders, component anatomy with live previews.
-- [Brand swap simulator](https://claude.ai/artifact/T9J1LKgcwtS4ELpxFjxEBa): what December looks like before December.
+- [Brand swap simulator](https://claude.ai/artifact/T9J1LKgcwtS4ELpxFjxEBa): the swap as it was imagined before the guideline arrived; kept for the record.
 - [Decision log](https://app.notion.com/p/40ceb557728b8163be19fb3472bd19a0) (Notion, OEF).
 - [Everything in one place](https://claude.ai/artifact/VKoUYR4mszTj4XDE1Z4B7s).
 
 ## Status and licence
 
-v0.1, placeholder primitives (Radix Colors, Okabe-Ito, system fonts). The GCoM brand from Parallel is expected early December and replaces `primitives.tokens.json` only.
+The GCoM Digital Service brand (guideline by Parallel, 2026/7) is applied to colour and type: its ramps are the primitives and the roles point at them. It did not fit a swap of `primitives.tokens.json` alone; [docs/brand-application.md](./docs/brand-application.md) says why, what was decided provisionally and what is next (the brand's shapes and its own components).
 
-MIT. Base UI and the Radix Colors scales are MIT; the categorical data palette is Okabe-Ito.
+MIT. Base UI is MIT; Instrument Sans is under the SIL Open Font License 1.1.

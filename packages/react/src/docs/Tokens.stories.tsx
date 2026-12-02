@@ -65,7 +65,23 @@ const Swatch = ({ path }: { path: string }) => {
   );
 };
 
-const RAMPS = ['neutral', 'blue', 'green', 'amber', 'red'];
+// The brand's own names and order: the neutral family, the core colours, action and status, then charts.
+const RAMPS = [
+  'white',
+  'neutral',
+  'grey',
+  'black',
+  'navy',
+  'blue',
+  'green',
+  'lime',
+  'yellow',
+  'red',
+  'purple',
+  'orange',
+  'pink',
+  'ultramarine',
+];
 
 export const Colour: Story = {
   render: () => (
@@ -84,24 +100,20 @@ export const Colour: Story = {
       ))}
       <Section
         title="Primitive ramps"
-        note="The raw steps the roles point at, 1 to 12, light above dark. These are what the GCoM brand replaces."
+        note="The raw steps the roles point at, exactly as the GCoM guideline gives them: 1 is the lightest, 11 the darkest. Light and dark roles pick different steps of the same ramps."
       >
         <div className={styles.rows}>
           {RAMPS.map((hue) => (
             <div key={hue} className={styles.row}>
               <span className={styles.name}>{hue}</span>
-              <div className={styles.section}>
-                {(['light', 'dark'] as const).map((mode) => (
-                  <div key={mode} className={styles.ramp}>
-                    {under(`color.${hue}.${mode}`).map((path) => (
-                      <span
-                        key={path}
-                        className={styles.rampCell}
-                        style={{ background: v(path) }}
-                        title={`${path} ${valueOf(path)}`}
-                      />
-                    ))}
-                  </div>
+              <div className={styles.ramp}>
+                {under(`color.${hue}`).map((path) => (
+                  <span
+                    key={path}
+                    className={styles.rampCell}
+                    style={{ background: v(path) }}
+                    title={`${path} ${valueOf(path)}`}
+                  />
                 ))}
               </div>
             </div>
@@ -191,7 +203,7 @@ export const SpaceAndShape: Story = {
       </Section>
       <Section
         title="Radius"
-        note="Buttons and badges are pills; fields and menu items use control; cards and dialogs use container."
+        note="There is one corner, 6px: buttons, badges, fields, cards and dialogs all take it. Pill is for round things only: switches, radios, round icon buttons."
       >
         <Rows
           prefix="radius"

@@ -1,0 +1,14 @@
+---
+'@open-earth-foundation/gds-tokens': major
+'@open-earth-foundation/gds-react': major
+---
+
+The GCoM Digital Service brand is applied to colour and type. The primitives are the brand's ramps exactly as its guideline gives them, under its own names (`color.navy.7` is Navy 7): ten hues of 11 steps and the neutral family, with no light or dark variants. The placeholder ramps (`color.neutral.light.*`, `color.blue.*`, `color.amber.*` and the `categorical`, `sequential`, `diverging` groups) are gone from tier 1. No semantic or component path is removed or renamed; they now point at the brand: the primary button is the brand's yellow, selection and every accent are navy (the tab indicator now reads `color.interactive.selected.bg`), links are green, warning is orange and info is purple. Dark mode takes the dark end of the same ramps; the brand has not reviewed it.
+
+New: `@open-earth-foundation/gds-tokens/fonts.css` with Instrument Sans (import it next to `/css`), letter spacing that follows the font size, the brand's glow colours (`color.alpha.<hue>-<step>.40`), glow blur ratios (`shadow.glow.node`, `.halo`) and radial glow gradients (`gradient.glow.*`). Figures are tabular everywhere. Chart series follow the brand's eight colours; past five series a chart needs a second cue, because lime and orange merge for some viewers. `pnpm check` now tests contrast on pairs of roles in both modes and colour vision on the chart colours.
+
+New role: `color.surface.page`, the brand's off-white app background; `base.css` and `AppShell` paint it, and cards, inputs and dialogs stay white on `color.surface.base`. If your CSS reads a tier 1 colour variable directly (`--gds-color-neutral-light-9`), move it to a role. There is one corner, 6px (the guideline says 5px): `radius.2` is 6px (it was 4px), `radius.control`, `radius.container` and `radius.overlay` point at it, and buttons and badges are no longer pills.
+
+The brand's shapes and components. Headings, titles and key figures are navy (`color.text.heading`). Tabs are filled blocks, the selected one navy; `tabs.bg`, `tabs.bg-hover`, `tabs.radius` and `tabs.padding-x` are new, `tabs.indicator` is now the selected tab's fill, and `tabs.border` is no longer drawn. `Button` has a `strong` variant, the brand's blue call to action (`button.strong.*`, `color.interactive.strong.*`). `Badge` has three workflow kinds, `draft`, `working` and `ready`, outlined and upper-case (`color.workflow.*`).
+
+New components: `IconDisc` (an icon on a tinted disc), `StatusNode` (a round marker that shows where a point stands by its fill, outline and glow) and `Backdrop` (glow, halo and dashed rings behind a page). All three are CSS and tokens only, with no image or SVG. They read the new `color.tone.<tone>.*` roles (tint, fill, fg, line, glow for navy, blue, green, lime, yellow, purple and neutral) and `glow.blur.*` and `glow.gradient.*`.
