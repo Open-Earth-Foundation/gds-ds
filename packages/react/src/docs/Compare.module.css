@@ -109,6 +109,93 @@
   color: var(--gds-color-text-secondary);
 }
 
+/* Tokens: a cell that holds a list (ramps, roles, type roles) instead of one component. */
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  align-content: start;
+  justify-content: stretch;
+  gap: var(--gds-space-gap-sm);
+}
+.absent {
+  font: var(--gds-type-text-sm);
+  color: var(--gds-color-text-tertiary);
+}
+.ramp {
+  display: grid;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
+.rampName {
+  font: var(--gds-type-label-sm);
+  color: var(--gds-color-text-secondary);
+}
+.steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, var(--gds-size-control-lg));
+  gap: var(--gds-space-gap-xs);
+}
+.step {
+  display: grid;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
+.stepColor {
+  height: var(--gds-size-control-md);
+  border: var(--gds-border-width-1) solid var(--gds-color-border-subtle);
+  border-radius: var(--gds-radius-1);
+}
+.stepLabel {
+  font: var(--gds-type-code-md);
+  font-size: var(--gds-type-text-xs-font-size);
+  color: var(--gds-color-text-secondary);
+  white-space: nowrap;
+}
+.role {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  min-width: 0;
+}
+.roleChip {
+  width: var(--gds-size-control-sm);
+  height: var(--gds-size-icon-lg);
+  border: var(--gds-border-width-1) solid var(--gds-color-border-subtle);
+  border-radius: var(--gds-radius-1);
+}
+.roleNone {
+  border-style: dashed;
+}
+.roleName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--gds-type-text-sm);
+}
+.roleValue {
+  font: var(--gds-type-code-md);
+  font-size: var(--gds-type-text-xs-font-size);
+  color: var(--gds-color-text-secondary);
+}
+.type {
+  display: grid;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+  padding-bottom: var(--gds-space-gap-sm);
+  border-bottom: var(--gds-border-width-1) solid var(--gds-color-border-subtle);
+}
+.typeMeta {
+  font: var(--gds-type-code-md);
+  font-size: var(--gds-type-text-xs-font-size);
+  color: var(--gds-color-text-secondary);
+}
+.typeText {
+  overflow-wrap: anywhere;
+}
+
 /* Overlays and the shell need a page of their own: each side is the story in a frame. */
 .frame {
   padding: 0;

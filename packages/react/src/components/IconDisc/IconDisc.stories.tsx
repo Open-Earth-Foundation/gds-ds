@@ -18,7 +18,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-const row = { display: 'flex', gap: 'var(--gds-space-gap-md)', alignItems: 'center' } as const;
+const row = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: 'var(--gds-space-gap-md)',
+  alignItems: 'center',
+} as const;
 export const Tones: Story = {
   render: () => (
     <div style={row}>

@@ -34,6 +34,10 @@ Decision of 1 December 2026, Carlos Graffi, and what the guideline says: navy, b
 - Yellow is on the primary button and nowhere else: `color.interactive.default` (Yellow 6, with Yellow 11 on it) is read by `button.primary` only. It is never a surface, a band behind content or an indicator.
 - Navy is everything else that carries the brand: selection, the tab indicator, a checked or hovered checkbox and radio, and an app's accent band all read `color.interactive.selected.*` (White 1 on Navy 7).
 
+Decision of 2 December 2026, Carlos Graffi: yellow is the colour of actions, so a button that moves the reader forward is yellow too, not only the view's main one. The Prototype Lab applies it in its button component: a secondary button whose label ends in a forward arrow takes the action colour; one that opens another app is the blue `strong` button; Cancel, Back, Download and the like stay strokes. `Button` itself is unchanged: `primary` is the yellow one, and a product chooses it for its forward actions.
+
+The guideline's last pages ("Bringing it all together", pp. 11 to 16) are not a reference: they were drawn without the current prototype. Only its specification pages are followed (colours pp. 2 to 4, chart styles p. 5, graphic styles pp. 6 and 7, buttons and badges p. 8, type p. 9, icons p. 10).
+
 The first draft of this change let the tab indicator, the checkbox and radio hover and the Prototype Lab's accent read `color.interactive.default`, as they did before the brand. That painted whole bands yellow. They now read the selected role, which is what they were showing in the first place.
 
 ## Corners are 6px
@@ -69,7 +73,7 @@ Known and accepted for now: white text on the solid warning badge is 3.6:1 (it w
 
 ## Headings, the blue button, tabs and workflow statuses
 
-- **Headings are navy.** `color.text.heading` (Navy 7) is read by card and dialog titles, the page title and key figures. Body text stays black.
+- **Headings are navy.** `color.text.heading` (Navy 7) is read by card and dialog titles, the page title and key figures. Body text is Navy 7 too (`color.text.primary`): the guideline keeps its black and grey scale for backgrounds, card fills and surfaces (p. 3) and sets its type specimen in navy (p. 9), and black body text beside navy headings read as a brand half applied.
 - **The blue button.** The guideline's second call to action is `Button variant="strong"`, on `color.interactive.strong.*`. The guideline draws white on Blue 7, which is 3.8:1; it is Blue 8, 5.1:1.
 - **Tabs are filled.** A tab is a block (Navy 7 on Navy 1) and the selected one takes the navy fill with white text. The underline and its sliding indicator are gone, and with them the one place a component read a tier 1 radius.
 - **Workflow statuses.** `Badge kind="draft" | "working" | "ready"` is the guideline's outlined, upper-case status, on `color.workflow.*`. Draft and Working are one step darker than the guideline says (Yellow 10, Blue 8), because Yellow 9 and Blue 7 are 3.5:1 on the page.
@@ -93,6 +97,8 @@ The brand's shadows are not elevation. They are a colour with no offset, used to
 | Rings             | 1px dashed circles                                       | borders: `1px dashed`, `border-radius` pill                            | `Backdrop.Rings`       |
 
 The blur percentages are not a unit a browser (or Figma) has, and the file was made in Illustrator. Measured on the guideline's own pages: an 83px node's glow reaches about 50px past its edge, which is a blur of 0.55 times the diameter; the 730px halo's is 0.3 times. The radial glow peaks near 70% opacity and eases out as (1 − r)^1.5. Those measurements are the token values until Parallel sends the real ones.
+
+**Where the backdrop goes.** The guideline's own pages put a halo, a glow and dashed rings behind the content. In a product that runs under text and figures, and the dashed rings above all get in the way of reading, so the Prototype Lab's brand look keeps decoration inside the hero band: the band is navy (`interactive.selected.bg`, white text) with two glows drawn as background layers, yellow off its top right corner (560px) and blue off its bottom edge (520px). Nothing is drawn behind the page below it. A product places `Backdrop` by the same rule: inside a band or an empty area, clear of the text, never behind a table, a form or a figure.
 
 `StatusNode` has no fill of its own in its plain state: a shadow is only painted outside its box, so the node shows the surface it sits on, as the guideline's Neutral 1 node does on its Neutral 1 page. `Backdrop` keeps to the brand's core colours (yellow first, blue, both greens, navy), is hidden from assistive technology and never takes a click.
 

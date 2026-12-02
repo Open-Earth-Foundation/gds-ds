@@ -31,10 +31,13 @@
       }
     },
     "text": {
-      "primary": { "$value": "{color.black.1}" },
+      "primary": {
+        "$value": "{color.navy.7}",
+        "$description": "Body text is navy, like headings: the guideline keeps the black and grey scale for backgrounds, card fills and surfaces (p. 3) and sets its type specimen in navy (p. 9)"
+      },
       "heading": {
         "$value": "{color.navy.7}",
-        "$description": "Headings, titles and key figures: the guideline sets them in Navy 7, body text in black"
+        "$description": "Headings, titles and key figures: Navy 7, the brand hue"
       },
       "secondary": {
         "$value": "{color.navy.6}",
