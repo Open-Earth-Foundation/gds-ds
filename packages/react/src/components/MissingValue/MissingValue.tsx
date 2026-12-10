@@ -4,7 +4,8 @@ import styles from './MissingValue.module.css';
 
 /**
  * Why a value is absent. The first four are the GPC notation keys; pending and not applicable
- * cover workflow and other modules. Principle 10: absence of data is data.
+ * cover workflow and other modules; no evidence is for AI drafts that found nothing in the
+ * sources they read. Principle 10: absence of data is data.
  */
 export type MissingReason =
   | 'not-estimated'
@@ -12,7 +13,8 @@ export type MissingReason =
   | 'included-elsewhere'
   | 'confidential'
   | 'pending'
-  | 'not-applicable';
+  | 'not-applicable'
+  | 'no-evidence';
 
 const LABEL: Record<MissingReason, string> = {
   'not-estimated': 'not estimated',
@@ -21,6 +23,7 @@ const LABEL: Record<MissingReason, string> = {
   confidential: 'confidential',
   pending: 'pending',
   'not-applicable': 'not applicable',
+  'no-evidence': 'no evidence found',
 };
 
 /** GPC notation keys, shown in the title for inventory experts. */

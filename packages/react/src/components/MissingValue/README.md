@@ -21,6 +21,7 @@ span.gds-missing-value[data-reason]
 | `confidential`       | confidential       | C                        |
 | `pending`            | pending            | —                        |
 | `not-applicable`     | not applicable     | —                        |
+| `no-evidence`        | no evidence found  | —                        |
 
 The default is `not-estimated`.
 
@@ -48,6 +49,8 @@ for the dash. `type.text.sm`, `space.gap.xs`.
 
 - Use the reason that is true. "Not occurring" and "not estimated" mean different things in a GPC
   report.
+- Use `no-evidence` when an AI draft searched the sources and found nothing for this value. It
+  says nothing about whether the value exists elsewhere; the person fills it in or leaves it.
 - Pass a translated word as `children`. The defaults are English.
 - Don't add colour or an icon. If the state needs a call to action, add a Badge or an Alert next
   to it.

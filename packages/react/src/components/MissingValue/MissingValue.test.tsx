@@ -27,6 +27,13 @@ describe('MissingValue', () => {
     expect(container.firstElementChild).toHaveAttribute('title', `${word} (${key})`);
   });
 
+  it('shows "no evidence found" for an AI draft that found nothing, with no notation key', () => {
+    const { container } = render(<MissingValue reason="no-evidence" />);
+    expect(screen.getByText('no evidence found')).toBeInTheDocument();
+    expect(container.firstElementChild).toHaveAttribute('data-reason', 'no-evidence');
+    expect(container.firstElementChild).not.toHaveAttribute('title');
+  });
+
   it('accepts a translated label in place of the default word', () => {
     render(<MissingValue reason="not-estimated">no estimado</MissingValue>);
     expect(screen.getByText('no estimado')).toBeInTheDocument();

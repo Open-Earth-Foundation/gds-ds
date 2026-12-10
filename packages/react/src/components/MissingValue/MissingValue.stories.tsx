@@ -18,6 +18,7 @@ const reasons: MissingReason[] = [
   'confidential',
   'pending',
   'not-applicable',
+  'no-evidence',
 ];
 
 export const AllReasons: Story = {
