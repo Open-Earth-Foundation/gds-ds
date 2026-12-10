@@ -41,7 +41,8 @@ component that owns the value.
 
 - Use it for 2–5 views of the **same** content. For sections of a page use Tabs; for a form choice
   use RadioGroup; for an on/off setting use Switch.
-- Keep labels to one or two words. The group always needs an `aria-label`.
+- An option's label is one or two words and always one line: "Chart", "Table", "2050". It never
+  wraps. The group always needs an `aria-label`.
 - Don't use it for navigation between pages.
 
 ## Accessibility

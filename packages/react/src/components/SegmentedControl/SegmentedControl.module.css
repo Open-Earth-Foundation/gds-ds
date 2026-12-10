@@ -17,6 +17,7 @@
   background: transparent;
   font: var(--gds-type-label-md);
   letter-spacing: var(--gds-type-label-md-letter-spacing);
+  white-space: nowrap;
   color: var(--gds-color-text-secondary);
   cursor: pointer;
   transition:
