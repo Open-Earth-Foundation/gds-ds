@@ -143,5 +143,10 @@ describe('formatFileSize', () => {
     expect(formatFileSize(2_100_000, 'en')).toBe('2.1 MB');
     expect(formatFileSize(20_000_000, 'en')).toBe('20 MB');
     expect(formatFileSize(1_500, 'de')).toBe('1,5 kB');
+    // Spaces vary by locale (French uses a no-break space), so compare with plain spaces.
+    const plain = (s: string) => s.replace(/\s/g, ' ');
+    expect(plain(formatFileSize(2_100_000, 'fr'))).toBe('2,1 Mo');
+    expect(plain(formatFileSize(512, 'fr'))).toBe('512 octets');
+    expect(plain(formatFileSize(2_100_000, 'pt'))).toBe('2,1 MB');
   });
 });
