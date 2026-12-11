@@ -90,6 +90,7 @@
 }
 .item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--gds-space-gap-sm);
   padding: var(--gds-space-inset-sm) var(--gds-space-inset-md);
@@ -107,9 +108,11 @@
   height: var(--gds-size-icon-md);
   color: var(--gds-color-text-secondary);
 }
+/* The name comes first: when badges and buttons would squeeze it below a third of the reading
+   width (about 14 characters at label size), they wrap to their own line instead. */
 .body {
   display: grid;
-  flex: 1;
+  flex: 1 1 calc(var(--gds-size-reading-width) / 3);
   min-width: 0;
 }
 .heading {
@@ -138,4 +141,5 @@
   flex: none;
   align-items: center;
   gap: var(--gds-space-gap-xs);
+  margin-inline-start: auto;
 }

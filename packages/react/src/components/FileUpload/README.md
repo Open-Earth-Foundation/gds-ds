@@ -56,7 +56,7 @@ ul.gds-file-upload__list
 
 **List:** every `<ul>` prop. Give it an `aria-label`.
 
-**Item:** `name` (required; long names end in an ellipsis, the full name is in the `title`), `meta` (size, page count), `error` (sets invalid), `children` (trailing badges and buttons), plus every `<li>` prop.
+**Item:** `name` (required; long names end in an ellipsis, the full name is in the `title`; when badges and buttons would leave the name less than a third of the reading width, they wrap to their own line), `meta` (size, page count), `error` (sets invalid), `children` (trailing badges and buttons), plus every `<li>` prop.
 
 **Helpers:** `formatFileSize(bytes, locale?)` gives "2.1 MB" in the reader's locale (decimal units, as operating systems show them). `sortFiles(files, { accept, maxSize, multiple })` is the dropzone's own check, for files that arrive another way.
 
