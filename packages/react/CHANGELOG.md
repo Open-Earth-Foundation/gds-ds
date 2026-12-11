@@ -1,5 +1,15 @@
 # @open-earth-foundation/gds-react
 
+## 0.2.0
+
+### Minor Changes
+
+- c518bce: Add Drawer: a side panel on Base UI's Drawer (focus trap, Escape, backdrop, swipe to dismiss), from the end or start edge, with a title, description, scrolling body and pinned footer, styled with the dialog aliases.
+- 685bcf7: Add Citation and EvidenceBox: a document-and-page chip (as text, a link or a button), and a box that shows an answer's sources with an optional quote, note and actions, or "No evidence found" with a hint. Also adds `formatPages`.
+- a7bdec0: Add FileUpload: a dropzone that picks or receives files and sorts them by type, size and count, and a list to show them with their size, error and actions. Also adds `formatFileSize`, `sortFiles`, `UploadIcon` and `FileIcon`.
+- a0b4f03: Add MissingValue: the shared "— not estimated" display for absent data (principle 10), with GPC notation-key reasons (NE, NO, IE, C) plus pending, not applicable and no evidence (for AI drafts that found nothing in their sources).
+- 5d6a1cd: Add SegmentedControl: a single-select, never-empty switch between views of the same content (e.g. chart and table), on Base UI ToggleGroup.
+
 ## 0.1.2
 
 ### Patch Changes
