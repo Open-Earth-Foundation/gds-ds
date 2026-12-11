@@ -1,7 +1,7 @@
 {
   "name": "@open-earth-foundation/gds-charts",
   "version": "0.1.2",
-  "description": "GDS chart theme for Highcharts, built from the chart.* tokens, with the helpers modules share.",
+  "description": "GDS charts: the Highcharts theme built from the chart.* tokens, the helpers modules share, and React wrappers that render safely on the server.",
   "license": "MIT",
   "author": "Carlos Graffi <carlos.graffi@gmail.com>",
   "repository": {
@@ -23,6 +23,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
     }
   },
   "scripts": {
@@ -32,10 +36,22 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "highcharts": ">=11"
+    "@open-earth-foundation/gds-react": "workspace:^",
+    "highcharts": ">=12",
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
   },
   "peerDependenciesMeta": {
+    "@open-earth-foundation/gds-react": {
+      "optional": true
+    },
     "highcharts": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
       "optional": true
     }
   },
@@ -43,6 +59,16 @@
     "@open-earth-foundation/gds-tokens": "workspace:*"
   },
   "devDependencies": {
+    "@open-earth-foundation/gds-react": "workspace:*",
+    "@storybook/react-vite": "^10.6.6",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "highcharts": "^13.1.1",
+    "jsdom": "^31.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^5.9.3",
     "vitest": "^5.1.0"
   }

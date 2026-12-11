@@ -1,4 +1,10 @@
-import { seriesColor, estimatedSeriesOptions, referenceLine, highchartsTheme } from './index';
+import {
+  seriesColor,
+  estimatedSeriesOptions,
+  referenceLine,
+  highchartsTheme,
+  withGdsTheme,
+} from './index';
 
 describe('@open-earth-foundation/gds-charts', () => {
   it('wraps series colours after the eighth', () => {
@@ -10,5 +16,23 @@ describe('@open-earth-foundation/gds-charts', () => {
   });
   it('builds a reference line from the reference token', () => {
     expect(referenceLine(100, 'Target').color).toBe(highchartsTheme('light').gds.reference);
+  });
+  it('puts the theme under chart options without mutating the shared theme', () => {
+    const options = withGdsTheme({ chart: { type: 'column', height: 300 }, title: { text: 'X' } });
+    expect(options.colors).toEqual([...highchartsTheme('light').colors]);
+    expect(options.chart).toMatchObject({
+      type: 'column',
+      height: 300,
+      backgroundColor: highchartsTheme('light').chart.backgroundColor,
+    });
+    expect(options.title).toMatchObject({ text: 'X' });
+    expect(options).not.toHaveProperty('gds');
+    (options.chart as { height: number }).height = 1;
+    expect(withGdsTheme({}).chart).not.toHaveProperty('height');
+  });
+  it('follows the requested mode', () => {
+    expect(withGdsTheme({}, 'dark').chart).toMatchObject({
+      backgroundColor: highchartsTheme('dark').chart.backgroundColor,
+    });
   });
 });
