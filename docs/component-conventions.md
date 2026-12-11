@@ -38,10 +38,31 @@ Button/
   README.md           purpose, anatomy, props, tokens, do and don't, accessibility
 ```
 
+## Story text and the Language switch
+
+Components hold no translated text: the app passes it in. Storybook's toolbar has a **Language** switch (English, Deutsch, Español, Français, Português, CityCatalyst's languages) that sets `<html lang>` and `globals.locale`. A story with visible text reads it and passes text in that language, so one story checks how every language fits:
+
+```tsx
+type Locale = 'en' | 'de' | 'es' | 'fr' | 'pt';
+const copy: Record<Locale, { label: string }> = {
+  en: { label: 'Upload your documents' },
+  de: { label: 'Laden Sie Ihre Dokumente hoch' },
+  // es, fr, pt
+};
+
+export const Default: Story = {
+  render: (args, { globals }) => (
+    <FileUpload.Dropzone {...args} label={copy[(globals.locale ?? 'en') as Locale].label} />
+  ),
+};
+```
+
+Pass the locale to anything that formats (`formatFileSize(size, locale)`, `Intl`). German is usually the longest: check it before review.
+
 ## Done means
 
 - [ ] Anatomy in the doc comment and the README match the DOM
-- [ ] Every variant and state has a story; light and dark both checked
+- [ ] Every variant and state has a story; light and dark both checked; story text follows the Language switch
 - [ ] Tests cover the role, the accessible name, the state attributes and keyboard use
 - [ ] `pnpm verify` green
 - [ ] Figma component built from the same tokens, one page, same name (once the Figma library exists)
