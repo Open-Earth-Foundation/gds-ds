@@ -84,3 +84,28 @@
   background: var(--gds-ai-marker-icon);
   border-color: transparent;
 }
+
+/* Where a piece of work stands: the brand's outlined, upper-case status. Last, so `variant` does not change it. */
+.root[data-kind='draft'],
+.root[data-kind='working'],
+.root[data-kind='ready'] {
+  background: transparent;
+  border: var(--gds-border-default) solid currentColor;
+  font: var(--gds-type-label-overline);
+  letter-spacing: var(--gds-type-label-overline-letter-spacing);
+  text-transform: uppercase;
+}
+.root[data-kind='draft'] {
+  color: var(--gds-badge-draft-fg);
+}
+.root[data-kind='working'] {
+  color: var(--gds-badge-working-fg);
+}
+.root[data-kind='ready'] {
+  color: var(--gds-badge-ready-fg);
+}
+.root[data-kind='draft'] .dot,
+.root[data-kind='working'] .dot,
+.root[data-kind='ready'] .dot {
+  background: currentColor;
+}

@@ -2,7 +2,17 @@ import type { ComponentProps } from 'react';
 import { join } from '../../utils';
 import styles from './Badge.module.css';
 
-export type BadgeKind = 'good' | 'warning' | 'critical' | 'info' | 'neutral' | 'ai';
+export type BadgeKind =
+  | 'good'
+  | 'warning'
+  | 'critical'
+  | 'info'
+  | 'neutral'
+  | 'ai'
+  /** Where a piece of work stands. These three are outlined and upper-case; `variant` does not apply. */
+  | 'draft'
+  | 'working'
+  | 'ready';
 
 export interface BadgeProps extends Omit<ComponentProps<'span'>, 'className'> {
   kind?: BadgeKind;

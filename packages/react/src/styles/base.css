@@ -1,10 +1,13 @@
-/* GDS base: the few global rules components rely on. Import once after @open-earth-foundation/gds-tokens/css. */
+/* GDS base: the few global rules components rely on. Import once after @open-earth-foundation/gds-tokens/css
+   and @open-earth-foundation/gds-tokens/fonts.css. */
 
 :where(:root) {
   font: var(--gds-type-text-md);
   letter-spacing: var(--gds-type-text-md-letter-spacing);
+  /* The brand sets figures tabular in display and text alike, so numbers line up wherever they appear. */
+  font-variant-numeric: tabular-nums;
   color: var(--gds-color-text-primary);
-  background: var(--gds-color-surface-base);
+  background: var(--gds-color-surface-page);
   -webkit-font-smoothing: antialiased;
 }
 

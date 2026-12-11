@@ -1,0 +1,220 @@
+/* Review / Brand before and after: every component twice, in aligned rows. Tokens only. */
+.root {
+  display: grid;
+  gap: var(--gds-space-gap-xl);
+  padding: var(--gds-space-inset-xl) var(--gds-space-gutter) var(--gds-space-section);
+  color: var(--gds-color-text-primary);
+}
+.head {
+  display: grid;
+  gap: var(--gds-space-gap-sm);
+}
+.title {
+  margin: 0;
+  font: var(--gds-type-display-lg);
+  letter-spacing: var(--gds-type-display-lg-letter-spacing);
+  color: var(--gds-color-text-heading);
+}
+.lede {
+  margin: 0;
+  max-width: var(--gds-size-reading-width);
+  font: var(--gds-type-text-md);
+  color: var(--gds-color-text-secondary);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gds-space-gap-xs) var(--gds-space-gap-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--gds-type-label-sm);
+}
+.nav a {
+  color: var(--gds-color-text-link);
+}
+
+/* One grid for the column heads and every row, so the two versions line up. */
+.grid {
+  display: grid;
+  grid-template-columns: calc(var(--gds-size-layout-sidebar) / 2) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gds-space-gap-sm) var(--gds-space-gap-md);
+  align-items: stretch;
+}
+.cols {
+  position: sticky;
+  top: 0;
+  z-index: var(--gds-z-sticky);
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding: var(--gds-space-inset-sm) 0;
+  background: var(--gds-color-surface-page);
+  border-bottom: var(--gds-border-width-1) solid var(--gds-color-border-default);
+}
+.col {
+  margin: 0;
+  font: var(--gds-type-label-overline);
+  letter-spacing: var(--gds-type-label-overline-letter-spacing);
+  text-transform: uppercase;
+  color: var(--gds-color-text-secondary);
+}
+.component {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: var(--gds-space-gap-lg);
+  font: var(--gds-type-display-sm);
+  letter-spacing: var(--gds-type-display-sm-letter-spacing);
+  scroll-margin-top: var(--gds-space-12);
+  color: var(--gds-color-text-heading);
+}
+.name {
+  margin: 0;
+  padding-top: var(--gds-space-inset-md);
+  font: var(--gds-type-text-sm);
+  color: var(--gds-color-text-secondary);
+}
+
+/* A cell paints its own page colour, so the 0.1.2 cell shows 0.1.2's page and text colour. */
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: var(--gds-space-inset-md);
+  overflow: auto;
+  background: var(--gds-color-surface-page);
+  border: var(--gds-border-width-1) solid var(--gds-color-border-subtle);
+  border-radius: var(--gds-radius-container);
+}
+.cell > * {
+  min-width: 0;
+}
+
+/* What 0.1.2 did not have. */
+.none {
+  justify-content: center;
+  font: var(--gds-type-text-sm);
+  color: var(--gds-color-text-tertiary);
+}
+.tag {
+  margin-left: var(--gds-space-gap-sm);
+  font: var(--gds-type-label-sm);
+  color: var(--gds-color-text-secondary);
+}
+.note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: var(--gds-type-text-sm);
+  color: var(--gds-color-text-secondary);
+}
+
+/* Tokens: a cell that holds a list (ramps, roles, type roles) instead of one component. */
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  align-content: start;
+  justify-content: stretch;
+  gap: var(--gds-space-gap-sm);
+}
+.absent {
+  font: var(--gds-type-text-sm);
+  color: var(--gds-color-text-tertiary);
+}
+.ramp {
+  display: grid;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
+.rampName {
+  font: var(--gds-type-label-sm);
+  color: var(--gds-color-text-secondary);
+}
+.steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, var(--gds-size-control-lg));
+  gap: var(--gds-space-gap-xs);
+}
+.step {
+  display: grid;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
+.stepColor {
+  height: var(--gds-size-control-md);
+  border: var(--gds-border-width-1) solid var(--gds-color-border-subtle);
+  border-radius: var(--gds-radius-1);
+}
+.stepLabel {
+  font: var(--gds-type-code-md);
+  font-size: var(--gds-type-text-xs-font-size);
+  color: var(--gds-color-text-secondary);
+  white-space: nowrap;
+}
+.role {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  min-width: 0;
+}
+.roleChip {
+  width: var(--gds-size-control-sm);
+  height: var(--gds-size-icon-lg);
+  border: var(--gds-border-width-1) solid var(--gds-color-border-subtle);
+  border-radius: var(--gds-radius-1);
+}
+.roleNone {
+  border-style: dashed;
+}
+.roleName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--gds-type-text-sm);
+}
+.roleValue {
+  font: var(--gds-type-code-md);
+  font-size: var(--gds-type-text-xs-font-size);
+  color: var(--gds-color-text-secondary);
+}
+.type {
+  display: grid;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+  padding-bottom: var(--gds-space-gap-sm);
+  border-bottom: var(--gds-border-width-1) solid var(--gds-color-border-subtle);
+}
+.typeMeta {
+  font: var(--gds-type-code-md);
+  font-size: var(--gds-type-text-xs-font-size);
+  color: var(--gds-color-text-secondary);
+}
+.typeText {
+  overflow-wrap: anywhere;
+}
+
+/* Overlays and the shell need a page of their own: each side is the story in a frame. */
+.frame {
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+.frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* The shell is drawn at twice the cell's width and scaled down, so it shows its desktop layout. */
+.frame.wide iframe {
+  width: 200%;
+  height: 200%;
+  flex: none;
+  transform: scale(0.5);
+  transform-origin: top left;
+}
+.frame.wide {
+  align-items: flex-start;
+}

@@ -1,6 +1,6 @@
 # Badge
 
-A short status word. Six kinds, two variants. No behavior.
+A short status word. Six status kinds in two variants, and three workflow kinds. No behavior.
 
 ## Anatomy
 
@@ -12,11 +12,11 @@ span.gds-badge[data-kind][data-variant]
 
 ## Props
 
-`kind`: `good` `warning` `critical` `info` `neutral` `ai` (default `neutral`). `variant`: `subtle` (default) or `solid`. `dot`.
+`kind`: `good` `warning` `critical` `info` `neutral` `ai` (default `neutral`), or where a piece of work stands: `draft` `working` `ready`. `variant`: `subtle` (default) or `solid`; the workflow kinds are always outlined and upper-case. `dot`.
 
 ## Tokens
 
-`badge.<kind>.bg` / `.fg`, `badge.radius`, `badge.padding-x`, `badge.type`; `ai` reads `ai-marker.*`; solid reads `color.status.<kind>.solid`. The label's line is capped at half of `size.reading-width`.
+`badge.<kind>.bg` / `.fg` (the workflow kinds have `.fg` only: it is the text and the outline), `badge.radius`, `badge.padding-x`, `badge.type`; `ai` reads `ai-marker.*`; solid reads `color.status.<kind>.solid`. The label's line is capped at half of `size.reading-width`.
 
 ## Do and don't
 

@@ -1,0 +1,75 @@
+/* Fills its positioned parent and sits behind what follows it. Nothing here is an image: the glow is a
+   gradient, the halo a shadow, the rings are borders. */
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A shape's own variables: where its centre is, its diameter, and the colours of its tone. */
+.shape {
+  --backdrop-x: 50%;
+  --backdrop-y: 50%;
+  --backdrop-size: calc(var(--gds-size-layout-content-max) / 4);
+  --backdrop-gradient: var(--gds-glow-gradient-yellow);
+  --backdrop-glow: var(--gds-color-tone-yellow-glow);
+  --backdrop-line: var(--gds-color-tone-yellow-line);
+
+  position: absolute;
+  left: var(--backdrop-x);
+  top: var(--backdrop-y);
+  width: var(--backdrop-size);
+  height: var(--backdrop-size);
+  border-radius: var(--gds-radius-pill);
+  transform: translate(-50%, -50%);
+}
+.shape[data-tone='blue'] {
+  --backdrop-gradient: var(--gds-glow-gradient-blue);
+  --backdrop-glow: var(--gds-color-tone-blue-glow);
+  --backdrop-line: var(--gds-color-tone-blue-line);
+}
+.shape[data-tone='green'] {
+  --backdrop-gradient: var(--gds-glow-gradient-green);
+  --backdrop-glow: var(--gds-color-tone-green-glow);
+  --backdrop-line: var(--gds-color-tone-green-line);
+}
+.shape[data-tone='lime'] {
+  --backdrop-gradient: var(--gds-glow-gradient-lime);
+  --backdrop-glow: var(--gds-color-tone-lime-glow);
+  --backdrop-line: var(--gds-color-tone-lime-line);
+}
+.shape[data-tone='navy'] {
+  --backdrop-gradient: var(--gds-glow-gradient-navy);
+  --backdrop-glow: var(--gds-color-tone-navy-glow);
+  --backdrop-line: var(--gds-color-tone-navy-line);
+}
+
+/* The brand's radial gradient: the hue at its centre, nothing at its edge. */
+.glow {
+  background: radial-gradient(closest-side, var(--backdrop-gradient));
+}
+/* The brand's halo: a disc in the page colour, a shadow in the hue at 40% with no offset, and a blur that
+   is a share of the disc's size. */
+.halo {
+  --backdrop-size: calc(var(--gds-size-layout-content-max) / 2);
+
+  background: var(--gds-color-surface-page);
+  box-shadow: 0 0 calc(var(--backdrop-size) * var(--gds-glow-blur-halo)) var(--backdrop-glow);
+}
+/* The brand's rings: dashed circles one border wide. */
+.rings {
+  --backdrop-size: calc(var(--gds-size-layout-content-max) * 0.3);
+
+  border: var(--gds-border-default) dashed var(--backdrop-line);
+}
+.ring {
+  position: absolute;
+  inset: 11%;
+  border: var(--gds-border-default) dashed var(--backdrop-line);
+  border-radius: var(--gds-radius-pill);
+}
+.ring + .ring {
+  inset: 24.5%;
+}

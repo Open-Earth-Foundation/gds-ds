@@ -26,7 +26,7 @@
   margin: 0;
   font: var(--gds-card-title-type);
   letter-spacing: var(--gds-card-title-type-letter-spacing);
-  color: var(--gds-color-text-primary);
+  color: var(--gds-color-text-heading);
 }
 .actions {
   display: flex;

@@ -1,6 +1,6 @@
 # Tabs
 
-Sections of one page, one visible at a time. Base UI `Tabs` with the indicator sliding under the active tab.
+Sections of one page, one visible at a time. Base UI `Tabs`, drawn as the brand's filled tabs: each tab is a block, and the selected one takes the navy fill.
 
 ## Anatomy
 
@@ -8,7 +8,6 @@ Sections of one page, one visible at a time. Base UI `Tabs` with the indicator s
 .gds-tabs
   .gds-tabs__list[role=tablist]
     .gds-tabs__tab[data-active][data-disabled]*   (+ .gds-tabs__count)
-    .gds-tabs__indicator                           (Base UI Tabs.Indicator; position from --active-tab-left/width)
   .gds-tabs__panel[role=tabpanel]*
 ```
 
@@ -31,7 +30,7 @@ The selected state is Base UI's `data-active`, kept as is rather than renamed.
 
 ## Tokens
 
-`tabs.fg`, `tabs.fg-active`, `tabs.indicator`, `tabs.border`, `tabs.type`.
+`tabs.bg` and `tabs.fg` for a tab, `tabs.bg-hover` under the pointer, `tabs.indicator` (the fill) and `tabs.fg-active` for the selected one, `tabs.radius`, `tabs.padding-x`, `tabs.type`. `tabs.border` is no longer drawn.
 
 ## Do and don't
 
