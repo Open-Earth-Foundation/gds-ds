@@ -23,6 +23,10 @@ export type {
   FileRejection,
   FileRejectionReason,
 } from './components/FileUpload/FileUpload';
+export { Citation, formatPages } from './components/Citation/Citation';
+export type { CitationProps } from './components/Citation/Citation';
+export { EvidenceBox } from './components/EvidenceBox/EvidenceBox';
+export type { EvidenceBoxProps } from './components/EvidenceBox/EvidenceBox';
 export { Card } from './components/Card/Card';
 export type { CardProps } from './components/Card/Card';
 export { Badge } from './components/Badge/Badge';
