@@ -1,0 +1,62 @@
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Drawer } from './Drawer';
+import { Button } from '../Button/Button';
+
+function Contents({ side }: { side?: 'start' | 'end' }) {
+  return (
+    <Drawer.Root side={side}>
+      <Drawer.Trigger render={<Button variant="secondary" />}>Contents</Drawer.Trigger>
+      <Drawer.Popup
+        title="CRVA contents"
+        description="Jump to any part"
+        footer={<Drawer.Close render={<Button variant="secondary" />}>Done</Drawer.Close>}
+      >
+        <a href="#a">Part A: city context</a>
+      </Drawer.Popup>
+    </Drawer.Root>
+  );
+}
+
+describe('Drawer', () => {
+  it('opens from the trigger, names itself, and closes from the footer', async () => {
+    render(<Contents />);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Contents' }));
+    const drawer = screen.getByRole('dialog', { name: 'CRVA contents' });
+    expect(drawer).toHaveAccessibleDescription('Jump to any part');
+    expect(screen.getByRole('link', { name: 'Part A: city context' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Done' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('closes with Escape and with the close button', async () => {
+    render(<Contents />);
+    await userEvent.click(screen.getByRole('button', { name: 'Contents' }));
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+
+    await userEvent.click(screen.getByRole('button', { name: 'Contents' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('opens from the side given, end by default', async () => {
+    const { unmount } = render(<Contents />);
+    await userEvent.click(screen.getByRole('button', { name: 'Contents' }));
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-side', 'end');
+    unmount();
+    render(<Contents side="start" />);
+    await userEvent.click(screen.getByRole('button', { name: 'Contents' }));
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-side', 'start');
+  });
+
+  it('takes a translated close label', async () => {
+    render(
+      <Drawer.Root defaultOpen>
+        <Drawer.Popup title="Inhalt" closeLabel="Schließen" />
+      </Drawer.Root>,
+    );
+    expect(await screen.findByRole('button', { name: 'Schließen' })).toBeInTheDocument();
+  });
+});
