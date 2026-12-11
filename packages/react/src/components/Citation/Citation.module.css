@@ -1,0 +1,52 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gds-space-gap-xs);
+  max-width: 100%;
+  min-height: var(--gds-size-icon-lg);
+  padding: 0 var(--gds-space-inset-sm);
+  border: var(--gds-border-default) solid var(--gds-color-border-subtle);
+  border-radius: var(--gds-radius-control);
+  background: var(--gds-color-surface-base);
+  font: var(--gds-type-text-sm);
+  letter-spacing: var(--gds-type-text-sm-letter-spacing);
+  color: var(--gds-color-text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* As a link or button it looks the same, and shows it can be pressed. */
+.root[data-interactive] {
+  cursor: pointer;
+  transition: border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+.root[data-interactive]:hover {
+  border-color: var(--gds-color-border-strong);
+}
+.root[data-interactive]:hover .label {
+  text-decoration: underline;
+}
+.icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--gds-size-icon-sm);
+  height: var(--gds-size-icon-sm);
+  color: var(--gds-color-text-secondary);
+}
+.icon > :global(svg) {
+  width: 100%;
+  height: 100%;
+}
+/* Half the reading width keeps a long document name on one line, ending in an ellipsis. */
+.label {
+  min-width: 0;
+  max-width: calc(var(--gds-size-reading-width) / 2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pages {
+  flex: none;
+  color: var(--gds-color-text-secondary);
+}
+.pages::before {
+  content: '· ';
+}
