@@ -34,6 +34,8 @@ export type { BadgeProps, BadgeKind } from './components/Badge/Badge';
 export { Alert } from './components/Alert/Alert';
 export type { AlertProps, AlertKind } from './components/Alert/Alert';
 export { Dialog } from './components/Dialog/Dialog';
+export { Drawer } from './components/Drawer/Drawer';
+export type { DrawerProps, DrawerPopupProps, DrawerSide } from './components/Drawer/Drawer';
 export { Table } from './components/Table/Table';
 export { Tooltip, TooltipProvider } from './components/Tooltip/Tooltip';
 export type { TooltipProps } from './components/Tooltip/Tooltip';
