@@ -1,6 +1,6 @@
 {
   "name": "@open-earth-foundation/gds-charts",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "GDS charts: the Highcharts theme built from the chart.* tokens, the helpers modules share, and React wrappers that render safely on the server.",
   "license": "MIT",
   "author": "Carlos Graffi <carlos.graffi@gmail.com>",

@@ -10,6 +10,11 @@ export type { RadioGroupProps, RadioProps } from './components/RadioGroup/RadioG
 export { Switch } from './components/Switch/Switch';
 export type { SwitchProps } from './components/Switch/Switch';
 export { Tabs } from './components/Tabs/Tabs';
+export { SegmentedControl } from './components/SegmentedControl/SegmentedControl';
+export type {
+  SegmentedControlProps,
+  SegmentedControlItemProps,
+} from './components/SegmentedControl/SegmentedControl';
 export { Card } from './components/Card/Card';
 export type { CardProps } from './components/Card/Card';
 export { Badge } from './components/Badge/Badge';
@@ -21,6 +26,8 @@ export { Table } from './components/Table/Table';
 export { Tooltip, TooltipProvider } from './components/Tooltip/Tooltip';
 export type { TooltipProps } from './components/Tooltip/Tooltip';
 export { KeyFigure } from './components/KeyFigure/KeyFigure';
+export { MissingValue } from './components/MissingValue/MissingValue';
+export type { MissingValueProps, MissingReason } from './components/MissingValue/MissingValue';
 export type { KeyFigureProps } from './components/KeyFigure/KeyFigure';
 export { AppShell } from './components/AppShell/AppShell';
 export * from './icons';
