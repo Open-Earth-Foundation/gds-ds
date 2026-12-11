@@ -1,0 +1,145 @@
+.root {
+  display: grid;
+}
+.zone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--gds-space-gap-xs);
+  padding: var(--gds-space-inset-xl) var(--gds-space-inset-lg);
+  border: var(--gds-border-default) dashed var(--gds-color-border-strong);
+  border-radius: var(--gds-radius-container);
+  background: var(--gds-color-surface-base);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+.zone:hover {
+  background: var(--gds-color-surface-subtle);
+}
+/* The input is hidden, so the zone shows its focus ring. */
+.zone:has(.input:focus-visible) {
+  outline: var(--gds-focus-ring-width) solid var(--gds-focus-ring-color);
+  outline-offset: var(--gds-focus-ring-offset);
+}
+.root[data-dragging] .zone {
+  border-style: solid;
+  border-color: var(--gds-color-border-focus);
+  background: var(--gds-color-interactive-selected-subtle-bg);
+}
+.root[data-invalid] .zone {
+  border-color: var(--gds-color-status-critical-border);
+}
+.root[data-disabled] .zone {
+  border-color: var(--gds-color-border-subtle);
+  background: var(--gds-color-surface-muted);
+  color: var(--gds-color-text-disabled);
+  cursor: not-allowed;
+}
+/* Visually hidden but focusable; the label opens it. */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.icon {
+  display: inline-flex;
+  width: var(--gds-size-icon-lg);
+  height: var(--gds-size-icon-lg);
+  color: var(--gds-color-text-secondary);
+}
+.icon > :global(svg),
+.fileIcon > :global(svg) {
+  width: 100%;
+  height: 100%;
+}
+.label {
+  font: var(--gds-type-label-md);
+  letter-spacing: var(--gds-type-label-md-letter-spacing);
+  color: var(--gds-color-text-primary);
+}
+.help {
+  font: var(--gds-type-text-sm);
+  letter-spacing: var(--gds-type-text-sm-letter-spacing);
+  color: var(--gds-color-text-secondary);
+}
+.error,
+.itemError {
+  font: var(--gds-type-text-sm);
+  letter-spacing: var(--gds-type-text-sm-letter-spacing);
+  color: var(--gds-color-status-critical-fg);
+}
+.root[data-disabled] .icon,
+.root[data-disabled] .label,
+.root[data-disabled] .help {
+  color: var(--gds-color-text-disabled);
+}
+
+.list {
+  display: grid;
+  gap: var(--gds-space-gap-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  padding: var(--gds-space-inset-sm) var(--gds-space-inset-md);
+  border: var(--gds-border-default) solid var(--gds-color-border-subtle);
+  border-radius: var(--gds-radius-control);
+  background: var(--gds-color-surface-base);
+}
+.item[data-invalid] {
+  border-color: var(--gds-color-status-critical-border);
+}
+.fileIcon {
+  display: inline-flex;
+  flex: none;
+  width: var(--gds-size-icon-md);
+  height: var(--gds-size-icon-md);
+  color: var(--gds-color-text-secondary);
+}
+/* The name comes first: when badges and buttons would squeeze it below a third of the reading
+   width (about 14 characters at label size), they wrap to their own line instead. */
+.body {
+  display: grid;
+  flex: 1 1 calc(var(--gds-size-reading-width) / 3);
+  min-width: 0;
+}
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
+.name {
+  overflow: hidden;
+  font: var(--gds-type-label-md);
+  letter-spacing: var(--gds-type-label-md-letter-spacing);
+  color: var(--gds-color-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.meta {
+  flex: none;
+  font: var(--gds-type-text-sm);
+  letter-spacing: var(--gds-type-text-sm-letter-spacing);
+  color: var(--gds-color-text-secondary);
+  white-space: nowrap;
+}
+.actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gds-space-gap-xs);
+  margin-inline-start: auto;
+}

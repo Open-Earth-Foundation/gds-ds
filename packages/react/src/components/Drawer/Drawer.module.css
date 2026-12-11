@@ -1,0 +1,114 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--gds-z-overlay);
+  background: var(--gds-dialog-scrim);
+  transition: opacity var(--gds-dialog-duration) var(--gds-motion-easing-standard);
+}
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+/* Base UI's positioning layer: it takes the swipe gestures; the popup inside does the drawing. */
+.viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--gds-z-overlay);
+  pointer-events: none;
+}
+/* Width: about 60% of the reading width (25rem), never wider than the screen minus a gutter. */
+.root {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: min(calc(100% - var(--gds-space-inset-xl)), calc(var(--gds-size-reading-width) * 0.6));
+  background: var(--gds-dialog-bg);
+  color: var(--gds-color-text-primary);
+  box-shadow: var(--gds-dialog-elevation);
+  pointer-events: auto;
+  /* Base UI moves focus onto the panel when it opens and announces it as a dialog; a ring around
+     a whole screen edge reads as a glitch, so the panel itself shows none. Controls inside keep
+     the global focus ring. */
+  outline: none;
+  /* While the person swipes, Base UI moves it by --drawer-swipe-movement-x; otherwise that is 0. */
+  transform: translateX(var(--drawer-swipe-movement-x, 0));
+  transition: transform var(--gds-dialog-duration) var(--gds-motion-easing-standard);
+}
+.root[data-side='end'] {
+  right: 0;
+}
+.root[data-side='start'] {
+  left: 0;
+}
+.root[data-side='end'][data-starting-style],
+.root[data-side='end'][data-ending-style] {
+  transform: translateX(100%);
+}
+.root[data-side='start'][data-starting-style],
+.root[data-side='start'][data-ending-style] {
+  transform: translateX(-100%);
+}
+.root[data-swiping] {
+  transition: none;
+}
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gds-space-gap-md);
+  padding: var(--gds-dialog-padding);
+  padding-bottom: var(--gds-space-inset-md);
+  border-bottom: var(--gds-border-default) solid var(--gds-color-border-subtle);
+}
+.heading {
+  display: grid;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  font: var(--gds-dialog-title-type);
+  letter-spacing: var(--gds-dialog-title-type-letter-spacing);
+}
+.description {
+  margin: 0;
+  font: var(--gds-type-text-sm);
+  letter-spacing: var(--gds-type-text-sm-letter-spacing);
+  color: var(--gds-color-text-secondary);
+}
+.close {
+  display: inline-grid;
+  place-items: center;
+  width: var(--gds-size-control-sm);
+  height: var(--gds-size-control-sm);
+  flex: none;
+  margin: calc(var(--gds-space-inset-xs) * -1) calc(var(--gds-space-inset-xs) * -1) 0 0;
+  border: 0;
+  border-radius: var(--gds-radius-pill);
+  background: transparent;
+  color: var(--gds-color-icon-secondary);
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--gds-color-interactive-subtle-hover);
+  color: var(--gds-color-text-primary);
+}
+.close > :global(svg) {
+  width: var(--gds-size-icon-sm);
+  height: var(--gds-size-icon-sm);
+}
+/* Only the body scrolls; the header and footer stay put. */
+.body {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--gds-space-inset-md) var(--gds-dialog-padding);
+}
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gds-space-gap-sm);
+  padding: var(--gds-space-inset-md) var(--gds-dialog-padding);
+  border-top: var(--gds-border-default) solid var(--gds-color-border-subtle);
+}

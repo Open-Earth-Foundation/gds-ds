@@ -15,6 +15,18 @@ export type {
   SegmentedControlProps,
   SegmentedControlItemProps,
 } from './components/SegmentedControl/SegmentedControl';
+export { FileUpload, formatFileSize, sortFiles } from './components/FileUpload/FileUpload';
+export type {
+  FileUploadDropzoneProps,
+  FileUploadListProps,
+  FileUploadItemProps,
+  FileRejection,
+  FileRejectionReason,
+} from './components/FileUpload/FileUpload';
+export { Citation, formatPages } from './components/Citation/Citation';
+export type { CitationProps } from './components/Citation/Citation';
+export { EvidenceBox } from './components/EvidenceBox/EvidenceBox';
+export type { EvidenceBoxProps } from './components/EvidenceBox/EvidenceBox';
 export { Card } from './components/Card/Card';
 export type { CardProps } from './components/Card/Card';
 export { Badge } from './components/Badge/Badge';
@@ -22,6 +34,8 @@ export type { BadgeProps, BadgeKind } from './components/Badge/Badge';
 export { Alert } from './components/Alert/Alert';
 export type { AlertProps, AlertKind } from './components/Alert/Alert';
 export { Dialog } from './components/Dialog/Dialog';
+export { Drawer } from './components/Drawer/Drawer';
+export type { DrawerProps, DrawerPopupProps, DrawerSide } from './components/Drawer/Drawer';
 export { Table } from './components/Table/Table';
 export { Tooltip, TooltipProvider } from './components/Tooltip/Tooltip';
 export type { TooltipProps } from './components/Tooltip/Tooltip';
