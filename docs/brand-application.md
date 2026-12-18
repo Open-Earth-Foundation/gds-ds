@@ -1,5 +1,13 @@
 # Brand application
 
+> **Superseded on 18 December 2026.** This page records the interim brand that was built from Parallel's PDF guideline before the final design system existed. On 18 December 2026 Carlos Graffi decided that the Figma file 1508 delivered replaces it, and GDS 1.0 is that system as delivered. Three decisions recorded below no longer hold:
+>
+> 1. **Navy is the primary colour and the colour of text.** In 1.0 text and the primary button are black (`color.content.default.primary`, `button.primary.*`), and each tool has its own colour (`data-gds-tool`).
+> 2. **Yellow is the colour of every forward action.** In 1.0 yellow is the one Action that needs the user, at most one per view (`button.action.*`, `color.surface.highlight.base`).
+> 3. **One corner, 6px.** In 1.0 corners follow the Figma radius roles (`radius.mark`, `small`, `control`, `container`, `tab`, `pane`, `pill`), and buttons are pills.
+>
+> Also gone: dark mode (a dark surface is the inverse layer), the blue `strong` button, the workflow badges, `IconDisc`, `StatusNode`, `Backdrop` and the glow tokens. None of these was published. What 1.0 is, and how to move to it, is in [handoff-1.0.md](./handoff-1.0.md) and [figma-parity.md](./figma-parity.md). The rest of this page is kept as the record of how the interim was reached.
+
 The GCoM Digital Service brand guideline from Parallel ("Digital Service Brand, UI style and guidelines", 2026/7, 16 pages) arrived on 30 November 2026. This page records how it was applied, what was decided provisionally, and what is still open.
 
 ## It was not a one-file swap

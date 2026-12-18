@@ -132,7 +132,7 @@ export const Welcome: Story = {
   ),
 };
 
-const CHAINS = ['button.action.bg', 'tag.radius', 'step.size', 'badge.good.fg'];
+const CHAINS = ['button.action.bg', 'tag.radius', 'step.radius', 'badge.good.fg'];
 
 export const Architecture: Story = {
   render: () => (

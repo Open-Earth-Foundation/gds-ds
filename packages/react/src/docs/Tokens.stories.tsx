@@ -1,6 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { CSSProperties, ReactNode } from 'react';
-import { descriptionOf, gdsOnly, under, v, valueOf } from './data';
+import { toolNames, tools } from '@open-earth-foundation/gds-tokens';
+import { Icon, iconNames } from '../components/Icon/Icon';
+import { Logo } from '../components/Logo/Logo';
+import { StatusIcon } from '../components/StatusIcon/StatusIcon';
+import { ToolIcon } from '../components/ToolIcon/ToolIcon';
+import {
+  deprecated,
+  descriptionOf,
+  gdsOnly,
+  gdsOnlyPaths,
+  removeIn,
+  under,
+  v,
+  valueOf,
+} from './data';
 import styles from './Docs.module.css';
 
 const meta = {
@@ -261,6 +275,271 @@ export const SpaceAndShape: Story = {
           prefix="elevation"
           sample={(path) => <span className={styles.box} style={{ boxShadow: v(path) }} />}
         />
+      </Section>
+    </Page>
+  ),
+};
+
+// The names a tool changes: the same eight in each of the seven tool files.
+const TOOL_ROLES = [
+  'color.surface.tool.base',
+  'color.surface.tool.accent',
+  'color.surface.tool.tint',
+  'color.surface.on-tool.selected',
+  'color.content.on-tool.primary',
+  'color.content.on-tool-accent.primary',
+  'color.line.border.on-tool',
+  'color.data.accent',
+];
+
+export const ToolThemes: Story = {
+  name: 'Tool themes',
+  render: () => (
+    <Page
+      title="Tool themes"
+      lede="Each of the seven tools has its colour. A screen, or any region of it, takes the colours of its tool from one attribute, data-gds-tool. Eight roles change; every component that reads them follows, and nothing else does."
+    >
+      <Section
+        title="The seven tools"
+        note="Digital Service is the default and needs no attribute. The ground carries the tool: top bar, steps band and footer. The accent is only a fill behind its own text colour. The data accent is the tool in a chart."
+      >
+        <div className={styles.tools}>
+          {tools.map((tool) => (
+            <div key={tool} className={styles.tool} data-gds-tool={tool}>
+              <div className={styles.toolGround}>
+                <ToolIcon tool={tool} tone="light" size="sm" />
+                <span className={styles.toolName}>{toolNames[tool]}</span>
+                <span className={styles.toolSelected}>Selected</span>
+                <span className={styles.toolAccent}>
+                  <Icon name="check" />
+                </span>
+              </div>
+              <div className={styles.toolRoles}>
+                <span className={styles.value}>data-gds-tool=&quot;{tool}&quot;</span>
+                {TOOL_ROLES.map((path) => (
+                  <div key={path} className={styles.swatch} title={descriptionOf(path)}>
+                    <span className={styles.chipSmall} style={{ background: v(path) }} />
+                    <span className={styles.meta}>
+                      <span className={styles.name}>{path.replace(/^color\./, '')}</span>
+                      <span className={styles.value}>{valueOf(path, tool)}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+    </Page>
+  ),
+};
+
+const LAYERS: {
+  name: string;
+  ground: string;
+  primary: string;
+  secondary?: string;
+  border: string;
+  note: string;
+  on: string;
+}[] = [
+  {
+    name: 'Default',
+    ground: 'color.surface.default.base',
+    primary: 'color.content.default.primary',
+    secondary: 'color.content.default.secondary',
+    border: 'color.line.border.strong',
+    note: 'The light layer: panes, cards, dialogs. surface.default.subtle is the page behind them, emphasized a quiet fill inside them.',
+    on: 'on="default"',
+  },
+  {
+    name: 'Inverse',
+    ground: 'color.surface.inverse.base',
+    primary: 'color.content.on-inverse.primary',
+    secondary: 'color.content.on-inverse.secondary',
+    border: 'color.line.border.on-inverse',
+    note: 'Dark panels: the input pane, the footer of a card, a tooltip. Not a mode: a dark panel sits next to light ones on the same screen.',
+    on: 'on="inverse"',
+  },
+  {
+    name: 'Highlight',
+    ground: 'color.surface.highlight.base',
+    primary: 'color.content.on-highlight.primary',
+    border: 'color.content.on-highlight.primary',
+    note: 'The yellow of the one thing that needs you: the Action button, the signal on a step, an attention tag. Never a ground for a region.',
+    on: 'set by the component',
+  },
+  {
+    name: 'Tool',
+    ground: 'color.surface.tool.base',
+    primary: 'color.content.on-tool.primary',
+    border: 'color.line.border.on-tool',
+    note: 'The ground of the tool you are in: top bar, steps band, footer. Components made for it (Steps, TopBar, ToolSwitcher) read the on-tool roles themselves.',
+    on: 'set by the component',
+  },
+];
+
+export const Layers: Story = {
+  render: () => (
+    <Page
+      title="Layers"
+      lede="There is no dark mode. A screen is made of layers, and each role says which layer it is for: content.default sits on surface.default, content.on-inverse on surface.inverse. A component is told its layer with the on prop; it does not guess it from the page."
+    >
+      <Section
+        title="The four grounds"
+        note="Pick the ground, then use the content and line roles named after it. Mixing layers (default text on an inverse panel) is the one mistake the names are there to prevent."
+      >
+        <div className={styles.layers}>
+          {LAYERS.map((layer) => (
+            <div
+              key={layer.name}
+              className={styles.layer}
+              style={{
+                background: v(layer.ground),
+                color: v(layer.primary),
+                borderColor: v(layer.border),
+              }}
+            >
+              <span className={styles.layerName}>{layer.name}</span>
+              <span className={styles.layerRole}>{layer.ground.replace(/^color\./, '')}</span>
+              <span className={styles.layerRole}>{layer.primary.replace(/^color\./, '')}</span>
+              {layer.secondary && (
+                <span className={styles.layerRole} style={{ color: v(layer.secondary) }}>
+                  {layer.secondary.replace(/^color\./, '')}
+                </span>
+              )}
+              <span className={styles.layerRole}>{layer.border.replace(/^color\./, '')}</span>
+              <span className={styles.layerNote}>{layer.note}</span>
+              <span className={styles.layerRole}>{layer.on}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section
+        title="In code"
+        note="Figma calls the property On, Layer or Surface depending on the component. In code it is always on, with the values default and inverse."
+      >
+        <pre className={styles.pre}>
+          {[
+            '<section style={{ background: "var(--gds-color-surface-inverse-base)" }}>',
+            '  <Button on="inverse">Save</Button>',
+            '  <Tag on="inverse" variant="dashed">Provisional</Tag>',
+            '</section>',
+          ].join('\n')}
+        </pre>
+      </Section>
+    </Page>
+  ),
+};
+
+const STATUSES = ['complete', 'in-progress', 'not-started'] as const;
+
+export const Icons: Story = {
+  render: () => (
+    <Page
+      title="Icons"
+      lede="The icons of the Figma file, drawn once and coloured by the text around them. An icon next to a label is decoration; an icon alone needs a label."
+    >
+      <Section
+        title="Interface icons"
+        note={`${iconNames.length} icons on a 16 px grid with a 1.5 px line that keeps its width at every size. <Icon name="…" size="sm | md | lg" />.`}
+      >
+        <div className={styles.icons}>
+          {iconNames.map((name) => (
+            <div key={name} className={styles.icon}>
+              <Icon name={name} size="lg" />
+              <span className={styles.value}>{name}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section
+        title="Tool icons"
+        note="One symbol per tool, in three tones: dark on a light ground, light on the tool ground, accent on the tool accent. The tool colour comes from data-gds-tool."
+      >
+        <div className={styles.icons}>
+          {tools.map((tool) => (
+            <div key={tool} className={styles.icon} data-gds-tool={tool}>
+              <ToolIcon tool={tool} tone="dark" />
+              <span className={styles.toolChip}>
+                <ToolIcon tool={tool} tone="light" />
+              </span>
+              <span className={styles.value}>{tool}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section
+        title="Status icons"
+        note="Where a piece of work stands: complete, in progress, not started. The label defaults to the status in words."
+      >
+        <div className={styles.icons}>
+          {STATUSES.map((status) => (
+            <div key={status} className={styles.icon}>
+              <StatusIcon status={status} />
+              <span className={styles.value}>{status}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section title="Logo" note="The GCoM Digital Service logo, in two heights.">
+        <div className={styles.icons}>
+          <Logo size="m" />
+          <Logo size="s" />
+        </div>
+      </Section>
+    </Page>
+  ),
+};
+
+// gds-only tokens by their first two path segments (colour by three), with how many each holds.
+const GDS_ONLY_GROUPS = [
+  ...gdsOnlyPaths
+    .reduce((groups, path) => {
+      const parts = path.split('.');
+      const group = parts.slice(0, parts[0] === 'color' ? 2 : 1).join('.');
+      return groups.set(group, [...(groups.get(group) ?? []), path]);
+    }, new Map<string, string[]>())
+    .entries(),
+];
+
+export const Names: Story = {
+  name: 'Deprecated and not in Figma',
+  render: () => (
+    <Page
+      title="Deprecated and not in Figma"
+      lede="Two lists a developer needs when moving to 1.0: the names that changed, and the tokens the code has that the Figma file does not."
+    >
+      <Section
+        title={`Deprecated names (${deprecated.length} CSS variables)`}
+        note={`A name published in 0.1.2 that changed is still written, with the value of its replacement, until ${removeIn}. The lint rule gds/no-deprecated-tokens reports it in a stylesheet. Tier 1 names are not kept.`}
+      >
+        <div className={styles.rows}>
+          {deprecated.map(([from, to]) => (
+            <div key={from} className={styles.pair}>
+              <span className={styles.old}>{from}</span>
+              <span className={styles.name}>{to}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section
+        title={`Not in Figma (${gdsOnlyPaths.length})`}
+        note="What the service needs and the 1508 file does not hold: the scales behind the text styles, motion, stacking, status colours, chart series, and the aliases of components 1508 did not draw. Built from the same primitives, and each a candidate to enter the Figma file."
+      >
+        <div className={styles.rows}>
+          {GDS_ONLY_GROUPS.map(([group, paths]) => (
+            <div key={group} className={styles.row}>
+              <span className={styles.meta}>
+                <span className={styles.name}>{group}</span>
+                <span className={styles.value}>{paths.length} tokens</span>
+              </span>
+              <span className={styles.wrap}>
+                {paths.map((path) => path.slice(group.length + 1)).join(' · ')}
+              </span>
+            </div>
+          ))}
+        </div>
       </Section>
     </Page>
   ),

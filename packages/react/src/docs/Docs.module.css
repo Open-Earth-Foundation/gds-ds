@@ -209,6 +209,125 @@
   background: var(--gds-color-surface-default-subtle);
 }
 
+/* Tool themes. */
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--gds-size-layout-sidebar), 1fr));
+  gap: var(--gds-space-gap-lg);
+}
+.tool {
+  overflow: hidden;
+  border: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
+  border-radius: var(--gds-radius-container);
+}
+.toolGround {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  padding: var(--gds-space-inset-md);
+  background: var(--gds-color-surface-tool-base);
+  color: var(--gds-color-content-on-tool-primary);
+}
+.toolName {
+  flex: 1;
+  font: var(--gds-type-body-m-strong);
+}
+.toolSelected {
+  padding: var(--gds-space-inset-xs) var(--gds-space-inset-sm);
+  border: var(--gds-border-width-default) solid var(--gds-color-line-border-on-tool);
+  border-radius: var(--gds-radius-small);
+  background: var(--gds-color-surface-on-tool-selected);
+  font: var(--gds-type-body-s);
+}
+.toolAccent,
+.toolChip {
+  display: grid;
+  place-items: center;
+  border-radius: var(--gds-radius-pill);
+}
+.toolAccent {
+  width: var(--gds-size-icon-lg);
+  height: var(--gds-size-icon-lg);
+  background: var(--gds-color-surface-tool-accent);
+  color: var(--gds-color-content-on-tool-accent-primary);
+}
+.toolChip {
+  padding: var(--gds-space-inset-sm);
+  background: var(--gds-color-surface-tool-base);
+}
+.toolRoles {
+  display: grid;
+  gap: var(--gds-space-gap-sm);
+  padding: var(--gds-space-inset-md);
+}
+.chipSmall {
+  width: var(--gds-size-icon-lg);
+  height: var(--gds-size-icon-lg);
+  border: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
+  border-radius: var(--gds-radius-small);
+}
+
+/* Layers. */
+.layers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--gds-size-layout-sidebar), 1fr));
+  gap: var(--gds-space-gap-lg);
+}
+.layer {
+  display: grid;
+  align-content: start;
+  gap: var(--gds-space-gap-xs);
+  padding: var(--gds-space-inset-lg);
+  border: var(--gds-border-width-default) solid;
+  border-radius: var(--gds-radius-container);
+}
+.layerName {
+  font: var(--gds-type-title);
+}
+.layerRole {
+  font: var(--gds-type-label);
+  font-size: var(--gds-type-body-s-font-size);
+}
+.layerNote {
+  padding-block: var(--gds-space-gap-sm);
+  font: var(--gds-type-body-s);
+}
+
+/* Icons. */
+.icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gds-space-gap-lg);
+}
+.icon {
+  display: grid;
+  justify-items: center;
+  gap: var(--gds-space-gap-sm);
+  min-width: var(--gds-size-control-lg);
+}
+
+/* Old name, new name. */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gds-space-gap-md);
+  padding-bottom: var(--gds-space-gap-sm);
+  border-bottom: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
+}
+.old {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--gds-type-body-s);
+  color: var(--gds-color-content-default-secondary);
+  text-decoration: line-through;
+}
+.wrap {
+  font: var(--gds-type-body-s);
+  color: var(--gds-color-content-default-secondary);
+}
+
 @media (max-width: 48rem) {
   .row {
     grid-template-columns: 1fr;

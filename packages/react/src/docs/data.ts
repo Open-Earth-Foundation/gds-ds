@@ -41,6 +41,9 @@ const GDS_ONLY = new Set<string>(meta.gdsOnly);
 /** True for a token the 1508 Figma file does not have. */
 export const gdsOnly = (path: string): boolean => GDS_ONLY.has(path);
 
+/** Every token the 1508 Figma file does not have, in source order. */
+export const gdsOnlyPaths: string[] = paths.filter((p) => GDS_ONLY.has(p));
+
 /** What Figma or the token file says the token is for. */
 export const descriptionOf = (path: string): string | undefined =>
   (meta.descriptions as Record<string, string>)[path];
