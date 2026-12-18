@@ -225,7 +225,11 @@ for sector in ("stationary-energy", "transportation", "waste", "ippu", "afolu"):
 for status in ("good", "warning", "critical", "info", "neutral"):
     pair(f"status.{status}.fg", f"status.{status}.bg", 4.5)
     pair(f"status.{status}.solid", "surface.default.base", 3.0)
+    pair("content.on-inverse.primary", f"status.{status}.solid", 4.5)  # the label of a solid badge
 pair("interactive.default.fg", "status.critical.solid", 4.5)  # the destructive button
+pair("interactive.default.fg", "status.critical.fg", 4.5)  # the destructive button, hovered
+pair("content.on-inverse.primary", "ai.fg", 4.5)  # the label of a solid AI badge
+pair("status.critical.border", "interactive.field-on-inverse.bg", 4.5)  # the error text of a field on the inverse layer
 pair("ai.fg", "ai.bg", 4.5)
 pair("ai.marker", "ai.bg", 3.0)
 pair("data.label", "surface.default.base", 4.5)

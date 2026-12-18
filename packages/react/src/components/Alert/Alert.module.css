@@ -1,39 +1,76 @@
+/* The shape of the subtle Banner: it sits in the content, with a thin border and no shadow. */
 .root {
   display: flex;
-  align-items: flex-start;
-  gap: var(--gds-space-gap-sm);
-  padding: var(--gds-alert-padding);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gds-space-gap-md);
+  padding-block: var(--gds-space-inset-lg);
+  padding-inline: var(--gds-space-inset-xl) var(--gds-space-inset-lg);
   border: var(--gds-border-width-default) solid;
   border-radius: var(--gds-alert-radius);
-  font: var(--gds-type-body-m);
 }
+.root[data-size='small'] {
+  padding-block: var(--gds-space-inset-md);
+  padding-inline: var(--gds-space-inset-lg);
+}
+
+/* As tall as the first line of the title, so the icon sits on that line. */
 .icon {
   display: inline-flex;
+  flex: none;
+  align-items: center;
+  align-self: flex-start;
+  height: calc(var(--gds-type-title-font-size) * var(--gds-type-title-line-height));
+}
+.icon > svg {
+  width: var(--gds-size-icon-lg);
+  height: var(--gds-size-icon-lg);
+}
+.root[data-size='small'] .icon {
+  height: calc(var(--gds-type-body-m-strong-font-size) * var(--gds-type-body-m-strong-line-height));
+}
+.root[data-size='small'] .icon > svg {
   width: var(--gds-size-icon-md);
   height: var(--gds-size-icon-md);
-  flex: none;
 }
-.icon > :global(svg) {
-  width: 100%;
-  height: 100%;
-}
+
+/* The text keeps at least half the width. An action that does not fit beside it goes under it. */
 .body {
-  flex: 1;
+  display: flex;
+  flex: 1 1 50%;
+  flex-direction: column;
+  gap: var(--gds-space-gap-sm);
   min-width: 0;
 }
+.root[data-size='small'] .body {
+  gap: var(--gds-space-gap-xs);
+}
+
 .title {
   margin: 0;
+  font: var(--gds-type-title);
+  letter-spacing: var(--gds-type-title-letter-spacing);
+  text-transform: var(--gds-type-title-text-transform);
+}
+.root[data-size='small'] .title {
   font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
 }
+
 .text {
-  margin-top: var(--gds-space-gap-xs);
+  font: var(--gds-type-body-s-strong);
+  letter-spacing: var(--gds-type-body-s-strong-letter-spacing);
+  text-transform: var(--gds-type-body-s-strong-text-transform);
 }
-.text > :global(p) {
+.text > p {
   margin: 0;
 }
+
 .action {
   flex: none;
 }
+
 .root[data-kind='info'] {
   background: var(--gds-alert-info-bg);
   border-color: var(--gds-alert-info-border);

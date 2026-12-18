@@ -1,0 +1,34 @@
+.root {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--gds-icon-object-size-lg);
+  height: var(--gds-icon-object-size-lg);
+  border-radius: var(--gds-icon-object-radius);
+  background: var(--gds-icon-object-default-bg);
+  color: var(--gds-icon-object-default-fg);
+  vertical-align: middle;
+}
+.root[data-size='sm'] {
+  width: var(--gds-icon-object-size-sm);
+  height: var(--gds-icon-object-size-sm);
+}
+
+/* Pending and empty: the same dotted ring on the default ground. */
+.root[data-status='pending'],
+.root[data-status='empty'] {
+  border: var(--gds-icon-object-border-width) dotted var(--gds-icon-object-pending-border);
+  background: var(--gds-icon-object-pending-bg);
+  color: var(--gds-icon-object-pending-fg);
+}
+
+/* The circle sets the size of its icon, whatever size the icon was given. */
+.root[data-size] > svg {
+  width: var(--gds-icon-object-icon-lg);
+  height: var(--gds-icon-object-icon-lg);
+}
+.root[data-size='sm'] > svg {
+  width: var(--gds-icon-object-icon-sm);
+  height: var(--gds-icon-object-icon-sm);
+}

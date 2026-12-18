@@ -1,0 +1,138 @@
+.root {
+  display: block;
+}
+.list {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gds-steps-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: flex;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+/* Figma draws the outline inside the tab, so the padding gives the outline's width back. */
+.step {
+  position: relative;
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--gds-step-gap);
+  min-width: 0;
+  min-height: var(--gds-step-height-default);
+  padding: calc(var(--gds-step-padding-top) - var(--gds-step-border-width))
+    calc(var(--gds-step-padding-x) - var(--gds-step-border-width))
+    calc(var(--gds-step-padding-bottom) - var(--gds-step-border-width));
+  border: var(--gds-step-border-width) solid var(--gds-step-default-border);
+  border-radius: var(--gds-step-radius);
+  color: var(--gds-step-default-fg);
+  text-decoration: none;
+  transition: border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+.step:hover {
+  border-color: var(--gds-steps-border-hover);
+}
+/* The default ring colour can equal the tool ground, so the ring takes the text colour of the ground. */
+.step:focus-visible {
+  outline-color: var(--gds-steps-focus-ring);
+}
+
+/* The current step is taller and has the colour of the pane below, so the two read as one shape. */
+.step[data-current] {
+  min-height: var(--gds-step-height-current);
+  border-color: transparent;
+  border-radius: var(--gds-step-radius) var(--gds-step-radius) 0 0;
+  background: var(--gds-step-current-bg);
+  color: var(--gds-step-current-fg);
+}
+/* The fillets: a concave corner on each side, where the tab meets the pane. Each is a box painted
+   with the pane colour outside a circle of the tab's radius, centred on the box's upper outer corner.
+   It reaches one outline's width under the tab, so no seam shows when the tab's edge falls between pixels. */
+.step[data-current]::before,
+.step[data-current]::after {
+  content: '';
+  position: absolute;
+  bottom: calc(-1 * var(--gds-step-border-width));
+  width: calc(var(--gds-step-radius) + var(--gds-step-border-width));
+  height: var(--gds-step-radius);
+  pointer-events: none;
+}
+.step[data-current]::before {
+  right: 100%;
+  background: radial-gradient(
+    circle at 0 0,
+    transparent calc(var(--gds-step-radius) - var(--gds-step-border-width) / 2),
+    var(--gds-step-current-bg) var(--gds-step-radius)
+  );
+}
+.step[data-current]::after {
+  left: 100%;
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent calc(var(--gds-step-radius) - var(--gds-step-border-width) / 2),
+    var(--gds-step-current-bg) var(--gds-step-radius)
+  );
+}
+
+.row,
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-step-gap);
+  min-width: 0;
+}
+.label {
+  flex: 1 0 0;
+  min-width: 0;
+  overflow: hidden;
+  font: var(--gds-type-body-s-strong);
+  letter-spacing: var(--gds-type-body-s-strong-letter-spacing);
+  text-transform: var(--gds-type-body-s-strong-text-transform);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.status {
+  min-width: 0;
+  overflow: hidden;
+  font: var(--gds-type-label-s);
+  letter-spacing: var(--gds-type-label-s-letter-spacing);
+  text-transform: var(--gds-type-label-s-text-transform);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.signal {
+  flex: none;
+  width: var(--gds-steps-signal-size);
+  height: var(--gds-steps-signal-size);
+  border-radius: var(--gds-radius-pill);
+  background: var(--gds-step-signal);
+}
+.step[data-current] .signal {
+  border: var(--gds-border-width-default) solid var(--gds-step-signal-border);
+}
+
+/* The line is as high as its thin part. The done part is thicker and grows upwards from the same base. */
+.progress {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gds-step-progress-gap);
+  height: var(--gds-step-border-width);
+}
+.done {
+  flex: none;
+  height: var(--gds-step-progress-width);
+  background: currentColor;
+}
+.rest {
+  flex: 1 0 0;
+  height: var(--gds-step-border-width);
+  background: var(--gds-step-default-border);
+}
+.step[data-current] .rest {
+  background: var(--gds-steps-current-rest);
+}

@@ -1,17 +1,75 @@
+/* The positioner is the Figma component: the bubble plus the row the caret sits in. The padding on the
+   side of the trigger makes room for the caret and keeps its tip off the trigger's focus ring. */
 .positioner {
   z-index: var(--gds-z-popover);
 }
+.positioner[data-side='bottom'] {
+  padding-top: calc(var(--gds-tooltip-caret-width) / 2 + var(--gds-tooltip-offset));
+}
+.positioner[data-side='top'] {
+  padding-bottom: calc(var(--gds-tooltip-caret-width) / 2 + var(--gds-tooltip-offset));
+}
+.positioner[data-side='right'],
+.positioner[data-side='inline-end'] {
+  padding-left: calc(var(--gds-tooltip-caret-width) / 2 + var(--gds-tooltip-offset));
+}
+.positioner[data-side='left'],
+.positioner[data-side='inline-start'] {
+  padding-right: calc(var(--gds-tooltip-caret-width) / 2 + var(--gds-tooltip-offset));
+}
+
 .root {
-  max-width: calc(var(--gds-size-measure-text) / 2);
+  position: relative;
+  width: max-content;
+  max-width: min(var(--gds-tooltip-max-width), var(--available-width));
   padding: var(--gds-tooltip-padding-y) var(--gds-tooltip-padding-x);
   border-radius: var(--gds-tooltip-radius);
   background: var(--gds-tooltip-bg);
+  box-shadow: var(--gds-tooltip-elevation);
   color: var(--gds-tooltip-fg);
   font: var(--gds-tooltip-type);
   letter-spacing: var(--gds-tooltip-type-letter-spacing);
-  transition: opacity var(--gds-motion-duration-reveal) var(--gds-motion-easing-standard);
+  text-transform: var(--gds-tooltip-type-text-transform);
+  overflow-wrap: break-word;
+  transition: opacity var(--gds-motion-duration-reveal) var(--gds-motion-easing-enter);
+}
+.root[data-ending-style] {
+  transition-timing-function: var(--gds-motion-easing-exit);
 }
 .root[data-starting-style],
 .root[data-ending-style] {
   opacity: 0;
+}
+
+/* The caret is a triangle, twice as wide as it is tall. Base UI sets where it sits along the edge, so
+   that it points at the middle of the trigger and stays clear of the corners. */
+.caret {
+  width: var(--gds-tooltip-caret-width);
+  height: calc(var(--gds-tooltip-caret-width) / 2);
+  background: var(--gds-tooltip-bg);
+}
+.caret[data-side='bottom'] {
+  bottom: 100%;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.caret[data-side='top'] {
+  top: 100%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.caret[data-side='right'],
+.caret[data-side='inline-end'],
+.caret[data-side='left'],
+.caret[data-side='inline-start'] {
+  width: calc(var(--gds-tooltip-caret-width) / 2);
+  height: var(--gds-tooltip-caret-width);
+}
+.caret[data-side='right'],
+.caret[data-side='inline-end'] {
+  right: 100%;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+.caret[data-side='left'],
+.caret[data-side='inline-start'] {
+  left: 100%;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }

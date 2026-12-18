@@ -1,10 +1,10 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
-  "$description": "GDS tier 3, gds-only aliases of input: not in the 1508 Figma file. References tier 2 only.",
+  "$description": "GDS tier 3, gds-only aliases of input (the Figma component Input, TextField in code): the Figma component binds tier 2 roles and has no variables of its own. References tier 2 only.",
   "input": {
     "bg": {
       "$type": "color",
-      "$value": "{color.surface.default.base}",
+      "$value": "{color.interactive.field.bg}",
       "$extensions": {
         "gds": {
           "figma": false
@@ -13,7 +13,7 @@
     },
     "bg-disabled": {
       "$type": "color",
-      "$value": "{color.surface.default.emphasized}",
+      "$value": "{color.interactive.field.bg-disabled}",
       "$extensions": {
         "gds": {
           "figma": false
@@ -22,7 +22,18 @@
     },
     "fg": {
       "$type": "color",
-      "$value": "{color.content.default.primary}",
+      "$value": "{color.interactive.field.fg}",
+      "$description": "The value.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{color.interactive.field.fg-disabled}",
+      "$description": "Value and placeholder of a disabled field.",
       "$extensions": {
         "gds": {
           "figma": false
@@ -31,7 +42,7 @@
     },
     "placeholder": {
       "$type": "color",
-      "$value": "{color.content.default.secondary}",
+      "$value": "{color.interactive.field.fg-placeholder}",
       "$extensions": {
         "gds": {
           "figma": false
@@ -40,7 +51,7 @@
     },
     "border": {
       "$type": "color",
-      "$value": "{color.line.border.subtle}",
+      "$value": "{color.interactive.field.border}",
       "$extensions": {
         "gds": {
           "figma": false
@@ -49,7 +60,7 @@
     },
     "border-hover": {
       "$type": "color",
-      "$value": "{color.line.border.strong}",
+      "$value": "{color.interactive.field.border-hover}",
       "$extensions": {
         "gds": {
           "figma": false
@@ -58,7 +69,7 @@
     },
     "border-focus": {
       "$type": "color",
-      "$value": "{color.line.focus}",
+      "$value": "{color.interactive.field.border-focus}",
       "$extensions": {
         "gds": {
           "figma": false
@@ -68,6 +79,35 @@
     "border-invalid": {
       "$type": "color",
       "$value": "{color.status.critical.border}",
+      "$description": "Not in the Figma component: Input has no error state.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "label-fg": {
+      "$type": "color",
+      "$value": "{color.content.default.primary}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "label-fg-disabled": {
+      "$type": "color",
+      "$value": "{color.interactive.disabled.fg}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "link-fg": {
+      "$type": "color",
+      "$value": "{color.content.default.primary}",
+      "$description": "The link slot at the end of the label row.",
       "$extensions": {
         "gds": {
           "figma": false
@@ -83,9 +123,19 @@
         }
       }
     },
+    "help-fg-disabled": {
+      "$type": "color",
+      "$value": "{color.interactive.disabled.fg}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
     "error-fg": {
       "$type": "color",
       "$value": "{color.status.critical.fg}",
+      "$description": "Not in the Figma component: Input has no error state.",
       "$extensions": {
         "gds": {
           "figma": false
@@ -95,7 +145,6 @@
     "radius": {
       "$type": "dimension",
       "$value": "{radius.control}",
-      "$description": "Buttons are pills; inputs keep radius.control",
       "$extensions": {
         "gds": {
           "figma": false
@@ -105,6 +154,7 @@
     "height": {
       "$type": "dimension",
       "$value": "{size.control.md}",
+      "$description": "Published in 0.1.2. TextField does not read it since 1.0: the Figma field has no height, it is padding-y around one line of text.",
       "$extensions": {
         "gds": {
           "figma": false
@@ -121,12 +171,161 @@
         }
       }
     },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.inset.control}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
     "type": {
       "$type": "typography",
       "$value": "{type.body-m}",
       "$extensions": {
         "gds": {
           "figma": false
+        }
+      }
+    },
+    "inverse": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.interactive.field-on-inverse.bg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "bg-disabled": {
+        "$type": "color",
+        "$value": "{color.interactive.field-on-inverse.bg-disabled}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.interactive.field-on-inverse.fg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg-disabled": {
+        "$type": "color",
+        "$value": "{color.interactive.field-on-inverse.fg-disabled}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{color.interactive.field-on-inverse.fg-placeholder}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.interactive.field-on-inverse.border}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.field-on-inverse.border-hover}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border-focus": {
+        "$type": "color",
+        "$value": "{color.interactive.field-on-inverse.border-focus}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border-invalid": {
+        "$type": "color",
+        "$value": "{color.status.critical.border}",
+        "$description": "Not in the Figma component: Input has no error state.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "label-fg": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.primary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "label-fg-disabled": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.secondary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "link-fg": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.primary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "help-fg": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.secondary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "help-fg-disabled": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.secondary}",
+        "$description": "Figma keeps the helper's colour when the field on the inverse layer is disabled.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "error-fg": {
+        "$type": "color",
+        "$value": "{color.status.critical.border}",
+        "$description": "Not in the Figma component. No status role is made for text on the inverse layer; critical.border is the step that reads there.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
         }
       }
     }

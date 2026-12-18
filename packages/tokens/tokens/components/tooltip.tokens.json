@@ -1,10 +1,11 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
-  "$description": "GDS tier 3, gds-only aliases of tooltip: not in the 1508 Figma file. References tier 2 only.",
+  "$description": "GDS tier 3, gds-only aliases of tooltip: the Figma component has no variables of its own. References tier 2 only.",
   "tooltip": {
     "bg": {
       "$type": "color",
       "$value": "{color.surface.inverse.base}",
+      "$description": "The bubble and its caret.",
       "$extensions": {
         "gds": {
           "figma": false
@@ -22,7 +23,7 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.control}",
+      "$value": "{radius.container}",
       "$extensions": {
         "gds": {
           "figma": false
@@ -31,7 +32,7 @@
     },
     "padding-x": {
       "$type": "dimension",
-      "$value": "{space.inset.sm}",
+      "$value": "{space.inset.md}",
       "$extensions": {
         "gds": {
           "figma": false
@@ -40,7 +41,7 @@
     },
     "padding-y": {
       "$type": "dimension",
-      "$value": "{space.inset.xs}",
+      "$value": "{space.inset.control}",
       "$extensions": {
         "gds": {
           "figma": false
@@ -50,6 +51,44 @@
     "type": {
       "$type": "typography",
       "$value": "{type.body-s}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.tooltip.max}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.float}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "caret-width": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}",
+      "$description": "The base of the caret, 14 in Figma, where it is a bare number. The caret is half as tall as it is wide.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.gap.xs}",
+      "$description": "The space between the trigger and the tip of the caret. Not drawn in Figma.",
       "$extensions": {
         "gds": {
           "figma": false

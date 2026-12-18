@@ -5,6 +5,7 @@
     "fg": {
       "$type": "color",
       "$value": "{color.content.default.secondary}",
+      "$description": "Label of a tab that is not selected.",
       "$extensions": {
         "gds": {
           "figma": false
@@ -14,6 +15,16 @@
     "fg-active": {
       "$type": "color",
       "$value": "{color.content.default.primary}",
+      "$description": "Label of the selected tab, and of a tab under the pointer.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{color.interactive.item.fg-disabled}",
       "$extensions": {
         "gds": {
           "figma": false
@@ -22,7 +33,18 @@
     },
     "indicator": {
       "$type": "color",
-      "$value": "{color.interactive.default.bg}",
+      "$value": "{color.line.border.selected}",
+      "$description": "Line under the selected tab.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "indicator-width": {
+      "$type": "dimension",
+      "$value": "{border.width.selected}",
+      "$description": "Line under the selected tab, 2.",
       "$extensions": {
         "gds": {
           "figma": false
@@ -31,7 +53,57 @@
     },
     "border": {
       "$type": "color",
-      "$value": "{color.line.border.subtle}",
+      "$value": "{color.line.divider.default}",
+      "$description": "Line under the whole list.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border.width.default}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.lg}",
+      "$description": "Between tabs, 24.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.inset.control}",
+      "$description": "Above and below the label, 12: with the label the tab is 44 high.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "count-gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.xs}",
+      "$description": "Between the label and its count.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "panel-gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.md}",
+      "$description": "Between the list and the panel.",
       "$extensions": {
         "gds": {
           "figma": false
@@ -40,10 +112,66 @@
     },
     "type": {
       "$type": "typography",
-      "$value": "{type.body-m-strong}",
+      "$value": "{type.body-s-strong}",
       "$extensions": {
         "gds": {
           "figma": false
+        }
+      }
+    },
+    "count-type": {
+      "$type": "typography",
+      "$value": "{type.label}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "inverse": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.secondary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg-active": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.primary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg-disabled": {
+        "$type": "color",
+        "$value": "{color.interactive.field-on-inverse.fg-disabled}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "indicator": {
+        "$type": "color",
+        "$value": "{color.line.border.selected-on-inverse}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.divider.on-inverse}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
         }
       }
     }

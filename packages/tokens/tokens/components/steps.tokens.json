@@ -1,0 +1,46 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of steps: what the Figma step and steps groups do not hold (hover, focus, the size of the attention dot, the progress line on the current step). References tier 2 only.",
+  "steps": {
+    "border-hover": {
+      "$type": "color",
+      "$value": "{color.content.on-tool.primary}",
+      "$description": "Outline of a step under the pointer. Figma draws no hover.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.content.on-tool.primary}",
+      "$description": "Focus ring on the tool ground, where the default ring colour can equal the ground.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "signal-size": {
+      "$type": "dimension",
+      "$value": "{space.inset.sm}",
+      "$description": "Attention dot, 8. Figma has no size variable for it.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "current-rest": {
+      "$type": "color",
+      "$value": "{color.line.border.subtle}",
+      "$description": "The part of the progress line not done yet, on the current step. Figma draws it only on the tool ground.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

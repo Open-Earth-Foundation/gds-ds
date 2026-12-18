@@ -1,6 +1,14 @@
 // @open-earth-foundation/gds-react. Import '@open-earth-foundation/gds-tokens/css' and '@open-earth-foundation/gds-react/styles.css' once in the app.
 export { Button } from './components/Button/Button';
 export type { ButtonProps, ButtonVariant, ButtonSize } from './components/Button/Button';
+export { IconButton } from './components/IconButton/IconButton';
+export type {
+  IconButtonProps,
+  IconButtonVariant,
+  IconButtonSize,
+} from './components/IconButton/IconButton';
+export { Link } from './components/Link/Link';
+export type { LinkProps, LinkVariant } from './components/Link/Link';
 export { TextField } from './components/TextField/TextField';
 export type { TextFieldProps } from './components/TextField/TextField';
 export { Checkbox } from './components/Checkbox/Checkbox';
@@ -10,6 +18,19 @@ export type { RadioGroupProps, RadioProps } from './components/RadioGroup/RadioG
 export { Switch } from './components/Switch/Switch';
 export type { SwitchProps } from './components/Switch/Switch';
 export { Tabs } from './components/Tabs/Tabs';
+export type {
+  TabsProps,
+  TabsListProps,
+  TabsTabProps,
+  TabsPanelProps,
+} from './components/Tabs/Tabs';
+export { Steps } from './components/Steps/Steps';
+export type { StepsProps, StepProps, StepProgress } from './components/Steps/Steps';
+export { PeriodSwitch } from './components/PeriodSwitch/PeriodSwitch';
+export type {
+  PeriodSwitchProps,
+  PeriodSwitchOptionProps,
+} from './components/PeriodSwitch/PeriodSwitch';
 export { SegmentedControl } from './components/SegmentedControl/SegmentedControl';
 export type {
   SegmentedControlProps,
@@ -30,19 +51,36 @@ export type { EvidenceBoxProps } from './components/EvidenceBox/EvidenceBox';
 export { Card } from './components/Card/Card';
 export type { CardProps } from './components/Card/Card';
 export { Badge } from './components/Badge/Badge';
-export type { BadgeProps, BadgeKind } from './components/Badge/Badge';
+export type { BadgeProps, BadgeKind, BadgeVariant } from './components/Badge/Badge';
+export { Tag } from './components/Tag/Tag';
+export type { TagProps, TagVariant } from './components/Tag/Tag';
+export { ConfirmationBadge } from './components/ConfirmationBadge/ConfirmationBadge';
+export type { ConfirmationBadgeProps } from './components/ConfirmationBadge/ConfirmationBadge';
 export { Alert } from './components/Alert/Alert';
-export type { AlertProps, AlertKind } from './components/Alert/Alert';
+export type { AlertProps, AlertKind, AlertSize } from './components/Alert/Alert';
+export { Banner } from './components/Banner/Banner';
+export type { BannerProps, BannerVariant, BannerSize } from './components/Banner/Banner';
 export { Dialog } from './components/Dialog/Dialog';
+export type { DialogPopupProps, DialogHeaderProps, DialogSize } from './components/Dialog/Dialog';
 export { Drawer } from './components/Drawer/Drawer';
 export type { DrawerProps, DrawerPopupProps, DrawerSide } from './components/Drawer/Drawer';
 export { Table } from './components/Table/Table';
 export { Tooltip, TooltipProvider } from './components/Tooltip/Tooltip';
-export type { TooltipProps } from './components/Tooltip/Tooltip';
+export type { TooltipProps, TooltipCaret } from './components/Tooltip/Tooltip';
 export { KeyFigure } from './components/KeyFigure/KeyFigure';
+export type { KeyFigureProps, KeyFigureSize } from './components/KeyFigure/KeyFigure';
+export { IconObject } from './components/IconObject/IconObject';
+export type {
+  IconObjectProps,
+  IconObjectSize,
+  IconObjectStatus,
+} from './components/IconObject/IconObject';
+export { ProgressBar } from './components/ProgressBar/ProgressBar';
+export type { ProgressBarProps } from './components/ProgressBar/ProgressBar';
+export { NumberedStep } from './components/NumberedStep/NumberedStep';
+export type { NumberedStepProps } from './components/NumberedStep/NumberedStep';
 export { MissingValue } from './components/MissingValue/MissingValue';
 export type { MissingValueProps, MissingReason } from './components/MissingValue/MissingValue';
-export type { KeyFigureProps } from './components/KeyFigure/KeyFigure';
 export { AppShell } from './components/AppShell/AppShell';
 export { Icon, iconNames } from './components/Icon/Icon';
 export type { IconProps, IconName, IconSize } from './components/Icon/Icon';

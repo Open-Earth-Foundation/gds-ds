@@ -1,0 +1,48 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gds-space-gap-xs);
+  padding: var(--gds-space-inset-xs);
+  border: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
+  border-radius: var(--gds-radius-pill);
+  background: var(--gds-color-surface-default-base);
+}
+.option {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gds-space-inset-sm) var(--gds-space-inset-md);
+  border: 0;
+  border-radius: var(--gds-radius-pill);
+  background: transparent;
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+  white-space: nowrap;
+  color: var(--gds-color-content-default-primary);
+  cursor: pointer;
+  transition:
+    background-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+.option:hover {
+  background: var(--gds-color-interactive-item-bg-hover);
+}
+.option:active {
+  background: var(--gds-color-interactive-item-bg-active);
+}
+/* The selected option is Base UI's data-pressed. It takes the accent of the tool it sits in. */
+.option[data-pressed] {
+  background: var(--gds-color-surface-tool-accent);
+  color: var(--gds-color-content-on-tool-accent-primary);
+}
+.option[data-disabled] {
+  background: transparent;
+  color: var(--gds-color-interactive-item-fg-disabled);
+  cursor: not-allowed;
+}
+.option[data-disabled][data-pressed] {
+  background: var(--gds-color-interactive-disabled-bg);
+  color: var(--gds-color-interactive-disabled-fg);
+}

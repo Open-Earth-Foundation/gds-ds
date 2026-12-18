@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
-  "$description": "GDS tier 3, gds-only aliases of dialog: not in the 1508 Figma file. References tier 2 only.",
+  "$description": "GDS tier 3, gds-only aliases of dialog: the Figma Dialog header and Popover bind tier 2 variables directly. References tier 2 only.",
   "dialog": {
     "bg": {
       "$type": "color",
@@ -11,9 +11,29 @@
         }
       }
     },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.border.subtle}",
+      "$description": "Outline of a dialog on the default layer.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
     "scrim": {
       "$type": "color",
       "$value": "{color.surface.overlay}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "scrim-blur": {
+      "$type": "dimension",
+      "$value": "{blur.scrim}",
+      "$description": "Background blur of the scrim. Use with dialog.scrim.",
       "$extensions": {
         "gds": {
           "figma": false
@@ -41,6 +61,17 @@
     "padding": {
       "$type": "dimension",
       "$value": "{space.inset.xl}",
+      "$description": "Modals.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.md}",
+      "$description": "Between title, description, body and footer.",
       "$extensions": {
         "gds": {
           "figma": false
@@ -50,6 +81,7 @@
     "title-type": {
       "$type": "typography",
       "$value": "{type.title}",
+      "$description": "Modals.",
       "$extensions": {
         "gds": {
           "figma": false
@@ -58,10 +90,45 @@
     },
     "duration": {
       "$type": "duration",
-      "$value": "{motion.duration.move}",
+      "$value": "{motion.duration.reveal}",
       "$extensions": {
         "gds": {
           "figma": false
+        }
+      }
+    },
+    "inverse": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.inverse.subtle}",
+        "$description": "A dialog on the inverse layer, as the Figma Popover.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "small": {
+      "$description": "A small dialog anchored to a control (size dialog-sm, dialog-md).",
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.inset.lg}",
+        "$description": "As the Figma Popover.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "title-type": {
+        "$type": "typography",
+        "$value": "{type.label-s}",
+        "$description": "As the Figma Popover.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
         }
       }
     }

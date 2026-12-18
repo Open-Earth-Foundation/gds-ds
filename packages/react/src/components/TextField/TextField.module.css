@@ -1,64 +1,182 @@
 .root {
-  display: grid;
-  gap: var(--gds-space-gap-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-gap-sm);
+}
+
+.labelRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-md);
+}
+/* Off the screen, still read: the label stays the name of the field. */
+.labelRow[data-hidden] {
+  position: absolute;
+  width: var(--gds-border-width-default);
+  height: var(--gds-border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .label {
-  font: var(--gds-type-body-m-strong);
-  color: var(--gds-color-content-default-primary);
+  flex: 1;
+  min-width: 0;
+  font: var(--gds-type-body-s-strong);
+  letter-spacing: var(--gds-type-body-s-strong-letter-spacing);
+  text-transform: var(--gds-type-body-s-strong-text-transform);
+  color: var(--gds-input-label-fg);
 }
 .required {
   font: var(--gds-type-body-s);
-  color: var(--gds-color-content-default-secondary);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-input-help-fg);
 }
+.link {
+  flex: none;
+  font: var(--gds-type-body-s-strong);
+  letter-spacing: var(--gds-type-body-s-strong-letter-spacing);
+  text-transform: var(--gds-type-body-s-strong-text-transform);
+  color: var(--gds-input-link-fg);
+  white-space: nowrap;
+}
+
+/* The visible box. The input fills it, so a click anywhere in the box lands in the input. */
 .control {
   display: flex;
   align-items: center;
-  gap: var(--gds-space-gap-xs);
-  height: var(--gds-input-height);
-  padding: 0 var(--gds-input-padding-x);
+  gap: var(--gds-space-gap-sm);
   border: var(--gds-border-width-default) solid var(--gds-input-border);
   border-radius: var(--gds-input-radius);
   background: var(--gds-input-bg);
   color: var(--gds-input-fg);
-  transition: border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+  transition:
+    border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    background-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
-.control:hover {
-  border-color: var(--gds-input-border-hover);
-}
-.root[data-focused] .control {
-  border-color: var(--gds-input-border-focus);
-}
-.root[data-invalid] .control {
-  border-color: var(--gds-input-border-invalid);
-}
-.root[data-disabled] .control {
-  background: var(--gds-input-bg-disabled);
-  color: var(--gds-color-interactive-disabled-fg);
-  border-color: var(--gds-color-line-border-subtle);
-}
+/* Figma draws the border inside the box, so the padding gives the border's width back. */
 .input {
   flex: 1;
   min-width: 0;
+  padding: calc(var(--gds-input-padding-y) - var(--gds-border-width-default))
+    calc(var(--gds-input-padding-x) - var(--gds-border-width-default));
   border: 0;
-  padding: 0;
+  border-radius: inherit;
   background: transparent;
   color: inherit;
   font: var(--gds-input-type);
   letter-spacing: var(--gds-input-type-letter-spacing);
+  text-transform: var(--gds-input-type-text-transform);
+  text-overflow: ellipsis;
+  /* The box shows the focus, not the input inside it. */
   outline: none;
+}
+.input:not(:last-child) {
+  padding-inline-end: 0;
 }
 .input::placeholder {
   color: var(--gds-input-placeholder);
+  opacity: 1;
 }
 .suffix {
+  flex: none;
+  padding-inline-end: calc(var(--gds-input-padding-x) - var(--gds-border-width-default));
   font: var(--gds-type-body-s);
-  color: var(--gds-color-content-default-secondary);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-input-help-fg);
+}
+
+.help,
+.error {
+  margin: 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
 }
 .help {
-  font: var(--gds-type-body-s);
   color: var(--gds-input-help-fg);
 }
 .error {
-  font: var(--gds-type-body-s);
   color: var(--gds-input-error-fg);
+}
+
+/* States. Later rules win: hover, then invalid, then focus, then disabled. */
+.control:hover {
+  border-color: var(--gds-input-border-hover);
+}
+.root[data-invalid] .control {
+  border-color: var(--gds-input-border-invalid);
+}
+/* Focus is the border at the focus width, drawn inward so the box does not move. */
+.root[data-focused] .control {
+  outline: var(--gds-border-width-focus) solid var(--gds-input-border-focus);
+  outline-offset: calc(-1 * var(--gds-border-width-focus));
+}
+.root[data-disabled] .control {
+  border-color: var(--gds-input-border);
+  background: var(--gds-input-bg-disabled);
+  color: var(--gds-input-fg-disabled);
+}
+.root[data-disabled] .input::placeholder {
+  color: var(--gds-input-fg-disabled);
+}
+.root[data-disabled] .label,
+.root[data-disabled] .link {
+  color: var(--gds-input-label-fg-disabled);
+}
+.root[data-disabled] .required,
+.root[data-disabled] .suffix,
+.root[data-disabled] .help {
+  color: var(--gds-input-help-fg-disabled);
+}
+
+/* On the inverse layer. Same rules, the inverse aliases. */
+.root[data-on='inverse'] .label {
+  color: var(--gds-input-inverse-label-fg);
+}
+.root[data-on='inverse'] .link {
+  color: var(--gds-input-inverse-link-fg);
+}
+.root[data-on='inverse'] .required,
+.root[data-on='inverse'] .suffix,
+.root[data-on='inverse'] .help {
+  color: var(--gds-input-inverse-help-fg);
+}
+.root[data-on='inverse'] .error {
+  color: var(--gds-input-inverse-error-fg);
+}
+.root[data-on='inverse'] .control {
+  border-color: var(--gds-input-inverse-border);
+  background: var(--gds-input-inverse-bg);
+  color: var(--gds-input-inverse-fg);
+}
+.root[data-on='inverse'] .input::placeholder {
+  color: var(--gds-input-inverse-placeholder);
+}
+.root[data-on='inverse'] .control:hover {
+  border-color: var(--gds-input-inverse-border-hover);
+}
+.root[data-on='inverse'][data-invalid] .control {
+  border-color: var(--gds-input-inverse-border-invalid);
+}
+.root[data-on='inverse'][data-focused] .control {
+  outline-color: var(--gds-input-inverse-border-focus);
+}
+.root[data-on='inverse'][data-disabled] .control {
+  border-color: var(--gds-input-inverse-border);
+  background: var(--gds-input-inverse-bg-disabled);
+  color: var(--gds-input-inverse-fg-disabled);
+}
+.root[data-on='inverse'][data-disabled] .input::placeholder {
+  color: var(--gds-input-inverse-fg-disabled);
+}
+.root[data-on='inverse'][data-disabled] .label,
+.root[data-on='inverse'][data-disabled] .link {
+  color: var(--gds-input-inverse-label-fg-disabled);
+}
+.root[data-on='inverse'][data-disabled] .required,
+.root[data-on='inverse'][data-disabled] .suffix,
+.root[data-on='inverse'][data-disabled] .help {
+  color: var(--gds-input-inverse-help-fg-disabled);
 }

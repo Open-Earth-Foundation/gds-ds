@@ -1,47 +1,71 @@
 .root {
   display: grid;
-  gap: var(--gds-space-gap-md);
+  gap: var(--gds-tabs-panel-gap);
 }
+
+/* One line under the whole list; the line of the selected tab sits on it. */
 .list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--gds-space-gap-sm);
+  column-gap: var(--gds-tabs-gap);
+  box-shadow: inset 0 calc(-1 * var(--gds-tabs-border-width)) 0 var(--gds-tabs-border);
 }
 .tab {
   display: inline-flex;
   align-items: center;
-  gap: var(--gds-space-gap-xs);
-  height: var(--gds-size-control-md);
-  padding: 0 var(--gds-tabs-padding-x);
+  gap: var(--gds-tabs-count-gap);
+  padding: var(--gds-tabs-padding-y) 0
+    calc(var(--gds-tabs-padding-y) - var(--gds-tabs-indicator-width));
   border: 0;
-  border-radius: var(--gds-tabs-radius);
-  background: var(--gds-tabs-bg);
+  border-bottom: var(--gds-tabs-indicator-width) solid transparent;
+  background: transparent;
   font: var(--gds-tabs-type);
   letter-spacing: var(--gds-tabs-type-letter-spacing);
+  text-transform: var(--gds-tabs-type-text-transform);
   white-space: nowrap;
   color: var(--gds-tabs-fg);
   cursor: pointer;
   transition:
-    background var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
     color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 .tab:hover {
-  background: var(--gds-tabs-bg-hover);
+  color: var(--gds-tabs-fg-active);
 }
+/* The selected tab is Base UI's data-active. */
 .tab[data-active] {
-  background: var(--gds-tabs-indicator);
+  border-bottom-color: var(--gds-tabs-indicator);
   color: var(--gds-tabs-fg-active);
 }
 .tab[data-disabled] {
-  background: var(--gds-color-interactive-disabled-bg);
-  color: var(--gds-color-interactive-disabled-fg);
+  color: var(--gds-tabs-fg-disabled);
   cursor: not-allowed;
 }
 .count {
-  font: var(--gds-type-label);
-  font-size: var(--gds-type-body-s-font-size);
+  font: var(--gds-tabs-count-type);
+  letter-spacing: var(--gds-tabs-count-type-letter-spacing);
+  text-transform: var(--gds-tabs-count-type-text-transform);
   color: currentColor;
 }
+/* The panel can take focus. It keeps the global focus ring, and it may shrink inside the grid. */
 .panel {
-  outline: none;
+  min-width: 0;
+}
+
+/* On the inverse layer. */
+.root[data-on='inverse'] .list {
+  box-shadow: inset 0 calc(-1 * var(--gds-tabs-border-width)) 0 var(--gds-tabs-inverse-border);
+}
+.root[data-on='inverse'] .tab {
+  color: var(--gds-tabs-inverse-fg);
+}
+.root[data-on='inverse'] .tab:hover {
+  color: var(--gds-tabs-inverse-fg-active);
+}
+.root[data-on='inverse'] .tab[data-active] {
+  border-bottom-color: var(--gds-tabs-inverse-indicator);
+  color: var(--gds-tabs-inverse-fg-active);
+}
+.root[data-on='inverse'] .tab[data-disabled] {
+  color: var(--gds-tabs-inverse-fg-disabled);
 }

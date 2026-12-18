@@ -1,10 +1,11 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
-  "$description": "GDS tier 3, gds-only aliases of alert: not in the 1508 Figma file. References tier 2 only.",
+  "$description": "GDS tier 3, gds-only aliases of alert: not in the 1508 Figma file. The Alert is the Banner's sibling in the status colours. References tier 2 only.",
   "alert": {
     "radius": {
       "$type": "dimension",
       "$value": "{radius.container}",
+      "$description": "The Banner's corner.",
       "$extensions": {
         "gds": {
           "figma": false
@@ -14,6 +15,7 @@
     "padding": {
       "$type": "dimension",
       "$value": "{space.inset.md}",
+      "$description": "Published in 0.1.2. Alert does not read it since 1.0: it takes the Banner's padding from space.inset.md, lg and xl, which differs by side and by size.",
       "$extensions": {
         "gds": {
           "figma": false

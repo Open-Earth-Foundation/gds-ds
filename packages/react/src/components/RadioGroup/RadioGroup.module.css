@@ -1,52 +1,94 @@
 .root {
   display: grid;
-  gap: var(--gds-space-gap-sm);
+  justify-items: start;
+  gap: var(--gds-radio-gap);
+  color: var(--gds-radio-default-label-fg);
+}
+.root[data-on='inverse'] {
+  color: var(--gds-radio-inverse-label-fg);
 }
 .legend {
   font: var(--gds-type-body-m-strong);
-  color: var(--gds-color-content-default-primary);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
 }
 .item {
   display: inline-flex;
   align-items: center;
-  gap: var(--gds-space-gap-sm);
-  min-height: var(--gds-size-icon-lg);
+  gap: var(--gds-radio-gap);
   font: var(--gds-type-body-m);
+  letter-spacing: var(--gds-type-body-m-letter-spacing);
+  text-transform: var(--gds-type-body-m-text-transform);
   cursor: pointer;
 }
-.item:has(.control[data-disabled]) {
-  color: var(--gds-color-interactive-disabled-fg);
-  cursor: not-allowed;
-}
+
+/* The control is the checkbox's box made round. Off: an outline. On: a fill with a dot. */
 .control {
   display: grid;
   place-items: center;
-  width: var(--gds-size-icon-md);
-  height: var(--gds-size-icon-md);
   flex: none;
-  border: var(--gds-border-width-default) solid var(--gds-color-line-border-strong);
-  border-radius: var(--gds-radius-pill);
-  background: var(--gds-color-surface-default-base);
-  transition: border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
-}
-.control:hover {
-  border-color: var(--gds-color-interactive-selected-bg);
+  width: var(--gds-radio-size);
+  height: var(--gds-radio-size);
+  border: var(--gds-radio-border-width) solid var(--gds-radio-default-off-border);
+  border-radius: var(--gds-radio-radius);
+  background: transparent;
+  color: var(--gds-radio-default-on-fg);
+  transition:
+    background var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 .control[data-checked] {
-  border-color: var(--gds-color-interactive-selected-bg);
+  border-color: var(--gds-radio-default-on-bg);
+  background: var(--gds-radio-default-on-bg);
 }
-.control[data-disabled] {
-  background: var(--gds-color-surface-default-emphasized);
-  border-color: var(--gds-color-line-border-subtle);
+.item:hover .control:not([data-disabled]) {
+  background: var(--gds-radio-default-off-bg-hover);
 }
+.item:hover .control[data-checked]:not([data-disabled]) {
+  border-color: var(--gds-radio-default-on-bg-hover);
+  background: var(--gds-radio-default-on-bg-hover);
+}
+
+.root[data-on='inverse'] .control {
+  border-color: var(--gds-radio-inverse-off-border);
+  color: var(--gds-radio-inverse-on-fg);
+}
+.root[data-on='inverse'] .control[data-checked] {
+  border-color: var(--gds-radio-inverse-on-bg);
+  background: var(--gds-radio-inverse-on-bg);
+}
+.root[data-on='inverse'] .item:hover .control:not([data-disabled]) {
+  background: var(--gds-radio-inverse-off-bg-hover);
+}
+.root[data-on='inverse'] .item:hover .control[data-checked]:not([data-disabled]) {
+  border-color: var(--gds-radio-inverse-on-bg-hover);
+  background: var(--gds-radio-inverse-on-bg-hover);
+}
+
+/* Disabled: one grey fill, chosen or not. Hover leaves it alone. */
+.item:has(.control[data-disabled]) {
+  color: var(--gds-radio-default-disabled-fg);
+  cursor: not-allowed;
+}
+.item .control[data-disabled] {
+  border-color: transparent;
+  background: var(--gds-radio-default-disabled-bg);
+  color: var(--gds-radio-default-disabled-fg);
+}
+.root[data-on='inverse'] .item:has(.control[data-disabled]) {
+  color: var(--gds-radio-inverse-disabled-fg);
+}
+.root[data-on='inverse'] .item .control[data-disabled] {
+  border-color: transparent;
+  background: var(--gds-radio-inverse-disabled-bg);
+  color: var(--gds-radio-inverse-disabled-fg);
+}
+
 .indicator {
-  width: calc(var(--gds-size-icon-md) / 2);
-  height: calc(var(--gds-size-icon-md) / 2);
-  border-radius: var(--gds-radius-pill);
-  background: var(--gds-color-interactive-selected-bg);
-}
-.control[data-disabled] .indicator {
-  background: var(--gds-color-interactive-disabled-fg);
+  width: var(--gds-radio-dot-size);
+  height: var(--gds-radio-dot-size);
+  border-radius: var(--gds-radio-radius);
+  background: currentColor;
 }
 .text {
   user-select: none;
