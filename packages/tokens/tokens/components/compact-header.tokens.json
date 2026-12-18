@@ -1,0 +1,28 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of compact-header: the Figma component binds to the tool roles directly and draws no focus or hover. References tier 2 only.",
+  "compact-header": {
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.content.on-tool.primary}",
+      "$description": "Focus ring on the tool ground, where the default ring colour can equal the ground.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "segment": {
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.surface.on-tool.selected}",
+        "$description": "Fill of a segment under the pointer. Figma draws no hover.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

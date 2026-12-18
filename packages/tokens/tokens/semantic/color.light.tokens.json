@@ -1,163 +1,949 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
-  "$description": "GDS tier 2 color roles, light mode. Same paths as color.dark. References tier 1 only. Every role is a ladder; no role has a single value.",
+  "$description": "GDS tier 2 colour roles. Mirrors the Semantic collection (mode Light) of the 1508 Figma file, plus the gds-only roles marked $extensions.gds.figma = false. There is no dark mode: dark surfaces are the inverse layer. References tier 1 only.",
   "color": {
     "$type": "color",
     "surface": {
-      "base": { "$value": "{color.neutral.light.1}", "$description": "App background" },
-      "subtle": {
-        "$value": "{color.neutral.light.2}",
-        "$description": "Table stripes, sidebars, secondary panels"
+      "$description": "Layers: default (light), inverse (dark panels), highlight (the one next action). The tool ground is in semantic/tool/.",
+      "default": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Default layer. Cards, inputs, popovers."
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.neutral.1}",
+          "$description": "Default layer. The content pane behind cards."
+        },
+        "emphasized": {
+          "$type": "color",
+          "$value": "{color.neutral.2}",
+          "$description": "Default layer. Tracks, selected and current items."
+        }
       },
-      "muted": {
-        "$value": "{color.neutral.light.3}",
-        "$description": "Input backgrounds, disabled surfaces, code"
+      "inverse": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Inverse layer. Dark input pane, black total cards, tooltips."
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.neutral.9}",
+          "$description": "Inverse layer, one step up: cards and fields on a dark panel."
+        }
       },
-      "emphasized": {
-        "$value": "{color.neutral.light.4}",
-        "$description": "Selected rows, active nav item"
+      "highlight": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.yellow.bright-sun}",
+          "$description": "Highlight layer. The one next action: action button, attention marker."
+        }
       },
-      "inverse": { "$value": "{color.neutral.light.12}", "$description": "Tooltips, dark banners" },
       "overlay": {
-        "$value": "{color.alpha.black.40}",
-        "$description": "Scrim behind dialogs and drawers"
+        "$type": "color",
+        "$value": "{color.alpha.neutral-10.30}",
+        "$description": "Scrim behind dialogs, drawers and the log-in overlay"
+      },
+      "on-inverse": {
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-1.16}",
+          "$description": "Light translucent fill for elements sitting on dark or coloured surfaces. Neutral 1 at 16%."
+        }
       }
     },
-    "text": {
-      "primary": { "$value": "{color.neutral.light.12}" },
-      "secondary": {
-        "$value": "{color.neutral.light.11}",
-        "$description": "Descriptions, helper text. AA at body size."
+    "content": {
+      "$description": "Text and icons, named by the layer they sit on.",
+      "default": {
+        "primary": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Text and icons on the default layer."
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": "{color.neutral.7}",
+          "$description": "Supporting text, eyebrows and meta lines on the default layer."
+        }
       },
-      "tertiary": {
-        "$value": "{color.neutral.light.10}",
-        "$description": "Placeholders, timestamps. AA only at 24px or 19px bold; never for essential text."
+      "on-inverse": {
+        "primary": {
+          "$type": "color",
+          "$value": "{color.neutral.1}",
+          "$description": "Text and icons on the inverse layer."
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": "{color.neutral.4}",
+          "$description": "Supporting text on the inverse layer."
+        }
       },
-      "disabled": { "$value": "{color.neutral.light.8}" },
-      "inverse": {
-        "$value": "{color.neutral.light.1}",
-        "$description": "Text on surface.inverse and on solid fills"
+      "on-highlight": {
+        "primary": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Text and icons on the highlight layer."
+        }
       },
-      "link": { "$value": "{color.blue.light.11}" }
+      "highlight": {
+        "$type": "color",
+        "$value": "{color.yellow.bright-sun}",
+        "$description": "Bright Sun for key words in text on inverse (dark) surfaces, e.g. a notice title. Not readable on light surfaces."
+      }
     },
-    "icon": {
-      "primary": { "$value": "{color.neutral.light.12}" },
-      "secondary": { "$value": "{color.neutral.light.11}" },
-      "disabled": { "$value": "{color.neutral.light.8}" },
-      "inverse": { "$value": "{color.neutral.light.1}" }
-    },
-    "border": {
-      "subtle": { "$value": "{color.neutral.light.6}", "$description": "Dividers, table rules" },
-      "default": { "$value": "{color.neutral.light.7}", "$description": "Cards, inputs at rest" },
-      "strong": {
-        "$value": "{color.neutral.light.8}",
-        "$description": "Inputs on hover, emphasized outlines"
+    "line": {
+      "$description": "border outlines a shape, divider separates content, focus is the focus ring.",
+      "border": {
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.neutral.2}",
+          "$description": "Subtle outline: cards, sections."
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Strong outline: outlined buttons, tags, checkbox."
+        },
+        "on-inverse-subtle": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-1.16}",
+          "$description": "Subtle outline for cards and sections on dark surfaces."
+        },
+        "on-inverse": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-0.40}",
+          "$description": "Outline on dark cards and tool grounds (white 40%)."
+        },
+        "selected": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Border of a selected element on a default surface (e.g. selected card or option). Use with border/width/selected."
+        },
+        "selected-on-inverse": {
+          "$type": "color",
+          "$value": "{color.neutral.1}",
+          "$description": "Border of a selected element on an inverse surface. Use with border/width/selected."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.azure.7}",
+          "$description": "Border of an active (open / expanded) container. Same colour as focus. Use with border/width/active."
+        },
+        "active-on-inverse": {
+          "$type": "color",
+          "$value": "{color.azure.7}",
+          "$description": "Border of an active (open / expanded) container on an inverse surface. Same colour as focus."
+        }
       },
       "focus": {
-        "$value": "{color.blue.light.9}",
-        "$description": "Focus ring. Functional, stays visible whatever the brand."
+        "$type": "color",
+        "$value": "{color.azure.7}",
+        "$description": "Focus ring."
+      },
+      "divider": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.neutral.2}",
+          "$description": "Grids, gridlines, axes and dividers on light surfaces. Never louder than the data."
+        },
+        "on-inverse": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-1.16}",
+          "$description": "Grids, gridlines and dividers on dark surfaces."
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Strong rule: table header and table end"
+        }
       }
     },
     "interactive": {
-      "$description": "Primary actions. Placeholder maps to neutral; the brand accent replaces it.",
-      "default": { "$value": "{color.neutral.light.12}" },
-      "hover": { "$value": "{color.neutral.light.11}" },
-      "active": { "$value": "{color.neutral.light.10}" },
-      "disabled": { "$value": "{color.neutral.light.6}" },
-      "fg": {
-        "$value": "{color.neutral.light.1}",
-        "$description": "Text and icon on the primary fill"
+      "$description": "Fills and labels of things you can press. default is the primary action, subtle the secondary, highlight the action that needs you; item is a clickable row, field an editable field. The on-inverse groups are the same roles on dark panels.",
+      "default": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Primary action fill, rest (primary button)."
+        },
+        "bg-hover": {
+          "$type": "color",
+          "$value": "{color.neutral.8}",
+          "$description": "Primary action fill, hover."
+        },
+        "bg-active": {
+          "$type": "color",
+          "$value": "{color.neutral.7}",
+          "$description": "Primary action fill, pressed."
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Text and icons on the primary action fill."
+        }
+      },
+      "disabled": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.2}",
+          "$description": "Fill of any disabled action."
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.neutral.4}",
+          "$description": "Text and icons on a disabled action."
+        }
       },
       "subtle": {
-        "$description": "Secondary and tertiary controls.",
-        "default": { "$value": "{color.neutral.light.3}" },
-        "hover": { "$value": "{color.neutral.light.4}" },
-        "active": { "$value": "{color.neutral.light.5}" },
-        "fg": { "$value": "{color.neutral.light.12}" }
+        "bg": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-0.0}",
+          "$description": "Secondary action fill, rest (transparent; outline from border/default/strong)."
+        },
+        "bg-hover": {
+          "$type": "color",
+          "$value": "{color.neutral.2}",
+          "$description": "Secondary action fill, hover."
+        },
+        "bg-active": {
+          "$type": "color",
+          "$value": "{color.neutral.3}",
+          "$description": "Secondary action fill, pressed."
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Text and icons on a secondary action."
+        }
+      },
+      "highlight": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.yellow.bright-sun}",
+          "$description": "The one next action (action button), rest."
+        },
+        "bg-hover": {
+          "$type": "color",
+          "$value": "{color.yellow.6}",
+          "$description": "Highlight action, hover."
+        },
+        "bg-active": {
+          "$type": "color",
+          "$value": "{color.yellow.7}",
+          "$description": "Highlight action, pressed."
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Text and icons on the highlight action."
+        }
+      },
+      "on-inverse": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.1}",
+          "$description": "Action on the inverse layer (button on a dark panel), rest."
+        },
+        "bg-hover": {
+          "$type": "color",
+          "$value": "{color.neutral.2}",
+          "$description": "Action on the inverse layer, hover."
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Text and icons on an action on the inverse layer."
+        },
+        "bg-active": {
+          "$type": "color",
+          "$value": "{color.neutral.3}",
+          "$description": "Action on the inverse layer (On dark primary button), pressed."
+        }
       },
       "selected": {
-        "$description": "Checked, selected, current.",
-        "bg": { "$value": "{color.neutral.light.12}" },
-        "fg": { "$value": "{color.neutral.light.1}" },
-        "subtle-bg": { "$value": "{color.blue.light.3}" },
-        "subtle-fg": { "$value": "{color.blue.light.11}" }
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Selected item on the default layer (pill, tab, option). The tool-coloured selection lives in the Tool set."
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Text and icons on a selected item."
+        }
+      },
+      "on-inverse-subtle": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-0.0}",
+          "$description": "Secondary action on the inverse layer (On dark secondary button), rest: transparent; outline from border/on-inverse/subtle."
+        },
+        "bg-hover": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-1.16}",
+          "$description": "Secondary action on the inverse layer, hover."
+        },
+        "bg-active": {
+          "$type": "color",
+          "$value": "{color.neutral.8}",
+          "$description": "Secondary action on the inverse layer, pressed."
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.neutral.1}",
+          "$description": "Text and icons on a secondary action on the inverse layer."
+        }
+      },
+      "item": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-0.0}",
+          "$description": "Clickable non-button surface (menu item, row, card header): resting background."
+        },
+        "bg-hover": {
+          "$type": "color",
+          "$value": "{color.neutral.1}",
+          "$description": "Hover on a clickable non-button surface. Lighter than the subtle-button hover."
+        },
+        "bg-active": {
+          "$type": "color",
+          "$value": "{color.neutral.2}",
+          "$description": "Pressed state of a clickable non-button surface."
+        },
+        "bg-selected": {
+          "$type": "color",
+          "$value": "{color.neutral.2}",
+          "$description": "Selected item (menu option with check, selected card with its selected border). Stronger than bg-hover so the two never look alike."
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Text and icons on a clickable non-button surface."
+        },
+        "fg-disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.4}",
+          "$description": "Text and icons of a disabled item."
+        }
+      },
+      "item-on-inverse": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-0.0}",
+          "$description": "Clickable non-button surface on an inverse background: resting."
+        },
+        "bg-hover": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-1.8}",
+          "$description": "Hover on inverse."
+        },
+        "bg-active": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-1.16}",
+          "$description": "Pressed on inverse."
+        },
+        "bg-selected": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-1.16}",
+          "$description": "Selected on inverse, together with a check."
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.neutral.1}",
+          "$description": "Text and icons on inverse."
+        },
+        "fg-disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.4}",
+          "$description": "Disabled text and icons on inverse."
+        }
+      },
+      "field": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Background of an editable field (Input, Dropdown, inline fields in focus)."
+        },
+        "bg-disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.2}",
+          "$description": "Background of a disabled field."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.neutral.2}",
+          "$description": "Border of a field at rest (empty or filled)."
+        },
+        "border-hover": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Border of a field on hover."
+        },
+        "border-focus": {
+          "$type": "color",
+          "$value": "{color.azure.7}",
+          "$description": "Border of a field in focus or open (Dropdown)."
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Value typed or chosen in a field."
+        },
+        "fg-placeholder": {
+          "$type": "color",
+          "$value": "{color.neutral.7}",
+          "$description": "Placeholder text in an empty field."
+        },
+        "fg-disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.4}",
+          "$description": "Text in a disabled field."
+        }
+      },
+      "field-on-inverse": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.9}",
+          "$description": "Field background on an inverse surface."
+        },
+        "bg-disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Disabled field on inverse: sinks into the surface."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-1.16}",
+          "$description": "Field border on inverse at rest."
+        },
+        "border-hover": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-0.40}",
+          "$description": "Field border on inverse on hover."
+        },
+        "border-focus": {
+          "$type": "color",
+          "$value": "{color.azure.7}",
+          "$description": "Field border on inverse in focus or open."
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.neutral.1}",
+          "$description": "Value in a field on inverse."
+        },
+        "fg-placeholder": {
+          "$type": "color",
+          "$value": "{color.neutral.4}",
+          "$description": "Placeholder in a field on inverse."
+        },
+        "fg-disabled": {
+          "$type": "color",
+          "$value": "{color.neutral.6}",
+          "$description": "Text in a disabled field on inverse (dimmer than the placeholder)."
+        }
       }
     },
     "status": {
-      "$description": "Each status has bg (soft background), border, fg (text and icon on bg), solid (filled badge or bar).",
+      "$description": "ready is from Figma. good, warning, critical, info and neutral are gds-only: the 1508 file has no status colours.",
+      "ready": {
+        "$type": "color",
+        "$value": "{color.azure.7}",
+        "$description": "Ready / available status dot"
+      },
       "good": {
-        "bg": { "$value": "{color.green.light.3}" },
-        "border": { "$value": "{color.green.light.7}" },
-        "fg": { "$value": "{color.green.light.11}" },
-        "solid": { "$value": "{color.green.light.9}" }
+        "bg": {
+          "$type": "color",
+          "$value": "{color.green.1}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.green.4}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.green.7}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{color.green.7}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
       },
       "warning": {
-        "bg": { "$value": "{color.amber.light.3}" },
-        "border": { "$value": "{color.amber.light.7}" },
-        "fg": { "$value": "{color.amber.light.11}" },
-        "solid": { "$value": "{color.amber.light.9}" }
+        "bg": {
+          "$type": "color",
+          "$value": "{color.orange.1}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.orange.4}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.orange.10}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{color.orange.10}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
       },
       "critical": {
-        "bg": { "$value": "{color.red.light.3}" },
-        "border": { "$value": "{color.red.light.7}" },
-        "fg": { "$value": "{color.red.light.11}" },
-        "solid": { "$value": "{color.red.light.9}" }
+        "bg": {
+          "$type": "color",
+          "$value": "{color.red.1}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.red.4}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.red.9}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{color.red.7}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
       },
       "info": {
-        "bg": { "$value": "{color.blue.light.3}" },
-        "border": { "$value": "{color.blue.light.7}" },
-        "fg": { "$value": "{color.blue.light.11}" },
-        "solid": { "$value": "{color.blue.light.9}" }
+        "bg": {
+          "$type": "color",
+          "$value": "{color.purple.1}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.purple.4}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.purple.7}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{color.purple.7}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
       },
       "neutral": {
-        "$description": "Pending, not estimated, not applicable.",
-        "bg": { "$value": "{color.neutral.light.3}" },
-        "border": { "$value": "{color.neutral.light.7}" },
-        "fg": { "$value": "{color.neutral.light.11}" },
-        "solid": { "$value": "{color.neutral.light.9}" }
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.2}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.neutral.3}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.neutral.8}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{color.neutral.6}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
       }
     },
     "data": {
+      "$description": "sector, on-sector and stipple are from Figma. categorical, sequential, diverging and the axis roles are gds-only.",
+      "sector": {
+        "stationary-energy": {
+          "$type": "color",
+          "$value": "{color.azure.7}",
+          "$description": "Sector 1 of 5 (fixed order). Only for this sector. Same value on default and inverse surfaces (4.53/3.8 contrast white/inverse)."
+        },
+        "transportation": {
+          "$type": "color",
+          "$value": "{color.yellow.9}",
+          "$description": "Sector 2 of 5 (fixed order). Only for this sector. Same value on default and inverse surfaces (3.77/4.57 contrast white/inverse)."
+        },
+        "waste": {
+          "$type": "color",
+          "$value": "{color.green.6}",
+          "$description": "Sector 3 of 5 (fixed order). Only for this sector. Same value on default and inverse surfaces (4.56/3.78 contrast white/inverse)."
+        },
+        "ippu": {
+          "$type": "color",
+          "$value": "{color.purple.6}",
+          "$description": "Sector 4 of 5 (fixed order). Only for this sector. Same value on default and inverse surfaces (4.83/3.57 contrast white/inverse)."
+        },
+        "afolu": {
+          "$type": "color",
+          "$value": "{color.orange.9}",
+          "$description": "Sector 5 of 5 (fixed order). Only for this sector. Same value on default and inverse surfaces (3.62/4.76 contrast white/inverse)."
+        }
+      },
+      "on-sector": {
+        "stationary-energy": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Text inside a stationary-energy fill (4.5:1)."
+        },
+        "transportation": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Text inside a transportation fill (4.6:1)."
+        },
+        "waste": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Text inside a waste fill (4.6:1)."
+        },
+        "ippu": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Text inside a ippu fill (4.8:1)."
+        },
+        "afolu": {
+          "$type": "color",
+          "$value": "{color.neutral.10}",
+          "$description": "Text inside a afolu fill (4.8:1)."
+        }
+      },
+      "stipple": {
+        "$type": "color",
+        "$value": "{color.neutral.10}",
+        "$description": "Stippled marks: still to come (targets, drafts, carried-in, NE)."
+      },
       "categorical": {
-        "1": { "$value": "{color.categorical.1}" },
-        "2": { "$value": "{color.categorical.2}" },
-        "3": { "$value": "{color.categorical.3}" },
-        "4": { "$value": "{color.categorical.4}" },
-        "5": { "$value": "{color.categorical.5}" },
-        "6": { "$value": "{color.categorical.6}" },
-        "7": { "$value": "{color.categorical.7}" },
-        "8": { "$value": "{color.categorical.8}" }
+        "1": {
+          "$type": "color",
+          "$value": "{color.navy.7}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.blue.7}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.green.6}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.lime.6}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.purple.6}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "6": {
+          "$type": "color",
+          "$value": "{color.orange.7}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "7": {
+          "$type": "color",
+          "$value": "{color.pink.7}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "8": {
+          "$type": "color",
+          "$value": "{color.azure.7}",
+          "$description": "Was ultramarine 7, which the 1508 palette does not have.",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
       },
       "sequential": {
-        "1": { "$value": "{color.sequential.1}" },
-        "2": { "$value": "{color.sequential.2}" },
-        "3": { "$value": "{color.sequential.3}" },
-        "4": { "$value": "{color.sequential.4}" },
-        "5": { "$value": "{color.sequential.5}" }
+        "1": {
+          "$type": "color",
+          "$value": "{color.blue.2}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.blue.4}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.blue.6}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.blue.8}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.blue.10}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
       },
       "diverging": {
-        "negative": { "$value": "{color.diverging.negative}" },
-        "neutral": { "$value": "{color.diverging.neutral}" },
-        "positive": { "$value": "{color.diverging.positive}" }
+        "negative": {
+          "$type": "color",
+          "$value": "{color.red.7}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "neutral": {
+          "$type": "color",
+          "$value": "{color.neutral.2}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "positive": {
+          "$type": "color",
+          "$value": "{color.blue.8}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
       },
       "reference": {
-        "$value": "{color.neutral.light.9}",
-        "$description": "Target lines, baselines, annotations"
+        "$type": "color",
+        "$value": "{color.neutral.6}",
+        "$description": "A target or baseline line.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
       },
-      "axis": { "$value": "{color.neutral.light.8}" },
-      "grid": { "$value": "{color.neutral.light.6}" },
-      "label": { "$value": "{color.neutral.light.11}" },
+      "axis": {
+        "$type": "color",
+        "$value": "{color.neutral.2}",
+        "$description": "Same step as color.line.divider.default, which Figma gives for axes.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "grid": {
+        "$type": "color",
+        "$value": "{color.neutral.2}",
+        "$description": "Same step as color.line.divider.default.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{color.neutral.7}",
+        "$description": "Same step as color.content.default.secondary.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
       "estimated": {
-        "$value": "{color.neutral.light.7}",
-        "$description": "Hatched or dimmed fill for estimated values"
+        "$type": "color",
+        "$value": "{color.neutral.3}",
+        "$description": "A value that is estimated, not reported.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
       }
     },
     "ai": {
-      "$description": "AI-marked content. Principle 12: anything an AI produced or revised is marked. One shared treatment, no module invents its own.",
-      "bg": { "$value": "{color.blue.light.2}" },
-      "border": { "$value": "{color.blue.light.6}" },
-      "fg": { "$value": "{color.blue.light.11}" },
-      "marker": { "$value": "{color.blue.light.9}" }
+      "$description": "Marks content written or read by a model. gds-only.",
+      "bg": {
+        "$type": "color",
+        "$value": "{color.purple.1}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.purple.3}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.purple.7}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "marker": {
+        "$type": "color",
+        "$value": "{color.purple.6}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
     }
   }
 }

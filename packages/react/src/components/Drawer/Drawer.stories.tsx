@@ -165,7 +165,7 @@ function ContentsDrawer({
           >
             {t.parts.map((part) => (
               <li key={part}>
-                <a href={`#${part}`} style={{ color: 'var(--gds-color-text-link)' }}>
+                <a href={`#${part}`} style={{ color: 'var(--gds-color-content-default-primary)' }}>
                   {part}
                 </a>
               </li>
@@ -226,4 +226,38 @@ export const WithFooter: Story = {
 /** Open on load, for checking the layout and the theme. */
 export const Open: Story = {
   render: (_args, { globals }) => <ContentsDrawer lng={locale(globals)} defaultOpen />,
+};
+
+/** A dark drawer. Say the layer on the popup and on every control inside it. */
+export const OnInverse: Story = {
+  render: (_args, { globals }) => {
+    const t = copy[locale(globals)];
+    return (
+      <Drawer.Root>
+        <Drawer.Trigger render={<Button variant="secondary" />}>{t.filters}</Drawer.Trigger>
+        <Drawer.Popup
+          on="inverse"
+          title={t.filters}
+          description={t.description}
+          closeLabel={t.close}
+          footer={
+            <>
+              <Drawer.Close render={<Button variant="secondary" on="inverse" />}>
+                {t.clear}
+              </Drawer.Close>
+              <Drawer.Close render={<Button on="inverse" />}>{t.apply}</Drawer.Close>
+            </>
+          }
+        >
+          <div style={{ display: 'grid', gap: 'var(--gds-space-gap-md)' }}>
+            {t.hazards.map((h, i) => (
+              <Checkbox key={h} on="inverse" defaultChecked={i < 2}>
+                {h}
+              </Checkbox>
+            ))}
+          </div>
+        </Drawer.Popup>
+      </Drawer.Root>
+    );
+  },
 };

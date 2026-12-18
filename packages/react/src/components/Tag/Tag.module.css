@@ -1,0 +1,62 @@
+/* Figma draws the outline inside the shape, so the padding gives up the outline's width.
+   Every style keeps the outline's width, drawn or not, so all five are the same size. */
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gds-tag-gap);
+  padding: calc(var(--gds-tag-padding-y) - var(--gds-tag-border-width))
+    calc(var(--gds-tag-padding-x) - var(--gds-tag-border-width));
+  border: var(--gds-tag-border-width) solid transparent;
+  border-radius: var(--gds-tag-radius);
+  font: var(--gds-type-label-s);
+  letter-spacing: var(--gds-type-label-s-letter-spacing);
+  text-transform: var(--gds-type-label-s-text-transform);
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--gds-tag-default-fg);
+}
+.root[data-on='inverse'] {
+  color: var(--gds-tag-inverse-fg);
+}
+
+.root[data-variant='outline'],
+.root[data-variant='dashed'] {
+  border-color: var(--gds-tag-default-border);
+}
+.root[data-variant='outline'][data-on='inverse'],
+.root[data-variant='dashed'][data-on='inverse'] {
+  border-color: var(--gds-tag-inverse-border);
+}
+.root[data-variant='dashed'] {
+  border-style: dashed;
+}
+
+.root[data-variant='subtle'] {
+  background: var(--gds-tag-default-subtle-bg);
+}
+.root[data-variant='subtle'][data-on='inverse'] {
+  background: var(--gds-tag-inverse-subtle-bg);
+}
+
+.root[data-variant='solid'] {
+  background: var(--gds-tag-default-solid-bg);
+  color: var(--gds-tag-default-solid-fg);
+}
+.root[data-variant='solid'][data-on='inverse'] {
+  background: var(--gds-tag-inverse-solid-bg);
+  color: var(--gds-tag-inverse-solid-fg);
+}
+
+/* The dot. On the default layer it has an outline, so the yellow holds on a light ground. */
+.dot {
+  flex: none;
+  width: var(--gds-tag-dot-size);
+  height: var(--gds-tag-dot-size);
+  border: var(--gds-tag-border-width) solid var(--gds-tag-default-dot-border);
+  border-radius: var(--gds-radius-pill);
+  background: var(--gds-tag-default-dot);
+}
+.root[data-on='inverse'] .dot {
+  border: 0;
+  background: var(--gds-tag-inverse-dot);
+}

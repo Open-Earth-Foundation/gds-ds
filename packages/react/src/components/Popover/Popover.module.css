@@ -1,0 +1,129 @@
+/* The positioner holds the gap between the trigger and the popover. */
+.positioner {
+  z-index: var(--gds-z-popover);
+}
+.positioner[data-side='bottom'] {
+  padding-top: var(--gds-popover-offset);
+}
+.positioner[data-side='top'] {
+  padding-bottom: var(--gds-popover-offset);
+}
+.positioner[data-side='right'],
+.positioner[data-side='inline-end'] {
+  padding-left: var(--gds-popover-offset);
+}
+.positioner[data-side='left'],
+.positioner[data-side='inline-start'] {
+  padding-right: var(--gds-popover-offset);
+}
+
+/* The surface, the Figma "Popover": header, body, actions and footnote in a column. */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-popover-gap);
+  width: var(--gds-size-dialog-sm);
+  max-width: var(--available-width);
+  max-height: calc(var(--available-height) - var(--gds-popover-offset));
+  padding: var(--gds-popover-padding);
+  overflow-y: auto;
+  border: var(--gds-border-width-default) solid var(--gds-popover-border);
+  border-radius: var(--gds-popover-radius);
+  background: var(--gds-popover-bg);
+  box-shadow: var(--gds-popover-elevation);
+  color: var(--gds-color-content-default-primary);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--gds-popover-duration) var(--gds-motion-easing-enter),
+    scale var(--gds-popover-duration) var(--gds-motion-easing-enter);
+}
+.root[data-starting-style],
+.root[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+.root[data-ending-style] {
+  transition-timing-function: var(--gds-motion-easing-exit);
+}
+.root[data-size='md'] {
+  width: var(--gds-size-dialog-md);
+}
+/* On the inverse layer the surface is its own edge: Figma draws no outline. */
+.root[data-on='inverse'] {
+  border: 0;
+  background: var(--gds-popover-inverse-bg);
+  color: var(--gds-color-content-on-inverse-primary);
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: var(--gds-popover-title-type);
+  letter-spacing: var(--gds-popover-title-type-letter-spacing);
+  text-transform: var(--gds-popover-title-type-text-transform);
+  color: var(--gds-color-content-default-secondary);
+  overflow-wrap: break-word;
+}
+.body {
+  min-width: 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+}
+.actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--gds-space-gap-sm);
+}
+.footnote {
+  flex: none;
+  margin: 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.root[data-on='inverse'] :is(.title, .footnote) {
+  color: var(--gds-color-content-on-inverse-secondary);
+}
+
+/* The close mark, the same one a small Dialog has. Without a title it stays at the end. */
+.close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--gds-size-control-check);
+  height: var(--gds-size-control-check);
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--gds-radius-small);
+  background: var(--gds-color-interactive-item-bg);
+  color: var(--gds-color-interactive-item-fg);
+  cursor: pointer;
+  transition: background-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+.close:hover {
+  background: var(--gds-color-interactive-item-bg-hover);
+}
+.close:active {
+  background: var(--gds-color-interactive-item-bg-active);
+}
+.root[data-on='inverse'] .close {
+  background: var(--gds-color-interactive-item-on-inverse-bg);
+  color: var(--gds-color-interactive-item-on-inverse-fg);
+}
+.root[data-on='inverse'] .close:hover {
+  background: var(--gds-color-interactive-item-on-inverse-bg-hover);
+}
+.root[data-on='inverse'] .close:active {
+  background: var(--gds-color-interactive-item-on-inverse-bg-active);
+}

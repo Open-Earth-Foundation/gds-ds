@@ -1,0 +1,18 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of link: the values the 1508 Figma file holds as bare numbers. References tier 2 only.",
+  "link": {
+    "action": {
+      "bar-height": {
+        "$type": "dimension",
+        "$value": "{border.width.active}",
+        "$description": "Height of the bar under the action link. Figma draws 3 with no variable; this is the closest role, 2.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

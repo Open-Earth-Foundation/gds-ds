@@ -1,0 +1,58 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of status-icon: the Figma component has no variables of its own. References tier 2 only.",
+  "status-icon": {
+    "size": {
+      "$type": "dimension",
+      "$value": "{size.control.check}",
+      "$description": "20: the size the status icons are drawn at.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "complete": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.tool.accent}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.on-tool-accent.primary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "in-progress": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.data.accent}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "not-started": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.secondary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

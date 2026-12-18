@@ -9,27 +9,28 @@ import type {
 } from 'highcharts';
 import { useEffect, useRef, useState } from 'react';
 import {
+  accentColor,
   estimatedSeriesOptions,
   referenceLine,
   seriesColor,
   withGdsTheme,
-  type ChartMode,
+  type ChartTool,
 } from '../index';
 import { merge } from '../merge';
 import { ChartDataTable } from './ChartDataTable';
 import type { ChartProps } from './types';
-import { useColorScheme } from './useColorScheme';
+import { useChartTool } from './useChartTool';
 import { visuallyHidden } from './visuallyHidden';
 
 export type ChartKind = 'stacked-bar' | 'line';
 
 const defaultFormat = (value: number) => value.toLocaleString();
 
-export function buildOptions(kind: ChartKind, props: ChartProps, mode: ChartMode): Options {
+export function buildOptions(kind: ChartKind, props: ChartProps, tool?: ChartTool): Options {
   const { title, description, categories, series, unit, height = 360, reference } = props;
   const format = props.formatValue ?? defaultFormat;
   const type = kind === 'stacked-bar' ? 'column' : 'line';
-  const estimated = estimatedSeriesOptions(mode);
+  const estimated = estimatedSeriesOptions();
 
   const base: Options = {
     chart: { type, height },
@@ -47,7 +48,7 @@ export function buildOptions(kind: ChartKind, props: ChartProps, mode: ChartMode
           return format(Number(this.value));
         },
       },
-      plotLines: reference ? [referenceLine(reference.value, reference.label, mode)] : [],
+      plotLines: reference ? [referenceLine(reference.value, reference.label)] : [],
       // Highcharts doesn't widen an axis to fit a plot line, so a target outside the data range
       // would silently vanish. Soft bounds keep it on the axis without clipping the data.
       ...(reference ? { softMin: reference.value, softMax: reference.value } : {}),
@@ -69,12 +70,12 @@ export function buildOptions(kind: ChartKind, props: ChartProps, mode: ChartMode
           type,
           name: s.estimated ? estimated.name(s.name) : s.name,
           data: [...s.data],
-          color: s.estimated ? estimated.color : seriesColor(i + 1, mode),
+          color: s.estimated ? estimated.color : s.accent ? accentColor(tool) : seriesColor(i + 1),
           ...(s.estimated && kind === 'line' ? { dashStyle: estimated.dashStyle } : {}),
         }) as SeriesOptionsType,
     ),
   };
-  return withGdsTheme(props.options ? merge(base, props.options) : base, mode);
+  return withGdsTheme(props.options ? merge(base, props.options) : base, tool);
 }
 
 /**
@@ -84,8 +85,9 @@ export function buildOptions(kind: ChartKind, props: ChartProps, mode: ChartMode
  * so the HTML has the content and the page doesn't jump.
  */
 export function GdsChart({ kind, ...props }: ChartProps & { kind: ChartKind }) {
-  const mode = useColorScheme();
   const container = useRef<HTMLDivElement>(null);
+  const nearest = useChartTool(container);
+  const tool = props.tool ?? nearest;
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const height = props.height ?? 360;
 
@@ -94,7 +96,7 @@ export function GdsChart({ kind, ...props }: ChartProps & { kind: ChartKind }) {
   latest.current = props;
   const drawKey = JSON.stringify([
     kind,
-    mode,
+    tool,
     props.categories,
     props.series,
     props.unit,
@@ -109,7 +111,7 @@ export function GdsChart({ kind, ...props }: ChartProps & { kind: ChartKind }) {
       const { default: Highcharts } = await import('highcharts');
       await import('highcharts/modules/accessibility');
       if (cancelled || !container.current) return;
-      chart = Highcharts.chart(container.current, buildOptions(kind, latest.current, mode));
+      chart = Highcharts.chart(container.current, buildOptions(kind, latest.current, tool));
       setState('ready');
     })().catch(() => {
       // Highcharts failed to load: the data table becomes the visible fallback.
@@ -120,7 +122,7 @@ export function GdsChart({ kind, ...props }: ChartProps & { kind: ChartKind }) {
       chart?.destroy();
     };
     // drawKey captures every input to the chart; latest.current carries the functions.
-  }, [drawKey, kind, mode]);
+  }, [drawKey, kind, tool]);
 
   return (
     <figure className={props.className} data-state={state} style={{ margin: 0 }}>
@@ -134,7 +136,7 @@ export function GdsChart({ kind, ...props }: ChartProps & { kind: ChartKind }) {
               position: 'absolute',
               inset: 0,
               borderRadius: 'var(--gds-radius-container)',
-              background: 'var(--gds-color-surface-subtle)',
+              background: 'var(--gds-color-surface-default-emphasized)',
             }}
           />
         )}

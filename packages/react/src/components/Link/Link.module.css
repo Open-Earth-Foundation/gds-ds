@@ -1,0 +1,91 @@
+/* The base look is Underline on the default layer: the Link text style, whose underline is the accent,
+   20% of the text size thick and 25% below the baseline. Variant and layer selectors sit inside :where()
+   so they weigh the same as the base and hover always wins. */
+.root {
+  font: var(--gds-type-link);
+  letter-spacing: var(--gds-type-link-letter-spacing);
+  text-transform: var(--gds-type-link-text-transform);
+  color: var(--gds-link-default-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--gds-link-accent);
+  text-decoration-thickness: 20%;
+  text-underline-offset: 25%;
+  cursor: pointer;
+  transition:
+    color var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    text-decoration-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+.root:where([data-on='inverse']) {
+  color: var(--gds-link-inverse-fg);
+}
+
+/* Subtle: the same style in the secondary text colour, with a hairline underline of that colour. */
+.root:where([data-variant='subtle']) {
+  color: var(--gds-color-content-default-secondary);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: var(--gds-border-width-default);
+}
+.root:where([data-variant='subtle'][data-on='inverse']) {
+  color: var(--gds-color-content-on-inverse-secondary);
+}
+
+/* Arrow: a label and an arrow on one line, no underline. */
+.root:where([data-variant='arrow'], [data-variant='action']) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gds-link-gap);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.root:where([data-variant='arrow']) {
+  font: var(--gds-type-body-s-strong);
+  letter-spacing: var(--gds-type-body-s-strong-letter-spacing);
+  text-transform: var(--gds-type-body-s-strong-text-transform);
+}
+
+/* Action: larger, with the accent bar under the label and the arrow. */
+.root:where([data-variant='action']) {
+  padding-bottom: var(--gds-link-action-bar-gap);
+  border-bottom: var(--gds-link-action-bar-height) solid var(--gds-link-accent);
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+}
+
+/* Hover. The accent line takes the text colour; the arrow link gains the accent underline;
+   the subtle link takes the full text colour. */
+.root:hover {
+  text-decoration-color: currentColor;
+}
+.root:where([data-variant='subtle']):hover {
+  color: var(--gds-link-default-fg);
+}
+.root:where([data-variant='subtle'][data-on='inverse']):hover {
+  color: var(--gds-link-inverse-fg);
+}
+.root:where([data-variant='arrow']):hover .label {
+  text-decoration: underline;
+  text-decoration-color: var(--gds-link-accent);
+  text-decoration-thickness: 20%;
+  text-underline-offset: 25%;
+}
+.root:where([data-variant='action']):hover {
+  border-bottom-color: currentColor;
+}
+
+/* The arrow: 14 beside the small label, 16 in the action link. */
+.icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--gds-link-icon);
+  height: var(--gds-link-icon);
+}
+.root:where([data-variant='action']) .icon {
+  width: var(--gds-link-action-icon);
+  height: var(--gds-link-action-icon);
+}
+.icon > :global(svg) {
+  width: 100%;
+  height: 100%;
+}

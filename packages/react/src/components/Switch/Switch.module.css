@@ -1,46 +1,97 @@
 .root {
   display: inline-flex;
   align-items: center;
-  gap: var(--gds-space-gap-sm);
-  min-height: var(--gds-size-icon-lg);
-  font: var(--gds-type-text-md);
+  gap: var(--gds-switch-gap);
+  font: var(--gds-type-body-m);
+  letter-spacing: var(--gds-type-body-m-letter-spacing);
+  text-transform: var(--gds-type-body-m-text-transform);
+  color: var(--gds-switch-default-label-fg);
   cursor: pointer;
 }
-.root:has(.track[data-disabled]) {
-  color: var(--gds-color-text-disabled);
-  cursor: not-allowed;
+.root[data-on='inverse'] {
+  color: var(--gds-switch-inverse-label-fg);
 }
+
+/* The track is the checkbox's box, twice as wide and round. Off: an outline. On: a fill.
+   Its text colour is the thumb's colour. */
 .track {
   position: relative;
   display: inline-block;
-  width: calc(var(--gds-size-icon-md) * 2);
-  height: var(--gds-size-icon-md);
   flex: none;
+  width: calc(var(--gds-switch-height) * 2);
+  height: var(--gds-switch-height);
   padding: 0;
-  border: 0;
-  border-radius: var(--gds-radius-pill);
-  background: var(--gds-color-border-strong);
-  transition: background var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+  border: var(--gds-switch-border-width) solid var(--gds-switch-default-off-border);
+  border-radius: var(--gds-switch-radius);
+  background: transparent;
+  color: var(--gds-switch-default-off-fg);
+  transition:
+    background var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 .track[data-checked] {
-  background: var(--gds-color-interactive-selected-bg);
+  border-color: var(--gds-switch-default-on-bg);
+  background: var(--gds-switch-default-on-bg);
+  color: var(--gds-switch-default-on-fg);
 }
-.track[data-disabled] {
-  background: var(--gds-color-border-subtle);
+.root:hover .track:not([data-disabled]) {
+  background: var(--gds-switch-default-off-bg-hover);
 }
+.root:hover .track[data-checked]:not([data-disabled]) {
+  border-color: var(--gds-switch-default-on-bg-hover);
+  background: var(--gds-switch-default-on-bg-hover);
+}
+
+.root[data-on='inverse'] .track {
+  border-color: var(--gds-switch-inverse-off-border);
+  color: var(--gds-switch-inverse-off-fg);
+}
+.root[data-on='inverse'] .track[data-checked] {
+  border-color: var(--gds-switch-inverse-on-bg);
+  background: var(--gds-switch-inverse-on-bg);
+  color: var(--gds-switch-inverse-on-fg);
+}
+.root[data-on='inverse']:hover .track:not([data-disabled]) {
+  background: var(--gds-switch-inverse-off-bg-hover);
+}
+.root[data-on='inverse']:hover .track[data-checked]:not([data-disabled]) {
+  border-color: var(--gds-switch-inverse-on-bg-hover);
+  background: var(--gds-switch-inverse-on-bg-hover);
+}
+
+/* Disabled: one grey fill, on or off. The thumb's place still tells which. Hover leaves it alone. */
+.root:has(.track[data-disabled]) {
+  color: var(--gds-switch-default-disabled-fg);
+  cursor: not-allowed;
+}
+.root .track[data-disabled] {
+  border-color: transparent;
+  background: var(--gds-switch-default-disabled-bg);
+  color: var(--gds-switch-default-disabled-fg);
+}
+.root[data-on='inverse']:has(.track[data-disabled]) {
+  color: var(--gds-switch-inverse-disabled-fg);
+}
+.root[data-on='inverse'] .track[data-disabled] {
+  border-color: transparent;
+  background: var(--gds-switch-inverse-disabled-bg);
+  color: var(--gds-switch-inverse-disabled-fg);
+}
+
+/* The thumb sits one outline width inside the outline, and travels the height of the track. */
 .thumb {
   position: absolute;
-  top: calc((var(--gds-size-icon-md) - var(--gds-size-icon-sm)) / 2);
-  left: calc((var(--gds-size-icon-md) - var(--gds-size-icon-sm)) / 2);
-  width: var(--gds-size-icon-sm);
-  height: var(--gds-size-icon-sm);
-  border-radius: var(--gds-radius-pill);
-  background: var(--gds-color-surface-base);
-  box-shadow: var(--gds-elevation-raised);
+  top: var(--gds-switch-border-width);
+  left: var(--gds-switch-border-width);
+  width: var(--gds-switch-thumb-size);
+  height: var(--gds-switch-thumb-size);
+  border-radius: var(--gds-switch-radius);
+  background: currentColor;
   transition: translate var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 .thumb[data-checked] {
-  translate: var(--gds-size-icon-md) 0;
+  translate: var(--gds-switch-height) 0;
 }
 .text {
   user-select: none;

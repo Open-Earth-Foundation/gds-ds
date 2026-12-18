@@ -1,0 +1,21 @@
+.root {
+  display: inline-block;
+  flex: none;
+  width: var(--gds-tool-icon-size-md);
+  height: var(--gds-tool-icon-size-md);
+  vertical-align: middle;
+  color: var(--gds-tool-icon-dark-fg);
+  stroke-width: var(--gds-tool-icon-dark-stroke);
+}
+.root[data-size='sm'] {
+  width: var(--gds-tool-icon-size-sm);
+  height: var(--gds-tool-icon-size-sm);
+}
+.root[data-tone='light'] {
+  color: var(--gds-tool-icon-light-fg);
+  stroke-width: var(--gds-tool-icon-light-stroke);
+}
+.root[data-tone='accent'] {
+  color: var(--gds-tool-icon-accent-fg);
+  stroke-width: var(--gds-tool-icon-accent-stroke);
+}

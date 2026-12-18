@@ -1,0 +1,225 @@
+/* The card. At rest: no fill and a thin quiet border. */
+.root {
+  position: relative;
+  border: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
+  border-radius: var(--gds-radius-container);
+  background: var(--gds-color-interactive-item-bg);
+  color: var(--gds-color-content-default-primary);
+  transition:
+    background var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+.root[data-on='inverse'] {
+  border-color: var(--gds-color-line-border-on-inverse-subtle);
+  background: var(--gds-color-interactive-item-on-inverse-bg);
+  color: var(--gds-color-content-on-inverse-primary);
+}
+
+/* States. Later rules win: hover, then selected, then open, then focus. */
+
+/* Hover on the head: a tint and a strong border. A card that is not available does not react. */
+.root[data-available]:has(.head:hover) {
+  border-color: var(--gds-color-line-border-strong);
+  background: var(--gds-color-interactive-item-bg-hover);
+}
+.root[data-available][data-on='inverse']:has(.head:hover) {
+  border-color: var(--gds-color-line-border-on-inverse);
+  background: var(--gds-color-interactive-item-on-inverse-bg-hover);
+}
+
+/* Selected: the selected fill and the selected line at the selected width. */
+.root[data-selected] {
+  border-color: var(--gds-color-line-border-selected);
+  background: var(--gds-color-interactive-item-bg-selected);
+}
+.root[data-selected][data-on='inverse'] {
+  border-color: var(--gds-color-line-border-selected-on-inverse);
+  background: var(--gds-color-interactive-item-on-inverse-bg-selected);
+}
+
+/* Open: the active line at the active width. The fill stays what it was. */
+.root[data-open] {
+  border-color: var(--gds-color-line-border-active);
+}
+.root[data-open][data-on='inverse'] {
+  border-color: var(--gds-color-line-border-active-on-inverse);
+}
+
+/* The second half of a thick border is drawn over the card, so the content does not move. */
+.root[data-selected]::after,
+.root[data-open]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: calc(var(--gds-border-width-selected) - var(--gds-border-width-default)) solid;
+  border-color: inherit;
+  border-radius: calc(var(--gds-radius-container) - var(--gds-border-width-default));
+  pointer-events: none;
+}
+.root[data-open]::after {
+  border-width: calc(var(--gds-border-width-active) - var(--gds-border-width-default));
+}
+
+/* Not available: a dashed border. */
+.root:not([data-available]) {
+  border-style: dashed;
+}
+
+/* Focus on the trigger: the card shows it. Closed, the border becomes the focus line, drawn inward.
+   Open, the border already has that colour, so the ring sits outside the card.
+   The checkbox keeps its own ring on the box. */
+.root:has(.trigger:focus-visible) {
+  outline: var(--gds-border-width-focus) solid var(--gds-color-line-focus);
+  outline-offset: calc(-1 * var(--gds-border-width-focus));
+}
+.root[data-open]:has(.trigger:focus-visible) {
+  outline-offset: var(--gds-focus-ring-offset);
+}
+
+/* The head holds two controls side by side: the checkbox selects, the rest opens. */
+.head {
+  display: flex;
+  align-items: stretch;
+}
+
+/* The checkbox takes the start of the head as its hit area. */
+.checkbox {
+  flex: none;
+  padding-block: var(--gds-space-inset-md);
+  padding-inline-start: var(--gds-space-inset-lg);
+}
+
+.trigger,
+.summary {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--gds-space-gap-md);
+  min-width: 0;
+  padding-block: var(--gds-space-inset-md);
+  padding-inline: var(--gds-space-gap-md) var(--gds-space-inset-lg);
+}
+.trigger {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.trigger:focus-visible {
+  outline: none;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gds-space-gap-hairline);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.title {
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+}
+.meta,
+.notReported {
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.notReported {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* The figure and its unit sit on one baseline. */
+.value {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: var(--gds-space-gap-xs);
+  white-space: nowrap;
+}
+.figure {
+  font: var(--gds-type-subtitle);
+  letter-spacing: var(--gds-type-subtitle-letter-spacing);
+  text-transform: var(--gds-type-subtitle-text-transform);
+}
+.unit {
+  font: var(--gds-type-label-s);
+  letter-spacing: var(--gds-type-label-s-letter-spacing);
+  text-transform: var(--gds-type-label-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.root[data-on='inverse'] .meta,
+.root[data-on='inverse'] .notReported,
+.root[data-on='inverse'] .unit {
+  color: var(--gds-color-content-on-inverse-secondary);
+}
+
+/* The chevron points down when closed and up when open. */
+.chevron {
+  transition: transform var(--gds-motion-duration-reveal) var(--gds-motion-easing-standard);
+}
+.trigger[data-panel-open] .chevron {
+  transform: rotate(180deg);
+}
+
+/* The panel opens by growing its one grid row, so no height is measured or written. */
+.panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--gds-motion-duration-reveal) var(--gds-motion-easing-enter);
+}
+.panel[hidden] {
+  display: none;
+}
+.panel[data-starting-style],
+.panel[data-ending-style] {
+  grid-template-rows: 0fr;
+}
+.panel[data-ending-style] {
+  transition-timing-function: var(--gds-motion-easing-exit);
+}
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The rows line up with the title: they start after the checkbox and its gap. */
+.body {
+  margin: 0;
+  padding-block-end: var(--gds-space-inset-md);
+  padding-inline: calc(
+      var(--gds-space-inset-lg) + var(--gds-size-control-check) + var(--gds-space-gap-md)
+    )
+    var(--gds-space-inset-lg);
+}
+
+.subRow {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-md);
+  padding-block: var(--gds-space-inset-md);
+  border-top: var(--gds-border-width-default) solid var(--gds-color-line-divider-default);
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+}
+.root[data-on='inverse'] .subRow {
+  border-top-color: var(--gds-color-line-divider-on-inverse);
+}
+.subRowName {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.subRowValue {
+  flex: 0 1 auto;
+  margin: 0;
+  text-align: end;
+}

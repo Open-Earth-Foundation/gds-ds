@@ -1,10 +1,11 @@
 .root {
   display: grid;
-  gap: var(--gds-space-gap-md);
+  gap: var(--gds-card-gap);
   padding: var(--gds-card-padding);
-  border: var(--gds-border-default) solid var(--gds-card-border);
+  border: var(--gds-border-width-default) solid var(--gds-card-border);
   border-radius: var(--gds-card-radius);
   background: var(--gds-card-bg);
+  color: var(--gds-color-content-default-primary);
 }
 .root[data-elevated] {
   box-shadow: var(--gds-card-elevation);
@@ -15,23 +16,29 @@
   justify-content: space-between;
   gap: var(--gds-space-gap-md);
 }
+.heading {
+  display: grid;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
 .eyebrow {
-  margin: 0 0 var(--gds-space-gap-xs);
-  font: var(--gds-type-label-overline);
-  letter-spacing: var(--gds-type-label-overline-letter-spacing);
-  text-transform: uppercase;
-  color: var(--gds-color-text-secondary);
+  margin: 0;
+  font: var(--gds-type-label-s);
+  letter-spacing: var(--gds-type-label-s-letter-spacing);
+  text-transform: var(--gds-type-label-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
 }
 .title {
   margin: 0;
   font: var(--gds-card-title-type);
   letter-spacing: var(--gds-card-title-type-letter-spacing);
-  color: var(--gds-color-text-primary);
+  text-transform: var(--gds-card-title-type-text-transform);
 }
 .actions {
   display: flex;
-  gap: var(--gds-space-gap-xs);
   flex: none;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
 }
 .body {
   min-width: 0;
@@ -41,5 +48,18 @@
   justify-content: flex-end;
   gap: var(--gds-space-gap-sm);
   padding-top: var(--gds-space-inset-md);
-  border-top: var(--gds-border-default) solid var(--gds-color-border-subtle);
+  border-top: var(--gds-border-width-default) solid var(--gds-color-line-divider-default);
+}
+
+/* A card on a dark panel. */
+.root[data-on='inverse'] {
+  border-color: var(--gds-card-inverse-border);
+  background: var(--gds-card-inverse-bg);
+  color: var(--gds-color-content-on-inverse-primary);
+}
+.root[data-on='inverse'] .eyebrow {
+  color: var(--gds-color-content-on-inverse-secondary);
+}
+.root[data-on='inverse'] .footer {
+  border-top-color: var(--gds-color-line-divider-on-inverse);
 }

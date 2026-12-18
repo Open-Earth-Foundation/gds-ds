@@ -2,7 +2,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import type { Options, SeriesColumnOptions, YAxisOptions } from 'highcharts';
-import { highchartsTheme, seriesColor } from '../index';
+import { accentColor, highchartsTheme, seriesColor } from '../index';
 import { LineChart } from './LineChart';
 import { StackedBarChart } from './StackedBarChart';
 
@@ -11,20 +11,11 @@ const chart = vi.fn((_el: HTMLElement, _options: Options) => ({ destroy }));
 vi.mock('highcharts', () => ({ default: { chart } }));
 vi.mock('highcharts/modules/accessibility', () => ({}));
 
-beforeAll(() => {
-  // jsdom has no matchMedia; the colour-scheme hook falls back to light without it, but
-  // provide it so the subscription path runs too.
-  window.matchMedia = vi.fn().mockReturnValue({
-    matches: false,
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-  }) as unknown as typeof window.matchMedia;
-});
 afterEach(() => {
   cleanup();
   chart.mockClear();
   destroy.mockClear();
-  delete document.documentElement.dataset.theme;
+  delete document.documentElement.dataset.gdsTool;
 });
 
 const series = [
@@ -53,7 +44,7 @@ describe('StackedBarChart in the browser', () => {
     expect(drawn[1]!.color).toBe(seriesColor(2));
     expect(drawn[2]).toMatchObject({
       name: 'Waste (projected) (estimated)',
-      color: highchartsTheme('light').gds.estimated,
+      color: highchartsTheme().gds.estimated,
     });
     expect(options.accessibility?.description).toBe('Emissions by sector');
   });
@@ -70,16 +61,20 @@ describe('StackedBarChart in the browser', () => {
     expect(destroy).toHaveBeenCalledTimes(1);
   });
 
-  it('redraws in dark when the page switches theme', async () => {
+  it('gives an accent series the colour of its tool and redraws when the tool changes', async () => {
     render(
-      <StackedBarChart title="Emissions" categories={['2024']} series={series} unit="tCO2e" />,
+      <LineChart
+        title="Emissions"
+        categories={['2024']}
+        series={[{ name: 'Total', data: [1], accent: true }]}
+        unit="tCO2e"
+      />,
     );
     await waitFor(() => expect(chart).toHaveBeenCalledTimes(1));
-    document.documentElement.dataset.theme = 'dark';
+    expect((lastOptions().series as SeriesColumnOptions[])[0]!.color).toBe(accentColor());
+    document.documentElement.dataset.gdsTool = 'plan';
     await waitFor(() => expect(chart).toHaveBeenCalledTimes(2));
-    expect(lastOptions().chart?.backgroundColor).toBe(
-      highchartsTheme('dark').chart.backgroundColor,
-    );
+    expect((lastOptions().series as SeriesColumnOptions[])[0]!.color).toBe(accentColor('plan'));
     expect(destroy).toHaveBeenCalledTimes(1);
   });
 
@@ -118,7 +113,7 @@ describe('LineChart', () => {
     const yAxis = options.yAxis as YAxisOptions;
     expect(yAxis.plotLines?.[0]).toMatchObject({
       value: 9000,
-      color: highchartsTheme('light').gds.reference,
+      color: highchartsTheme().gds.reference,
     });
     // The axis must reach the target even when the data sits far above it.
     expect(yAxis).toMatchObject({ softMin: 9000, softMax: 9000 });

@@ -12,6 +12,8 @@
 //     for the variables a behavior library sets at runtime)
 //
 // Allowed inside calc(): the same rules apply to each operand.
+//
+// gds/no-deprecated-tokens, gds/no-primitive-tokens and gds/no-unknown-tokens are at the end of this file.
 
 import stylelint from 'stylelint';
 import valueParser from 'postcss-value-parser';
@@ -119,5 +121,120 @@ rule.ruleName = ruleName;
 rule.messages = messages;
 rule.meta = meta;
 
-export default stylelint.createPlugin(ruleName, rule);
-export { ruleName, messages };
+// The two rules below read lists the token build writes (@open-earth-foundation/gds-tokens/meta), passed in
+// as options so this plugin does not depend on the tokens package.
+const gdsVariables = (decl, each) =>
+  valueParser(decl.value).walk((node) => {
+    if (node.type === 'function' && node.value.toLowerCase() === 'var' && node.nodes[0])
+      each(node.nodes[0].value);
+  });
+
+// gds/no-deprecated-tokens: a name kept for old code (TOKENS.md section 7) is not written in new code.
+//   'gds/no-deprecated-tokens': [true, { deprecated: meta.deprecated }]   { old name: name to use }
+const deprecatedRuleName = 'gds/no-deprecated-tokens';
+const deprecatedMessages = stylelint.utils.ruleMessages(deprecatedRuleName, {
+  deprecated: (v, use) => `"${v}" is deprecated. Use ${use}.`,
+});
+const deprecatedRule =
+  (primary, secondaryOptions = {}) =>
+  (root, result) => {
+    const valid = stylelint.utils.validateOptions(result, deprecatedRuleName, {
+      actual: primary,
+      possible: [true],
+    });
+    if (!valid || !primary) return;
+    const deprecated = secondaryOptions.deprecated ?? {};
+    root.walkDecls((decl) =>
+      gdsVariables(decl, (name) => {
+        if (Object.hasOwn(deprecated, name))
+          stylelint.utils.report({
+            ruleName: deprecatedRuleName,
+            result,
+            node: decl,
+            message: deprecatedMessages.deprecated(name, deprecated[name]),
+            word: name,
+          });
+      }),
+    );
+  };
+deprecatedRule.ruleName = deprecatedRuleName;
+deprecatedRule.messages = deprecatedMessages;
+deprecatedRule.meta = meta;
+
+// gds/no-primitive-tokens: a component reads roles (tier 2) and its own aliases (tier 3), never a raw step
+// of tier 1 (TOKENS.md section 3). `allow` lists the tier 1 scales that have no role above them.
+//   'gds/no-primitive-tokens': [true, { primitives: meta.primitives, allow: ['--gds-z-*'] }]
+const primitiveRuleName = 'gds/no-primitive-tokens';
+const primitiveMessages = stylelint.utils.ruleMessages(primitiveRuleName, {
+  primitive: (v) =>
+    `"${v}" is a tier 1 value. Use the tier 2 role or a component alias that points at it.`,
+});
+const primitiveRule =
+  (primary, secondaryOptions = {}) =>
+  (root, result) => {
+    const valid = stylelint.utils.validateOptions(result, primitiveRuleName, {
+      actual: primary,
+      possible: [true],
+    });
+    if (!valid || !primary) return;
+    const primitives = new Set(secondaryOptions.primitives ?? []);
+    const allowed = (secondaryOptions.allow ?? []).map(
+      (p) => new RegExp(`^${p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`),
+    );
+    root.walkDecls((decl) =>
+      gdsVariables(decl, (name) => {
+        if (primitives.has(name) && !allowed.some((re) => re.test(name)))
+          stylelint.utils.report({
+            ruleName: primitiveRuleName,
+            result,
+            node: decl,
+            message: primitiveMessages.primitive(name),
+            word: name,
+          });
+      }),
+    );
+  };
+primitiveRule.ruleName = primitiveRuleName;
+primitiveRule.messages = primitiveMessages;
+primitiveRule.meta = meta;
+
+// gds/no-unknown-tokens: a --gds- name that the token build does not write is a typo or a removed token, and
+// in CSS it fails silently. `known` is the list of names the build writes.
+//   'gds/no-unknown-tokens': [true, { known: meta.names }]
+const unknownRuleName = 'gds/no-unknown-tokens';
+const unknownMessages = stylelint.utils.ruleMessages(unknownRuleName, {
+  unknown: (v) => `"${v}" is not a token the build writes. Check the name in variables.css.`,
+});
+const unknownRule =
+  (primary, secondaryOptions = {}) =>
+  (root, result) => {
+    const valid = stylelint.utils.validateOptions(result, unknownRuleName, {
+      actual: primary,
+      possible: [true],
+    });
+    if (!valid || !primary) return;
+    const known = new Set(secondaryOptions.known ?? []);
+    root.walkDecls((decl) =>
+      gdsVariables(decl, (name) => {
+        if (name.startsWith('--gds-') && !known.has(name))
+          stylelint.utils.report({
+            ruleName: unknownRuleName,
+            result,
+            node: decl,
+            message: unknownMessages.unknown(name),
+            word: name,
+          });
+      }),
+    );
+  };
+unknownRule.ruleName = unknownRuleName;
+unknownRule.messages = unknownMessages;
+unknownRule.meta = meta;
+
+export default [
+  stylelint.createPlugin(unknownRuleName, unknownRule),
+  stylelint.createPlugin(ruleName, rule),
+  stylelint.createPlugin(deprecatedRuleName, deprecatedRule),
+  stylelint.createPlugin(primitiveRuleName, primitiveRule),
+];
+export { ruleName, messages, deprecatedRuleName, primitiveRuleName, unknownRuleName };

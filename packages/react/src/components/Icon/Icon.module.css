@@ -1,0 +1,15 @@
+.root {
+  display: inline-block;
+  flex: none;
+  width: var(--gds-size-icon-md);
+  height: var(--gds-size-icon-md);
+  vertical-align: middle;
+}
+.root[data-size='sm'] {
+  width: var(--gds-size-icon-sm);
+  height: var(--gds-size-icon-sm);
+}
+.root[data-size='lg'] {
+  width: var(--gds-size-icon-lg);
+  height: var(--gds-size-icon-lg);
+}

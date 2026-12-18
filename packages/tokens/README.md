@@ -41,6 +41,10 @@ Typography tokens become one shorthand and five longhands: `--gds-type-text-md` 
 3. `pnpm check && pnpm build && pnpm test`.
 4. Add a changeset (`pnpm changeset` at the root) and open a pull request. The template asks for the reason.
 
-## Placeholders
+## Brand
 
-The v0.1 primitives are placeholders so the kit works today: Radix Colors scales (MIT) for the neutral and functional hues, Okabe-Ito for the eight categorical data colors, system font stacks. The GCoM brand replaces `primitives.tokens.json` when it arrives; nothing in the other files changes.
+The color primitives and the typeface are the GCoM Digital Service brand (guideline by Parallel, 2026/7), stored exactly as delivered: `color.navy.7` is the guideline's Navy 7. The semantic roles point at those ramps; what the guideline does not state (dark mode, hover and pressed states, spacing, elevation) is GDS's own. `docs/brand-application.md` in the repository lists what was applied, what was decided provisionally and what is waiting for an answer.
+
+Instrument Sans (SIL Open Font License 1.1) ships with the package: import `@open-earth-foundation/gds-tokens/fonts.css` next to `/css`. Nothing loads from another site.
+
+The brand's glows are built from tokens, never from an image: a glow colour from `color.alpha`, a blur that follows the element's size (`shadow.glow`), and the radial `gradient.glow.*` stop lists.

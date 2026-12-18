@@ -1,86 +1,95 @@
+/* The shape of the Figma Tag: same padding, gap, radius, border width and text style. The border sits
+   inside the padding, as Figma draws it, so a badge is as tall as a tag. */
 .root {
   display: inline-flex;
   align-items: center;
-  gap: var(--gds-space-gap-xs);
+  gap: var(--gds-badge-gap);
   max-width: 100%;
-  height: var(--gds-size-icon-lg);
-  padding: 0 var(--gds-badge-padding-x);
+  padding: calc(var(--gds-badge-padding-y) - var(--gds-badge-border-width))
+    calc(var(--gds-badge-padding-x) - var(--gds-badge-border-width));
+  border: var(--gds-badge-border-width) solid var(--gds-badge-neutral-border);
   border-radius: var(--gds-badge-radius);
+  background: var(--gds-badge-neutral-bg);
+  color: var(--gds-badge-neutral-fg);
   font: var(--gds-badge-type);
   letter-spacing: var(--gds-badge-type-letter-spacing);
-  line-height: 1;
+  text-transform: var(--gds-badge-type-text-transform);
   white-space: nowrap;
 }
 .dot {
   flex: none;
-  width: calc(var(--gds-size-icon-sm) / 2);
-  height: calc(var(--gds-size-icon-sm) / 2);
+  width: var(--gds-badge-dot-size);
+  height: var(--gds-badge-dot-size);
   border-radius: var(--gds-radius-pill);
   background: currentColor;
 }
-/* A label is always one line. Half the reading width is about 40 characters at label size: the label
-   never runs past that, and in a space too narrow for it, it ends in an ellipsis instead of wrapping
-   or pushing out of the badge. */
+/* A label is always one line. Half the reading width is about 40 characters: the label never runs
+   past that, and in a space too narrow for it, it ends in an ellipsis instead of wrapping or pushing
+   out of the badge. */
 .label {
   display: inline-block;
   min-width: 0;
-  max-width: calc(var(--gds-size-reading-width) / 2);
+  max-width: calc(var(--gds-size-measure-text) / 2);
   overflow: hidden;
   text-overflow: ellipsis;
-  line-height: var(--gds-badge-type-line-height);
 }
 
+/* Subtle: the tint of the status, its border and its text colour. */
 .root[data-kind='good'] {
+  border-color: var(--gds-badge-good-border);
   background: var(--gds-badge-good-bg);
   color: var(--gds-badge-good-fg);
 }
 .root[data-kind='warning'] {
+  border-color: var(--gds-badge-warning-border);
   background: var(--gds-badge-warning-bg);
   color: var(--gds-badge-warning-fg);
 }
 .root[data-kind='critical'] {
+  border-color: var(--gds-badge-critical-border);
   background: var(--gds-badge-critical-bg);
   color: var(--gds-badge-critical-fg);
 }
 .root[data-kind='info'] {
+  border-color: var(--gds-badge-info-border);
   background: var(--gds-badge-info-bg);
   color: var(--gds-badge-info-fg);
 }
-.root[data-kind='neutral'] {
-  background: var(--gds-badge-neutral-bg);
-  color: var(--gds-badge-neutral-fg);
-}
 .root[data-kind='ai'] {
-  background: var(--gds-ai-marker-bg);
-  color: var(--gds-ai-marker-fg);
-  border: var(--gds-border-default) solid var(--gds-ai-marker-border);
+  border-color: var(--gds-badge-ai-border);
+  background: var(--gds-badge-ai-bg);
+  color: var(--gds-badge-ai-fg);
 }
 .root[data-kind='ai'] .dot {
-  background: var(--gds-ai-marker-icon);
+  background: var(--gds-badge-ai-solid);
 }
 
+/* Solid: the status colour as the ground. */
 .root[data-variant='solid'] {
-  color: var(--gds-color-text-inverse);
+  border-color: var(--gds-badge-neutral-solid);
+  background: var(--gds-badge-neutral-solid);
+  color: var(--gds-badge-solid-fg);
 }
 .root[data-variant='solid'] .dot {
-  background: var(--gds-color-text-inverse);
+  background: currentColor;
 }
 .root[data-variant='solid'][data-kind='good'] {
-  background: var(--gds-color-status-good-solid);
+  border-color: var(--gds-badge-good-solid);
+  background: var(--gds-badge-good-solid);
 }
 .root[data-variant='solid'][data-kind='warning'] {
-  background: var(--gds-color-status-warning-solid);
+  border-color: var(--gds-badge-warning-solid);
+  background: var(--gds-badge-warning-solid);
 }
 .root[data-variant='solid'][data-kind='critical'] {
-  background: var(--gds-color-status-critical-solid);
+  border-color: var(--gds-badge-critical-solid);
+  background: var(--gds-badge-critical-solid);
 }
 .root[data-variant='solid'][data-kind='info'] {
-  background: var(--gds-color-status-info-solid);
-}
-.root[data-variant='solid'][data-kind='neutral'] {
-  background: var(--gds-color-status-neutral-solid);
+  border-color: var(--gds-badge-info-solid);
+  background: var(--gds-badge-info-solid);
 }
 .root[data-variant='solid'][data-kind='ai'] {
-  background: var(--gds-ai-marker-icon);
-  border-color: transparent;
+  border-color: var(--gds-badge-ai-solid);
+  background: var(--gds-badge-ai-solid);
 }

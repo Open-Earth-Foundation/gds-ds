@@ -1,16 +1,20 @@
+/* Plain text, as the supporting text of a Table cell or a FieldRow: no box, no colour, no icon. */
 .root {
   display: inline-flex;
   align-items: baseline;
   gap: var(--gds-space-gap-xs);
   white-space: nowrap;
 }
+/* The dash takes the size of the value it stands in for. */
 .dash {
-  color: var(--gds-color-text-tertiary);
+  color: var(--gds-color-content-default-secondary);
 }
-/* The word carries the meaning, so it uses text.secondary (essential text, 4.5:1), not tertiary. */
+/* The word carries the meaning, so it is secondary text, which holds 4.5:1 on the default layer.
+   The italic sets it apart from a value that was entered. */
 .label {
-  font: var(--gds-type-text-sm);
-  letter-spacing: var(--gds-type-text-sm-letter-spacing);
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
   font-style: italic;
-  color: var(--gds-color-text-secondary);
+  color: var(--gds-color-content-default-secondary);
 }

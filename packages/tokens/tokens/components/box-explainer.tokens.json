@@ -1,0 +1,28 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of box-explainer: the Figma component has no variables of its own. References tier 2 only.",
+  "box-explainer": {
+    "value-type": {
+      "$type": "typography",
+      "$value": "{type.number-m}",
+      "$description": "The figure. Figma text style Number M.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "card": {
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{size.dialog.md}",
+        "$description": "Figma sets a bare 400 on Container=Card, with no variable. This is the role with that value.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

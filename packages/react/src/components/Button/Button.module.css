@@ -1,107 +1,255 @@
+/* The base look is Primary, size M, on the default layer. Variant, size and layer selectors sit inside
+   :where() so they weigh the same as the base: a state (hover, pressed, open, disabled) always wins,
+   and among states the later rule wins. */
 .root {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--gds-space-gap-xs);
+  gap: var(--gds-button-gap-md);
   max-width: 100%;
   height: var(--gds-button-height-md);
-  padding: 0 var(--gds-button-padding-x);
-  border: var(--gds-border-default) solid transparent;
+  padding: 0 var(--gds-button-padding-x-md);
+  border: var(--gds-button-border-width) solid transparent;
   border-radius: var(--gds-button-radius);
-  font: var(--gds-button-type);
-  letter-spacing: var(--gds-button-type-letter-spacing);
-  line-height: 1;
+  font: var(--gds-button-label-md);
+  letter-spacing: var(--gds-button-label-md-letter-spacing);
+  text-transform: var(--gds-button-label-md-text-transform);
+  text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   background: var(--gds-button-primary-bg);
   color: var(--gds-button-primary-fg);
   transition:
     background var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
-    border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
-}
-.root:hover {
-  background: var(--gds-button-primary-bg-hover);
-}
-.root:active {
-  background: var(--gds-button-primary-bg-active);
-}
-.root[data-disabled] {
-  background: var(--gds-button-primary-bg-disabled);
-  color: var(--gds-color-text-disabled);
-  cursor: not-allowed;
+    border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 
-.root[data-size='sm'] {
+/* Sizes */
+.root:where([data-size='sm']) {
+  gap: var(--gds-button-gap-sm);
   height: var(--gds-button-height-sm);
   padding: 0 var(--gds-button-padding-x-sm);
-  font-size: var(--gds-type-label-sm-font-size);
+  font: var(--gds-button-label-sm);
+  letter-spacing: var(--gds-button-label-sm-letter-spacing);
+  text-transform: var(--gds-button-label-sm-text-transform);
 }
-.root[data-size='lg'] {
+.root:where([data-size='lg']) {
+  gap: var(--gds-button-gap-lg);
   height: var(--gds-button-height-lg);
   padding: 0 var(--gds-button-padding-x-lg);
-  font-size: var(--gds-type-text-lg-font-size);
+  font: var(--gds-button-label-lg);
+  letter-spacing: var(--gds-button-label-lg-letter-spacing);
+  text-transform: var(--gds-button-label-lg-text-transform);
 }
 
-.root[data-variant='secondary'] {
+/* Variants on the default layer */
+.root:where([data-variant='action']) {
+  background: var(--gds-button-action-bg);
+  color: var(--gds-button-action-fg);
+}
+.root:where([data-variant='secondary']) {
   background: var(--gds-button-secondary-bg);
   color: var(--gds-button-secondary-fg);
   border-color: var(--gds-button-secondary-border);
 }
-.root[data-variant='secondary']:hover {
-  background: var(--gds-button-secondary-bg-hover);
-}
-.root[data-variant='secondary']:active {
-  background: var(--gds-button-secondary-bg-active);
-}
-.root[data-variant='secondary'][data-disabled] {
+/* Tertiary is the label and its icon: no fill, no outline, no side padding. */
+.root:where([data-variant='tertiary']) {
+  padding: 0;
+  border-width: 0;
   background: transparent;
-  color: var(--gds-color-text-disabled);
-  border-color: var(--gds-color-border-subtle);
+  color: var(--gds-button-tertiary-fg);
 }
-
-.root[data-variant='ghost'] {
-  background: transparent;
-  color: var(--gds-color-text-primary);
-}
-.root[data-variant='ghost']:hover {
-  background: var(--gds-color-interactive-subtle-hover);
-}
-.root[data-variant='ghost']:active {
-  background: var(--gds-color-interactive-subtle-active);
-}
-.root[data-variant='ghost'][data-disabled] {
-  background: transparent;
-  color: var(--gds-color-text-disabled);
-}
-
-.root[data-variant='destructive'] {
+.root:where([data-variant='destructive']) {
   background: var(--gds-button-destructive-bg);
   color: var(--gds-button-destructive-fg);
 }
-.root[data-variant='destructive']:hover {
-  background: var(--gds-color-status-critical-fg);
+
+/* Variants on the inverse layer. Action and destructive keep their colours. */
+.root:where([data-variant='primary'][data-on='inverse']) {
+  background: var(--gds-button-inverse-primary-bg);
+  color: var(--gds-button-inverse-primary-fg);
+}
+.root:where([data-variant='secondary'][data-on='inverse']) {
+  background: var(--gds-button-inverse-secondary-bg);
+  color: var(--gds-button-inverse-secondary-fg);
+  border-color: var(--gds-button-inverse-secondary-border);
+}
+.root:where([data-variant='tertiary'][data-on='inverse']) {
+  color: var(--gds-button-inverse-tertiary-fg);
 }
 
-.root[data-icon-only] {
+/* Deprecated icon-only shape: a square. IconButton replaces it. */
+.root:where([data-icon-only]) {
   width: var(--gds-button-height-md);
   padding: 0;
 }
-.root[data-icon-only][data-size='sm'] {
+.root:where([data-icon-only][data-size='sm']) {
   width: var(--gds-button-height-sm);
 }
-.root[data-icon-only][data-size='lg'] {
+.root:where([data-icon-only][data-size='lg']) {
   width: var(--gds-button-height-lg);
 }
 
+/* Hover */
+.root:hover {
+  background: var(--gds-button-primary-bg-hover);
+}
+.root:where([data-variant='action']):hover {
+  background: var(--gds-button-action-bg-hover);
+}
+.root:where([data-variant='secondary']):hover {
+  background: var(--gds-button-secondary-bg-hover);
+}
+.root:where([data-variant='tertiary']):hover {
+  background: transparent;
+}
+.root:where([data-variant='tertiary']):hover .label {
+  text-decoration: underline;
+  text-decoration-thickness: var(--gds-border-width-default);
+  text-underline-offset: 25%;
+}
+.root:where([data-variant='destructive']):hover {
+  background: var(--gds-button-destructive-bg-hover);
+}
+.root:where([data-variant='primary'][data-on='inverse']):hover {
+  background: var(--gds-button-inverse-primary-bg-hover);
+}
+.root:where([data-variant='secondary'][data-on='inverse']):hover {
+  background: var(--gds-button-inverse-secondary-bg-hover);
+}
+.root:where([data-variant='tertiary'][data-icon-only]):hover {
+  background: var(--gds-button-secondary-bg-hover);
+}
+.root:where([data-variant='tertiary'][data-icon-only][data-on='inverse']):hover {
+  background: var(--gds-button-inverse-secondary-bg-hover);
+}
+
+/* Pressed */
+.root:active {
+  background: var(--gds-button-primary-bg-active);
+}
+.root:where([data-variant='action']):active {
+  background: var(--gds-button-action-bg-active);
+}
+.root:where([data-variant='secondary']):active {
+  background: var(--gds-button-secondary-bg-active);
+}
+.root:where([data-variant='tertiary']):active {
+  background: transparent;
+}
+.root:where([data-variant='destructive']):active {
+  background: var(--gds-button-destructive-bg-active);
+}
+.root:where([data-variant='primary'][data-on='inverse']):active {
+  background: var(--gds-button-inverse-primary-bg-active);
+}
+.root:where([data-variant='secondary'][data-on='inverse']):active {
+  background: var(--gds-button-inverse-secondary-bg-active);
+}
+.root:where([data-variant='tertiary'][data-icon-only]):active {
+  background: var(--gds-button-secondary-bg-active);
+}
+.root:where([data-variant='tertiary'][data-icon-only][data-on='inverse']):active {
+  background: var(--gds-button-inverse-secondary-bg-active);
+}
+
+/* Open, as a menu trigger: the ring of the focus state stays while the menu is open. The rule reads
+   aria-expanded, which menus, selects and popovers set, and not data-popup-open, which a tooltip sets too. */
+.root[aria-expanded='true'] {
+  outline: var(--gds-button-focus-ring-width) solid var(--gds-button-focus-ring-color);
+  outline-offset: var(--gds-focus-ring-offset);
+}
+.root[aria-expanded='true'] .chevron {
+  transform: scaleY(-1);
+}
+
+/* Tertiary has no box of its own, so its ring is drawn around the label with room at the sides,
+   for focus and for the open menu. */
+.root:where([data-variant='tertiary']:not([data-icon-only])):focus-visible,
+.root:where([data-variant='tertiary']:not([data-icon-only]))[aria-expanded='true'] {
+  outline: 0;
+}
+.root:where([data-variant='tertiary']:not([data-icon-only])):focus-visible::after,
+.root:where([data-variant='tertiary']:not([data-icon-only]))[aria-expanded='true']::after {
+  content: '';
+  position: absolute;
+  inset-block: var(--gds-space-inset-xs);
+  inset-inline: calc(-1 * (var(--gds-space-inset-control) + var(--gds-button-focus-ring-width)));
+  border: var(--gds-button-focus-ring-width) solid var(--gds-button-focus-ring-color);
+  border-radius: var(--gds-button-radius);
+  pointer-events: none;
+}
+.root:where([data-variant='tertiary'][data-size='lg']:not([data-icon-only])):focus-visible::after,
+.root:where(
+    [data-variant='tertiary'][data-size='lg']:not([data-icon-only])
+  )[aria-expanded='true']::after {
+  inset-block: var(--gds-space-inset-sm);
+}
+
+/* Disabled. On the default layer every variant takes the disabled colours. */
+.root[data-disabled] {
+  background: var(--gds-button-disabled-bg);
+  color: var(--gds-button-disabled-fg);
+  cursor: not-allowed;
+}
+.root[data-disabled] .label {
+  text-decoration: none;
+}
+.root:where([data-variant='secondary'])[data-disabled] {
+  background: var(--gds-button-secondary-bg);
+  border-color: var(--gds-button-disabled-border);
+}
+.root:where([data-variant='tertiary'])[data-disabled] {
+  background: transparent;
+}
+/* On the inverse layer Figma has no disabled colours: the variant keeps its own, dimmed. */
+.root:where([data-on='inverse'])[data-disabled] {
+  opacity: var(--gds-opacity-disabled);
+}
+.root:where([data-variant='action'][data-on='inverse'])[data-disabled] {
+  background: var(--gds-button-action-bg);
+  color: var(--gds-button-action-fg);
+}
+.root:where([data-variant='primary'][data-on='inverse'])[data-disabled] {
+  background: var(--gds-button-inverse-primary-bg);
+  color: var(--gds-button-inverse-primary-fg);
+}
+.root:where([data-variant='secondary'][data-on='inverse'])[data-disabled] {
+  background: var(--gds-button-inverse-secondary-bg);
+  color: var(--gds-button-inverse-secondary-fg);
+  border-color: var(--gds-button-inverse-secondary-border);
+}
+.root:where([data-variant='tertiary'][data-on='inverse'])[data-disabled] {
+  color: var(--gds-button-inverse-tertiary-fg);
+}
+.root:where([data-variant='destructive'][data-on='inverse'])[data-disabled] {
+  background: var(--gds-button-destructive-bg);
+  color: var(--gds-button-destructive-fg);
+}
+
+/* Parts */
 .icon {
   display: inline-flex;
-  width: var(--gds-size-icon-sm);
-  height: var(--gds-size-icon-sm);
   flex: none;
+  width: var(--gds-button-icon-md);
+  height: var(--gds-button-icon-md);
+}
+.root:where([data-size='sm']) .icon {
+  width: var(--gds-button-icon-sm);
+  height: var(--gds-button-icon-sm);
+}
+.root:where([data-size='lg']) .icon {
+  width: var(--gds-button-icon-lg);
+  height: var(--gds-button-icon-lg);
 }
 .icon > :global(svg) {
   width: 100%;
   height: 100%;
+}
+.chevron {
+  transition: transform var(--gds-motion-duration-reveal) var(--gds-motion-easing-standard);
 }
 /* A label is always one line. Half the reading width is about 40 characters at label size: the label
    never runs past that, and in a space too narrow for it, it ends in an ellipsis instead of wrapping
@@ -109,8 +257,7 @@
 .label {
   display: inline-block;
   min-width: 0;
-  max-width: calc(var(--gds-size-reading-width) / 2);
+  max-width: calc(var(--gds-size-measure-text) / 2);
   overflow: hidden;
   text-overflow: ellipsis;
-  line-height: var(--gds-button-type-line-height);
 }

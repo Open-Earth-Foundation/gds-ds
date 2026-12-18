@@ -1,0 +1,16 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of tag: what the Figma component draws without a variable. The Figma aliases are in components.tokens.json. References tier 2 only.",
+  "tag": {
+    "dot-size": {
+      "$type": "dimension",
+      "$value": "{space.inset.sm}",
+      "$description": "The dot is 8 in Figma, with no variable. No size role has this value.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

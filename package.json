@@ -26,7 +26,8 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish",
-    "verify": "pnpm check && pnpm build && pnpm lint && pnpm typecheck && pnpm test"
+    "parity": "pnpm --filter @open-earth-foundation/gds-tokens parity",
+    "verify": "pnpm check && pnpm build && pnpm parity && pnpm lint && pnpm typecheck && pnpm test"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

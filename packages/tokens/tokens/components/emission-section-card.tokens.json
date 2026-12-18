@@ -1,0 +1,104 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of emission-section-card: the Figma component has no variables of its own. PlanSectionCard reads them too: it is the same card with a status. References tier 2 only.",
+  "emission-section-card": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.default.base}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "bg-hover": {
+      "$type": "color",
+      "$value": "{color.interactive.item.bg-hover}",
+      "$description": "The header under the pointer. Not in Figma: taken from Selectable section card.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.border.subtle}",
+      "$description": "Closed.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border-hover": {
+      "$type": "color",
+      "$value": "{color.line.border.strong}",
+      "$description": "Closed, under the pointer. Not in Figma: taken from Selectable section card.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border-open": {
+      "$type": "color",
+      "$value": "{color.line.border.active}",
+      "$description": "Open.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border-empty": {
+      "$type": "color",
+      "$value": "{color.line.border.strong}",
+      "$description": "Open and empty, as Figma draws State = Empty.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border.width.default}",
+      "$description": "Closed.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border-width-open": {
+      "$type": "dimension",
+      "$value": "{border.width.active}",
+      "$description": "Open and empty.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.container}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.xl}",
+      "$description": "Around the header; at the sides and the bottom of the body.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

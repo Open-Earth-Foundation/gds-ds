@@ -1,0 +1,68 @@
+/* The footer sits on the tool ground: it takes the text colour of the ground and paints none. */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-gap-xl);
+  padding: var(--gds-space-section) var(--gds-space-inset-pane) var(--gds-space-inset-input-pane);
+  color: var(--gds-color-content-on-tool-primary);
+}
+
+/* The top row: the brand at the start, the links at the end. The links go under the brand when the
+   row has no room. */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gds-space-gap-lg) var(--gds-space-gap-nav);
+}
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.nav,
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-sm) var(--gds-space-gap-nav);
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: flex;
+}
+.nav,
+.link {
+  font: var(--gds-type-body-m);
+  letter-spacing: var(--gds-type-body-m-letter-spacing);
+  text-transform: var(--gds-type-body-m-text-transform);
+}
+.link {
+  white-space: nowrap;
+  text-decoration: underline transparent;
+  text-underline-offset: 25%;
+  color: inherit;
+  transition: text-decoration-color var(--gds-motion-duration-state)
+    var(--gds-motion-easing-standard);
+}
+/* Not in Figma: the link gains an underline in its own colour under the pointer. */
+.link:hover {
+  text-decoration-color: currentColor;
+}
+/* The default ring colour can equal the tool ground, so the ring takes the text colour of the ground. */
+.root :focus-visible {
+  outline-color: var(--gds-color-content-on-tool-primary);
+}
+
+.copyright {
+  margin: 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  white-space: pre-line;
+}

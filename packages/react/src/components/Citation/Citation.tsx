@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { FileIcon } from '../../icons';
 import { join } from '../../utils';
+import { Icon } from '../Icon/Icon';
 import styles from './Citation.module.css';
 
 export interface CitationProps {
@@ -29,14 +29,14 @@ export function formatPages(page?: number | null, pageEnd?: number | null): stri
  * Anatomy: root(span | a | button)[data-interactive] > icon + label + pages?
  * Props match the CRVA contract's Citation (`label`, `page`, `pageEnd`), so a citation from the
  * API spreads straight in: <Citation {...citation} />.
+ * Not in Figma. A chip in the shape of Tag on the surface of Card; as a link or a button its label
+ * takes the underline of Link.
  */
 export function Citation({ label, page, pageEnd, pages, href, onClick, className }: CitationProps) {
   const pageText = pages ?? formatPages(page, pageEnd);
   const content = (
     <>
-      <span className={styles.icon}>
-        <FileIcon />
-      </span>
+      <Icon name="file" size="sm" className={styles.icon} />
       <span className={styles.label} title={label}>
         {label}
       </span>

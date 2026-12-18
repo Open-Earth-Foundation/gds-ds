@@ -1,0 +1,108 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of nav, read by AppShell: not in the 1508 Figma file. Published in 0.1.2; since 1.0 the bars sit on the tool ground, so the names point at the tool roles. References tier 2 only.",
+  "nav": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.tool.base}",
+      "$description": "The ground of the shell: top bar, steps and side navigation sit on it.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.border.on-tool}",
+      "$description": "No longer read since 1.0: the bars have no border on the tool ground. Kept for 0.1.2 consumers.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "item": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.on-tool.primary}",
+        "$description": "Side navigation item.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg-hover": {
+        "$type": "color",
+        "$value": "{color.content.on-tool.primary}",
+        "$description": "No longer read since 1.0: the text keeps its colour under the pointer. Kept for 0.1.2 consumers.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.surface.on-tool.selected}",
+        "$description": "Side navigation item under the pointer.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "bg-current": {
+        "$type": "color",
+        "$value": "{color.surface.default.subtle}",
+        "$description": "The current side navigation item: the colour of the pane.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg-current": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}",
+        "$description": "Text of the current side navigation item.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.body-m-strong}",
+        "$description": "Side navigation item.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "sidebar-width": {
+      "$type": "dimension",
+      "$value": "{size.layout.sidebar}",
+      "$description": "Width of the side navigation.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "topbar-height": {
+      "$type": "dimension",
+      "$value": "{size.bar.top}",
+      "$description": "Height of the deprecated AppShell.TopBar. TopBar reads size.bar.top.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

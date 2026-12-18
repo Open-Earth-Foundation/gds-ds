@@ -1,0 +1,1078 @@
+{
+  "$comment": "Read by tools/migrate.mjs. interim: names that only the interim brand preview (the unpublished 1.0.0 release candidate built from the PDF guideline) had, each with the 1.0 name to use, or null and a note when a person has to decide. removed: tier 1 names of 0.1.2 and of the interim preview that 1.0 does not have, with the value they had; a stylesheet that read one moves to a role. Names deprecated since 0.1.2 are not here: the build lists them in dist/meta.json.",
+  "interim": {
+    "--gds-color-surface-page": {
+      "to": "--gds-color-surface-default-subtle"
+    },
+    "--gds-color-text-heading": {
+      "to": "--gds-color-content-default-primary",
+      "note": "Headings are no longer navy: text has one colour."
+    },
+    "--gds-color-interactive-strong-default": {
+      "to": "--gds-color-interactive-default-bg",
+      "note": "The blue call to action is gone. The main next step is the black primary."
+    },
+    "--gds-button-strong-bg": {
+      "to": "--gds-button-primary-bg",
+      "note": "Button variant \"strong\" is gone: use \"primary\", or \"action\" for the one thing that needs the user."
+    },
+    "--gds-color-interactive-strong-hover": {
+      "to": "--gds-color-interactive-default-bg-hover",
+      "note": "The blue call to action is gone. The main next step is the black primary."
+    },
+    "--gds-button-strong-bg-hover": {
+      "to": "--gds-button-primary-bg-hover",
+      "note": "Button variant \"strong\" is gone: use \"primary\", or \"action\" for the one thing that needs the user."
+    },
+    "--gds-color-interactive-strong-active": {
+      "to": "--gds-color-interactive-default-bg-active",
+      "note": "The blue call to action is gone. The main next step is the black primary."
+    },
+    "--gds-button-strong-bg-active": {
+      "to": "--gds-button-primary-bg-active",
+      "note": "Button variant \"strong\" is gone: use \"primary\", or \"action\" for the one thing that needs the user."
+    },
+    "--gds-color-interactive-strong-fg": {
+      "to": "--gds-color-interactive-default-fg",
+      "note": "The blue call to action is gone. The main next step is the black primary."
+    },
+    "--gds-button-strong-fg": {
+      "to": "--gds-button-primary-fg",
+      "note": "Button variant \"strong\" is gone: use \"primary\", or \"action\" for the one thing that needs the user."
+    },
+    "--gds-color-workflow-draft": {
+      "to": null,
+      "note": "Workflow colours are gone. Use <Tag>: variant \"dashed\" for provisional, \"outline\" for settled, \"attention\" for something that needs a look."
+    },
+    "--gds-badge-draft-fg": {
+      "to": null,
+      "note": "Workflow colours are gone. Use <Tag>: variant \"dashed\" for provisional, \"outline\" for settled, \"attention\" for something that needs a look."
+    },
+    "--gds-color-workflow-working": {
+      "to": null,
+      "note": "Workflow colours are gone. Use <Tag>: variant \"dashed\" for provisional, \"outline\" for settled, \"attention\" for something that needs a look."
+    },
+    "--gds-badge-working-fg": {
+      "to": null,
+      "note": "Workflow colours are gone. Use <Tag>: variant \"dashed\" for provisional, \"outline\" for settled, \"attention\" for something that needs a look."
+    },
+    "--gds-color-workflow-ready": {
+      "to": null,
+      "note": "Workflow colours are gone. Use <Tag>: variant \"dashed\" for provisional, \"outline\" for settled, \"attention\" for something that needs a look."
+    },
+    "--gds-badge-ready-fg": {
+      "to": null,
+      "note": "Workflow colours are gone. Use <Tag>: variant \"dashed\" for provisional, \"outline\" for settled, \"attention\" for something that needs a look."
+    },
+    "--gds-color-tone-navy-tint": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-navy-fill": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-navy-fg": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-navy-line": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-navy-glow": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-blue-tint": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-blue-fill": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-blue-fg": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-blue-line": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-blue-glow": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-green-tint": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-green-fill": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-green-fg": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-green-line": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-green-glow": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-lime-tint": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-lime-fill": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-lime-fg": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-lime-line": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-lime-glow": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-yellow-tint": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-yellow-fill": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-yellow-fg": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-yellow-line": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-yellow-glow": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-purple-tint": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-purple-fill": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-purple-fg": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-purple-line": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-purple-glow": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-neutral-tint": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-neutral-fill": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-neutral-fg": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-neutral-line": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-color-tone-neutral-glow": {
+      "to": null,
+      "note": "Tones are gone. A region takes the colour of its tool from data-gds-tool: use color.surface.tool.tint for the soft fill and color.data.accent for lines and marks. Glows have no replacement."
+    },
+    "--gds-glow-blur-node": {
+      "to": null,
+      "note": "The 1508 system has no glows or glow gradients."
+    },
+    "--gds-glow-blur-halo": {
+      "to": null,
+      "note": "The 1508 system has no glows or glow gradients."
+    },
+    "--gds-glow-gradient-yellow": {
+      "to": null,
+      "note": "The 1508 system has no glows or glow gradients."
+    },
+    "--gds-glow-gradient-blue": {
+      "to": null,
+      "note": "The 1508 system has no glows or glow gradients."
+    },
+    "--gds-glow-gradient-green": {
+      "to": null,
+      "note": "The 1508 system has no glows or glow gradients."
+    },
+    "--gds-glow-gradient-lime": {
+      "to": null,
+      "note": "The 1508 system has no glows or glow gradients."
+    },
+    "--gds-glow-gradient-navy": {
+      "to": null,
+      "note": "The 1508 system has no glows or glow gradients."
+    },
+    "--gds-size-rem-42": {
+      "to": "--gds-size-measure-text",
+      "note": "The reading width is 800px in 1.0 (it was 672px)."
+    },
+    "--gds-tabs-bg": {
+      "to": null,
+      "note": "Tabs are no longer filled blocks: text with a line under the active tab. Remove the override."
+    },
+    "--gds-tabs-bg-hover": {
+      "to": null,
+      "note": "Tabs are no longer filled blocks: text with a line under the active tab. Remove the override."
+    },
+    "--gds-tabs-radius": {
+      "to": null,
+      "note": "Tabs are no longer filled blocks: text with a line under the active tab. Remove the override."
+    },
+    "--gds-tabs-padding-x": {
+      "to": null,
+      "note": "Tabs are no longer filled blocks: text with a line under the active tab. Remove the override."
+    }
+  },
+  "removed": {
+    "--gds-color-neutral-light-1": {
+      "value": "#fcfcfc",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-light-2": {
+      "value": "#f9f9f9",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-light-3": {
+      "value": "#f0f0f0",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-light-4": {
+      "value": "#e8e8e8",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-light-5": {
+      "value": "#e0e0e0",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-light-6": {
+      "value": "#d9d9d9",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-light-7": {
+      "value": "#cecece",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-light-8": {
+      "value": "#bbbbbb",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-light-9": {
+      "value": "#8d8d8d",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-light-10": {
+      "value": "#838383",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-light-11": {
+      "value": "#646464",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-light-12": {
+      "value": "#202020",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-dark-1": {
+      "value": "#111111",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-dark-2": {
+      "value": "#191919",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-dark-3": {
+      "value": "#222222",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-dark-4": {
+      "value": "#2a2a2a",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-dark-5": {
+      "value": "#313131",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-dark-6": {
+      "value": "#3a3a3a",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-dark-7": {
+      "value": "#484848",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-dark-8": {
+      "value": "#606060",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-dark-9": {
+      "value": "#6e6e6e",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-dark-10": {
+      "value": "#7b7b7b",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-dark-11": {
+      "value": "#b4b4b4",
+      "from": "0.1.2"
+    },
+    "--gds-color-neutral-dark-12": {
+      "value": "#eeeeee",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-light-1": {
+      "value": "#fbfdff",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-light-2": {
+      "value": "#f4faff",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-light-3": {
+      "value": "#e6f4fe",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-light-4": {
+      "value": "#d5efff",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-light-5": {
+      "value": "#c2e5ff",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-light-6": {
+      "value": "#acd8fc",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-light-7": {
+      "value": "#8ec8f6",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-light-8": {
+      "value": "#5eb1ef",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-light-9": {
+      "value": "#0090ff",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-light-10": {
+      "value": "#0588f0",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-light-11": {
+      "value": "#0d74ce",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-light-12": {
+      "value": "#113264",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-dark-1": {
+      "value": "#0d1520",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-dark-2": {
+      "value": "#111927",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-dark-3": {
+      "value": "#0d2847",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-dark-4": {
+      "value": "#003362",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-dark-5": {
+      "value": "#004074",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-dark-6": {
+      "value": "#104d87",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-dark-7": {
+      "value": "#205d9e",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-dark-8": {
+      "value": "#2870bd",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-dark-9": {
+      "value": "#0090ff",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-dark-10": {
+      "value": "#3b9eff",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-dark-11": {
+      "value": "#70b8ff",
+      "from": "0.1.2"
+    },
+    "--gds-color-blue-dark-12": {
+      "value": "#c2e6ff",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-light-1": {
+      "value": "#fbfefc",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-light-2": {
+      "value": "#f4fbf6",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-light-3": {
+      "value": "#e6f6eb",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-light-4": {
+      "value": "#d6f1df",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-light-5": {
+      "value": "#c4e8d1",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-light-6": {
+      "value": "#adddc0",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-light-7": {
+      "value": "#8eceaa",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-light-8": {
+      "value": "#5bb98b",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-light-9": {
+      "value": "#30a46c",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-light-10": {
+      "value": "#2b9a66",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-light-11": {
+      "value": "#1e7a51",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-light-12": {
+      "value": "#193b2d",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-dark-1": {
+      "value": "#0e1512",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-dark-2": {
+      "value": "#121b17",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-dark-3": {
+      "value": "#132d21",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-dark-4": {
+      "value": "#113b29",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-dark-5": {
+      "value": "#174933",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-dark-6": {
+      "value": "#20573e",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-dark-7": {
+      "value": "#28684a",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-dark-8": {
+      "value": "#2f7c57",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-dark-9": {
+      "value": "#30a46c",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-dark-10": {
+      "value": "#33b074",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-dark-11": {
+      "value": "#3dd68c",
+      "from": "0.1.2"
+    },
+    "--gds-color-green-dark-12": {
+      "value": "#b1f1cb",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-light-1": {
+      "value": "#fefdfb",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-light-2": {
+      "value": "#fefbe9",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-light-3": {
+      "value": "#fff7c2",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-light-4": {
+      "value": "#ffee9c",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-light-5": {
+      "value": "#fbe577",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-light-6": {
+      "value": "#f3d673",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-light-7": {
+      "value": "#e9c162",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-light-8": {
+      "value": "#e2a336",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-light-9": {
+      "value": "#d97706",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-light-10": {
+      "value": "#b45309",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-light-11": {
+      "value": "#9a5a00",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-light-12": {
+      "value": "#4f3422",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-dark-1": {
+      "value": "#16120c",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-dark-2": {
+      "value": "#1d180f",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-dark-3": {
+      "value": "#302008",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-dark-4": {
+      "value": "#3f2700",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-dark-5": {
+      "value": "#4d3000",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-dark-6": {
+      "value": "#5c3d05",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-dark-7": {
+      "value": "#714f19",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-dark-8": {
+      "value": "#8f6424",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-dark-9": {
+      "value": "#ffc53d",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-dark-10": {
+      "value": "#ffd60a",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-dark-11": {
+      "value": "#ffca16",
+      "from": "0.1.2"
+    },
+    "--gds-color-amber-dark-12": {
+      "value": "#ffe7b3",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-light-1": {
+      "value": "#fffcfc",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-light-2": {
+      "value": "#fff7f7",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-light-3": {
+      "value": "#feebec",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-light-4": {
+      "value": "#ffdbdc",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-light-5": {
+      "value": "#ffcdce",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-light-6": {
+      "value": "#fdbdbe",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-light-7": {
+      "value": "#f4a9aa",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-light-8": {
+      "value": "#eb8e90",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-light-9": {
+      "value": "#e5484d",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-light-10": {
+      "value": "#dc3e42",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-light-11": {
+      "value": "#ce2c31",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-light-12": {
+      "value": "#641723",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-dark-1": {
+      "value": "#191111",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-dark-2": {
+      "value": "#201314",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-dark-3": {
+      "value": "#3b1219",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-dark-4": {
+      "value": "#500f1c",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-dark-5": {
+      "value": "#611623",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-dark-6": {
+      "value": "#72232d",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-dark-7": {
+      "value": "#8c333a",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-dark-8": {
+      "value": "#b54548",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-dark-9": {
+      "value": "#e5484d",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-dark-10": {
+      "value": "#ec5d5e",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-dark-11": {
+      "value": "#ff9592",
+      "from": "0.1.2"
+    },
+    "--gds-color-red-dark-12": {
+      "value": "#ffd1d9",
+      "from": "0.1.2"
+    },
+    "--gds-color-categorical-1": {
+      "value": "#0072b2",
+      "from": "0.1.2"
+    },
+    "--gds-color-categorical-2": {
+      "value": "#e69f00",
+      "from": "0.1.2"
+    },
+    "--gds-color-categorical-3": {
+      "value": "#009e73",
+      "from": "0.1.2"
+    },
+    "--gds-color-categorical-4": {
+      "value": "#cc79a7",
+      "from": "0.1.2"
+    },
+    "--gds-color-categorical-5": {
+      "value": "#56b4e9",
+      "from": "0.1.2"
+    },
+    "--gds-color-categorical-6": {
+      "value": "#d55e00",
+      "from": "0.1.2"
+    },
+    "--gds-color-categorical-7": {
+      "value": "#f0e442",
+      "from": "0.1.2"
+    },
+    "--gds-color-categorical-8": {
+      "value": "#999999",
+      "from": "0.1.2"
+    },
+    "--gds-color-sequential-1": {
+      "value": "#e6f4fe",
+      "from": "0.1.2"
+    },
+    "--gds-color-sequential-2": {
+      "value": "#acd8fc",
+      "from": "0.1.2"
+    },
+    "--gds-color-sequential-3": {
+      "value": "#5eb1ef",
+      "from": "0.1.2"
+    },
+    "--gds-color-sequential-4": {
+      "value": "#0d74ce",
+      "from": "0.1.2"
+    },
+    "--gds-color-sequential-5": {
+      "value": "#113264",
+      "from": "0.1.2"
+    },
+    "--gds-color-diverging-negative": {
+      "value": "#ce2c31",
+      "from": "0.1.2"
+    },
+    "--gds-color-diverging-neutral": {
+      "value": "#e8e8e8",
+      "from": "0.1.2"
+    },
+    "--gds-color-diverging-positive": {
+      "value": "#0d74ce",
+      "from": "0.1.2"
+    },
+    "--gds-color-alpha-black-40": {
+      "value": "#00000066",
+      "from": "0.1.2"
+    },
+    "--gds-color-alpha-black-60": {
+      "value": "#00000099",
+      "from": "0.1.2"
+    },
+    "--gds-color-alpha-white-40": {
+      "value": "#ffffff66",
+      "from": "0.1.2"
+    },
+    "--gds-font-weight-semibold": {
+      "value": "600",
+      "from": "0.1.2"
+    },
+    "--gds-font-weight-bold": {
+      "value": "700",
+      "from": "0.1.2"
+    },
+    "--gds-font-size-50": {
+      "value": "0.75rem",
+      "from": "0.1.2"
+    },
+    "--gds-font-size-100": {
+      "value": "0.875rem",
+      "from": "0.1.2"
+    },
+    "--gds-font-size-200": {
+      "value": "1rem",
+      "from": "0.1.2"
+    },
+    "--gds-font-size-300": {
+      "value": "1.2rem",
+      "from": "0.1.2"
+    },
+    "--gds-font-size-400": {
+      "value": "1.44rem",
+      "from": "0.1.2"
+    },
+    "--gds-font-size-500": {
+      "value": "1.728rem",
+      "from": "0.1.2"
+    },
+    "--gds-font-size-600": {
+      "value": "2.074rem",
+      "from": "0.1.2"
+    },
+    "--gds-font-size-700": {
+      "value": "2.488rem",
+      "from": "0.1.2"
+    },
+    "--gds-font-size-800": {
+      "value": "2.986rem",
+      "from": "0.1.2"
+    },
+    "--gds-font-line-height-tight": {
+      "value": "1.1",
+      "from": "0.1.2"
+    },
+    "--gds-font-line-height-snug": {
+      "value": "1.25",
+      "from": "0.1.2"
+    },
+    "--gds-font-line-height-normal": {
+      "value": "1.5",
+      "from": "0.1.2"
+    },
+    "--gds-font-line-height-relaxed": {
+      "value": "1.6",
+      "from": "0.1.2"
+    },
+    "--gds-font-letter-spacing-tight": {
+      "value": "-0.01rem",
+      "from": "0.1.2"
+    },
+    "--gds-font-letter-spacing-normal": {
+      "value": "0rem",
+      "from": "0.1.2"
+    },
+    "--gds-font-letter-spacing-wide": {
+      "value": "0.04rem",
+      "from": "0.1.2"
+    },
+    "--gds-space-5": {
+      "value": "1.25rem",
+      "from": "0.1.2"
+    },
+    "--gds-space-16": {
+      "value": "4rem",
+      "from": "0.1.2"
+    },
+    "--gds-size-px-24": {
+      "value": "24px",
+      "from": "0.1.2"
+    },
+    "--gds-size-px-32": {
+      "value": "32px",
+      "from": "0.1.2"
+    },
+    "--gds-size-rem-42": {
+      "value": "42rem",
+      "from": "0.1.2"
+    },
+    "--gds-shadow-1": {
+      "value": "0px 1px 2px 0px #00000014",
+      "from": "0.1.2"
+    },
+    "--gds-shadow-2": {
+      "value": "0px 4px 12px 0px #0000001f",
+      "from": "0.1.2"
+    },
+    "--gds-shadow-3": {
+      "value": "0px 12px 32px 0px #00000029",
+      "from": "0.1.2"
+    },
+    "--gds-color-white-1": {
+      "value": "#ffffff",
+      "from": "interim brand preview"
+    },
+    "--gds-color-grey-1": {
+      "value": "#c0bfbc",
+      "from": "interim brand preview"
+    },
+    "--gds-color-grey-2": {
+      "value": "#a5a3a1",
+      "from": "interim brand preview"
+    },
+    "--gds-color-grey-3": {
+      "value": "#898886",
+      "from": "interim brand preview"
+    },
+    "--gds-color-grey-4": {
+      "value": "#6e6d6c",
+      "from": "interim brand preview"
+    },
+    "--gds-color-grey-5": {
+      "value": "#525251",
+      "from": "interim brand preview"
+    },
+    "--gds-color-grey-6": {
+      "value": "#373636",
+      "from": "interim brand preview"
+    },
+    "--gds-color-black-1": {
+      "value": "#1b1b1b",
+      "from": "interim brand preview"
+    },
+    "--gds-color-black-2": {
+      "value": "#000000",
+      "from": "interim brand preview"
+    },
+    "--gds-color-ultramarine-1": {
+      "value": "#e3e5ff",
+      "from": "interim brand preview"
+    },
+    "--gds-color-ultramarine-2": {
+      "value": "#c7cafe",
+      "from": "interim brand preview"
+    },
+    "--gds-color-ultramarine-3": {
+      "value": "#abb0fe",
+      "from": "interim brand preview"
+    },
+    "--gds-color-ultramarine-4": {
+      "value": "#8e96fe",
+      "from": "interim brand preview"
+    },
+    "--gds-color-ultramarine-5": {
+      "value": "#727cfe",
+      "from": "interim brand preview"
+    },
+    "--gds-color-ultramarine-6": {
+      "value": "#5661fd",
+      "from": "interim brand preview"
+    },
+    "--gds-color-ultramarine-7": {
+      "value": "#3a47fd",
+      "from": "interim brand preview"
+    },
+    "--gds-color-ultramarine-8": {
+      "value": "#323dd9",
+      "from": "interim brand preview"
+    },
+    "--gds-color-ultramarine-9": {
+      "value": "#212991",
+      "from": "interim brand preview"
+    },
+    "--gds-color-ultramarine-10": {
+      "value": "#191e6c",
+      "from": "interim brand preview"
+    },
+    "--gds-color-ultramarine-11": {
+      "value": "#111448",
+      "from": "interim brand preview"
+    },
+    "--gds-color-alpha-navy-6-40": {
+      "value": "#2d457366",
+      "from": "interim brand preview"
+    },
+    "--gds-color-alpha-navy-7-40": {
+      "value": "#1c356766",
+      "from": "interim brand preview"
+    },
+    "--gds-color-alpha-blue-6-40": {
+      "value": "#1495c366",
+      "from": "interim brand preview"
+    },
+    "--gds-color-alpha-blue-7-40": {
+      "value": "#008cbe66",
+      "from": "interim brand preview"
+    },
+    "--gds-color-alpha-green-6-40": {
+      "value": "#03884266",
+      "from": "interim brand preview"
+    },
+    "--gds-color-alpha-lime-6-40": {
+      "value": "#75a30066",
+      "from": "interim brand preview"
+    },
+    "--gds-color-alpha-yellow-6-40": {
+      "value": "#fad30766",
+      "from": "interim brand preview"
+    },
+    "--gds-color-alpha-purple-6-40": {
+      "value": "#964bdd66",
+      "from": "interim brand preview"
+    },
+    "--gds-color-alpha-orange-7-40": {
+      "value": "#fd7a0066",
+      "from": "interim brand preview"
+    },
+    "--gds-color-alpha-pink-7-40": {
+      "value": "#e6007366",
+      "from": "interim brand preview"
+    },
+    "--gds-color-alpha-ultramarine-7-40": {
+      "value": "#3a47fd66",
+      "from": "interim brand preview"
+    },
+    "--gds-font-letter-spacing-snug": {
+      "value": "-0.005",
+      "from": "interim brand preview"
+    },
+    "--gds-shadow-glow-node": {
+      "value": "0.55",
+      "from": "interim brand preview"
+    },
+    "--gds-shadow-glow-halo": {
+      "value": "0.3",
+      "from": "interim brand preview"
+    },
+    "--gds-gradient-glow-yellow": {
+      "value": "#fad307b2 0%, #fad30780 20%, #fad30753 40%, #fad3072d 60%, #fad30710 80%, #fad30700 100%",
+      "from": "interim brand preview"
+    },
+    "--gds-gradient-glow-blue": {
+      "value": "#1495c3b2 0%, #1495c380 20%, #1495c353 40%, #1495c32d 60%, #1495c310 80%, #1495c300 100%",
+      "from": "interim brand preview"
+    },
+    "--gds-gradient-glow-green": {
+      "value": "#038842b2 0%, #03884280 20%, #03884253 40%, #0388422d 60%, #03884210 80%, #03884200 100%",
+      "from": "interim brand preview"
+    },
+    "--gds-gradient-glow-lime": {
+      "value": "#75a300b2 0%, #75a30080 20%, #75a30053 40%, #75a3002d 60%, #75a30010 80%, #75a30000 100%",
+      "from": "interim brand preview"
+    },
+    "--gds-gradient-glow-navy": {
+      "value": "#2d4573b2 0%, #2d457380 20%, #2d457353 40%, #2d45732d 60%, #2d457310 80%, #2d457300 100%",
+      "from": "interim brand preview"
+    },
+    "--gds-opacity-glow": {
+      "value": "0.4",
+      "from": "interim brand preview"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of progress-bar: the Figma component has no variables of its own. References tier 2 only.",
+  "progress-bar": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{space.inset.xs}",
+      "$description": "4 in Figma, where it is a bare number. No size role has that value.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.mark}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{color.line.divider.default}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{color.data.accent}",
+      "$description": "The fill follows the tool.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

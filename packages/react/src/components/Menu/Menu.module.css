@@ -1,0 +1,178 @@
+/* The positioner holds the gap between the trigger and the menu. */
+.positioner {
+  z-index: var(--gds-z-popover);
+}
+.positioner[data-side='bottom'] {
+  padding-top: var(--gds-menu-offset);
+}
+.positioner[data-side='top'] {
+  padding-bottom: var(--gds-menu-offset);
+}
+.positioner[data-side='right'],
+.positioner[data-side='inline-end'] {
+  padding-left: var(--gds-menu-offset);
+}
+.positioner[data-side='left'],
+.positioner[data-side='inline-start'] {
+  padding-right: var(--gds-menu-offset);
+}
+
+/* The surface, the Figma "Menu". It is as wide as its longest item, never narrower than the trigger. */
+.root {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: var(--anchor-width);
+  max-width: min(var(--gds-size-dialog-sm), var(--available-width));
+  max-height: calc(var(--available-height) - var(--gds-menu-offset));
+  padding: var(--gds-menu-padding);
+  overflow-y: auto;
+  border: var(--gds-border-width-default) solid var(--gds-menu-border);
+  border-radius: var(--gds-menu-radius);
+  background: var(--gds-menu-bg);
+  box-shadow: var(--gds-menu-elevation);
+  color: var(--gds-color-interactive-item-fg);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--gds-menu-duration) var(--gds-motion-easing-enter),
+    scale var(--gds-menu-duration) var(--gds-motion-easing-enter);
+}
+.root[data-starting-style],
+.root[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+.root[data-ending-style] {
+  transition-timing-function: var(--gds-motion-easing-exit);
+}
+.root[data-size='compact'] {
+  padding: var(--gds-menu-compact-padding);
+}
+.root[data-on='inverse'] {
+  border-color: var(--gds-menu-inverse-border);
+  background: var(--gds-menu-inverse-bg);
+  color: var(--gds-color-interactive-item-on-inverse-fg);
+}
+
+/* One row, the Figma "Menu item": icon? + text (label, description?) + meta? + check?.
+   Regular is the size of a menu of actions. */
+.item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gds-menu-item-gap);
+  padding: var(--gds-menu-item-padding-y) var(--gds-menu-item-padding-x);
+  border-radius: var(--gds-menu-item-radius);
+  background: var(--gds-color-interactive-item-bg);
+  color: var(--gds-color-interactive-item-fg);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+/* The menu scrolls, so a ring outside the row would be cut off. It sits inside the row. */
+.item:focus-visible {
+  outline-offset: calc(var(--gds-focus-ring-width) * -1);
+}
+/* Hover and keyboard highlight are one state: Base UI sets data-highlighted for both. */
+.item[data-highlighted] {
+  background: var(--gds-color-interactive-item-bg-hover);
+}
+.item:active {
+  background: var(--gds-color-interactive-item-bg-active);
+}
+/* Selected: a radio or checkbox item that is on. The check shows at the end. */
+.item[data-checked] {
+  background: var(--gds-color-interactive-item-bg-selected);
+}
+.item[data-disabled] {
+  background: var(--gds-color-interactive-item-bg);
+  color: var(--gds-color-interactive-item-fg-disabled);
+  cursor: default;
+}
+
+.icon,
+.check {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--gds-menu-item-icon-size);
+  height: var(--gds-menu-item-icon-size);
+}
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.label {
+  font: var(--gds-menu-item-type);
+  letter-spacing: var(--gds-menu-item-type-letter-spacing);
+  text-transform: var(--gds-menu-item-type-text-transform);
+}
+.description {
+  font: var(--gds-menu-item-description-type);
+  letter-spacing: var(--gds-menu-item-description-type-letter-spacing);
+  text-transform: var(--gds-menu-item-description-type-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.meta {
+  flex: none;
+  font: var(--gds-menu-item-meta-type);
+  letter-spacing: var(--gds-menu-item-meta-type-letter-spacing);
+  text-transform: var(--gds-menu-item-meta-type-text-transform);
+  color: var(--gds-color-content-default-secondary);
+  white-space: nowrap;
+}
+
+/* Compact is the size of the list a field opens (Figma Type=Listbox). */
+.root[data-size='compact'] .item {
+  padding: var(--gds-menu-item-compact-padding-y) var(--gds-menu-item-compact-padding-x);
+  border-radius: var(--gds-menu-item-compact-radius);
+}
+.root[data-size='compact'] .label {
+  font: var(--gds-menu-item-compact-type);
+  letter-spacing: var(--gds-menu-item-compact-type-letter-spacing);
+  text-transform: var(--gds-menu-item-compact-type-text-transform);
+}
+
+/* The inverse layer. */
+.root[data-on='inverse'] .item {
+  background: var(--gds-color-interactive-item-on-inverse-bg);
+  color: var(--gds-color-interactive-item-on-inverse-fg);
+}
+.root[data-on='inverse'] .item[data-highlighted] {
+  background: var(--gds-color-interactive-item-on-inverse-bg-hover);
+}
+.root[data-on='inverse'] .item:active {
+  background: var(--gds-color-interactive-item-on-inverse-bg-active);
+}
+.root[data-on='inverse'] .item[data-checked] {
+  background: var(--gds-color-interactive-item-on-inverse-bg-selected);
+}
+.root[data-on='inverse'] .item[data-disabled] {
+  background: var(--gds-color-interactive-item-on-inverse-bg);
+  color: var(--gds-color-interactive-item-on-inverse-fg-disabled);
+}
+.root[data-on='inverse'] :is(.description, .meta) {
+  color: var(--gds-color-content-on-inverse-secondary);
+}
+
+/* The Figma "Menu section label": the heading of a group. In a regular menu it lines up with the item text. */
+.sectionLabel {
+  flex: none;
+  padding: var(--gds-menu-section-label-padding-top) var(--gds-menu-item-padding-x)
+    var(--gds-menu-section-label-padding-bottom);
+  font: var(--gds-menu-section-label-type);
+  letter-spacing: var(--gds-menu-section-label-type-letter-spacing);
+  text-transform: var(--gds-menu-section-label-type-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.root[data-size='compact'] .sectionLabel {
+  padding-inline: var(--gds-menu-section-label-padding-x);
+}
+.root[data-on='inverse'] .sectionLabel {
+  color: var(--gds-color-content-on-inverse-secondary);
+}

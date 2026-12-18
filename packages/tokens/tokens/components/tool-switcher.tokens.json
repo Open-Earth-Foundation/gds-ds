@@ -1,0 +1,56 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of tool-switcher: the Figma description names tool-switcher/* tokens, but the file has none, and the component binds to the tool roles directly. References tier 2 only.",
+  "tool-switcher": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.on-tool.selected}",
+      "$description": "Fill of the pill on the tool ground.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.border.on-tool}",
+      "$description": "Outline of the pill.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border-hover": {
+      "$type": "color",
+      "$value": "{color.content.on-tool.primary}",
+      "$description": "Outline under the pointer. Figma draws no hover.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.content.on-tool.primary}",
+      "$description": "Label and icons.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.content.on-tool.primary}",
+      "$description": "Focus ring on the tool ground, where the default ring colour can equal the ground.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

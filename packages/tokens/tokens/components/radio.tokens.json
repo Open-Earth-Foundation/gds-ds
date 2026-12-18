@@ -1,0 +1,219 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of radio: not in the 1508 Figma file. The checkbox's roles on a round control. References tier 2 only.",
+  "radio": {
+    "size": {
+      "$type": "dimension",
+      "$value": "{size.control.check}",
+      "$description": "Same as checkbox.size.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border.width.control}",
+      "$description": "Same as checkbox.border-width.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "dot-size": {
+      "$type": "dimension",
+      "$value": "{space.inset.sm}",
+      "$description": "The dot of the chosen option. 8: no size role has this value.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.sm}",
+      "$description": "Between the control and its label.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "default": {
+      "on-bg": {
+        "$type": "color",
+        "$value": "{color.interactive.selected.bg}",
+        "$description": "Fill when on.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "on-fg": {
+        "$type": "color",
+        "$value": "{color.interactive.selected.fg}",
+        "$description": "Dot when on.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "off-border": {
+        "$type": "color",
+        "$value": "{color.line.border.strong}",
+        "$description": "Outline when off.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "on-bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.default.bg-hover}",
+        "$description": "Checked, pointer over it.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "off-bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.subtle.bg-hover}",
+        "$description": "Unchecked, pointer over it.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "disabled-bg": {
+        "$type": "color",
+        "$value": "{color.interactive.disabled.bg}",
+        "$description": "Disabled fill, checked or not.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "disabled-fg": {
+        "$type": "color",
+        "$value": "{color.interactive.disabled.fg}",
+        "$description": "Disabled mark and label.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "label-fg": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}",
+        "$description": "Label text.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "inverse": {
+      "on-bg": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse.bg}",
+        "$description": "Fill when on.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "on-fg": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse.fg}",
+        "$description": "Dot when on.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "off-border": {
+        "$type": "color",
+        "$value": "{color.line.border.on-inverse}",
+        "$description": "Outline when off.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "on-bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse.bg-hover}",
+        "$description": "Checked, pointer over it.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "off-bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse-subtle.bg-hover}",
+        "$description": "Unchecked, pointer over it.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "disabled-bg": {
+        "$type": "color",
+        "$value": "{color.surface.on-inverse.subtle}",
+        "$description": "Disabled fill, checked or not.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "disabled-fg": {
+        "$type": "color",
+        "$value": "{color.interactive.field-on-inverse.fg-disabled}",
+        "$description": "Disabled mark and label. The only disabled text role for the inverse layer.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "label-fg": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.primary}",
+        "$description": "Label text.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

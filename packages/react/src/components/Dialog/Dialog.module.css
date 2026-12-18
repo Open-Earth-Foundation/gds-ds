@@ -1,39 +1,73 @@
+/* The scrim: the overlay colour with the page blurred behind it. */
 .backdrop {
   position: fixed;
   inset: 0;
   z-index: var(--gds-z-overlay);
   background: var(--gds-dialog-scrim);
-  transition: opacity var(--gds-dialog-duration) var(--gds-motion-easing-standard);
+  -webkit-backdrop-filter: blur(var(--gds-dialog-scrim-blur));
+  backdrop-filter: blur(var(--gds-dialog-scrim-blur));
+  transition: opacity var(--gds-dialog-duration) var(--gds-motion-easing-enter);
 }
 .backdrop[data-starting-style],
 .backdrop[data-ending-style] {
   opacity: 0;
 }
+.backdrop[data-ending-style] {
+  transition-timing-function: var(--gds-motion-easing-exit);
+}
+
 .root {
   position: fixed;
   top: 50%;
   left: 50%;
   z-index: var(--gds-z-overlay);
+  display: flex;
+  flex-direction: column;
   width: calc(100% - var(--gds-space-inset-lg) * 2);
-  max-width: var(--gds-size-reading-width);
+  max-width: var(--gds-size-modal-sm);
   max-height: calc(100% - var(--gds-space-inset-lg) * 2);
-  overflow: auto;
-  display: grid;
-  gap: var(--gds-space-gap-md);
-  padding: var(--gds-dialog-padding);
+  overflow: hidden;
+  border: var(--gds-border-width-default) solid var(--gds-dialog-border);
   border-radius: var(--gds-dialog-radius);
   background: var(--gds-dialog-bg);
-  color: var(--gds-color-text-primary);
+  color: var(--gds-color-content-default-primary);
   box-shadow: var(--gds-dialog-elevation);
   translate: -50% -50%;
   transition:
-    opacity var(--gds-dialog-duration) var(--gds-motion-easing-standard),
-    scale var(--gds-dialog-duration) var(--gds-motion-easing-standard);
+    opacity var(--gds-dialog-duration) var(--gds-motion-easing-enter),
+    scale var(--gds-dialog-duration) var(--gds-motion-easing-enter);
 }
 .root[data-starting-style],
 .root[data-ending-style] {
   opacity: 0;
   scale: 0.97;
+}
+.root[data-ending-style] {
+  transition-timing-function: var(--gds-motion-easing-exit);
+}
+.root[data-size='modal-lg'] {
+  max-width: var(--gds-size-modal-lg);
+}
+.root[data-size='dialog-sm'] {
+  max-width: var(--gds-size-dialog-sm);
+}
+.root[data-size='dialog-md'] {
+  max-width: var(--gds-size-dialog-md);
+}
+/* On the inverse layer the surface is its own edge: no outline. */
+.root[data-on='inverse'] {
+  border-color: transparent;
+  background: var(--gds-dialog-inverse-bg);
+  color: var(--gds-color-content-on-inverse-primary);
+}
+
+/* Everything under the band. It scrolls; the band stays. */
+.content {
+  display: grid;
+  gap: var(--gds-dialog-gap);
+  min-height: 0;
+  padding: var(--gds-dialog-padding);
+  overflow: auto;
 }
 .header {
   display: flex;
@@ -42,35 +76,22 @@
   gap: var(--gds-space-gap-md);
 }
 .title {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   font: var(--gds-dialog-title-type);
   letter-spacing: var(--gds-dialog-title-type-letter-spacing);
-}
-.close {
-  display: inline-grid;
-  place-items: center;
-  width: var(--gds-size-control-sm);
-  height: var(--gds-size-control-sm);
-  flex: none;
-  margin: calc(var(--gds-space-inset-xs) * -1) calc(var(--gds-space-inset-xs) * -1) 0 0;
-  border: 0;
-  border-radius: var(--gds-radius-pill);
-  background: transparent;
-  color: var(--gds-color-icon-secondary);
-  cursor: pointer;
-}
-.close:hover {
-  background: var(--gds-color-interactive-subtle-hover);
-  color: var(--gds-color-text-primary);
-}
-.close > :global(svg) {
-  width: var(--gds-size-icon-sm);
-  height: var(--gds-size-icon-sm);
+  text-transform: var(--gds-dialog-title-type-text-transform);
 }
 .description {
   margin: 0;
-  font: var(--gds-type-text-md);
-  color: var(--gds-color-text-secondary);
+  font: var(--gds-type-body-m);
+  letter-spacing: var(--gds-type-body-m-letter-spacing);
+  text-transform: var(--gds-type-body-m-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.root[data-on='inverse'] .description {
+  color: var(--gds-color-content-on-inverse-secondary);
 }
 .body {
   min-width: 0;
@@ -79,4 +100,146 @@
   display: flex;
   justify-content: flex-end;
   gap: var(--gds-space-gap-sm);
+}
+
+/* A small dialog, as the Figma Popover: tighter padding, a label for a title, actions at the start.
+   The outline is added to the padding, as Figma's Popover has it (207 high with the outline, 205
+   without), and on the inverse layer there is no outline at all, so Dialog and Popover measure the same. */
+.root:is([data-size='dialog-sm'], [data-size='dialog-md']) .content {
+  padding: var(--gds-dialog-small-padding);
+}
+.root:is([data-size='dialog-sm'], [data-size='dialog-md'])[data-on='inverse'] {
+  border-width: 0;
+}
+.root:is([data-size='dialog-sm'], [data-size='dialog-md']) .header {
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+}
+.root:is([data-size='dialog-sm'], [data-size='dialog-md']) .title {
+  font: var(--gds-dialog-small-title-type);
+  letter-spacing: var(--gds-dialog-small-title-type-letter-spacing);
+  text-transform: var(--gds-dialog-small-title-type-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.root[data-on='inverse']:is([data-size='dialog-sm'], [data-size='dialog-md']) .title {
+  color: var(--gds-color-content-on-inverse-secondary);
+}
+.root:is([data-size='dialog-sm'], [data-size='dialog-md']) .description {
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+}
+.root:is([data-size='dialog-sm'], [data-size='dialog-md']) .footer {
+  justify-content: flex-start;
+}
+
+/* The close button is the Figma Button icon, Secondary M, and reads the button tokens it is bound to. */
+.close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--gds-button-height-md);
+  height: var(--gds-button-height-md);
+  padding: 0;
+  border: var(--gds-button-border-width) solid var(--gds-button-secondary-border);
+  border-radius: var(--gds-button-radius);
+  background: var(--gds-button-secondary-bg);
+  color: var(--gds-button-secondary-fg);
+  cursor: pointer;
+  transition: background-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+.close:hover {
+  background: var(--gds-button-secondary-bg-hover);
+}
+.close:active {
+  background: var(--gds-button-secondary-bg-active);
+}
+.close[data-on='inverse'] {
+  border-color: var(--gds-button-inverse-secondary-border);
+  background: var(--gds-button-inverse-secondary-bg);
+  color: var(--gds-button-inverse-secondary-fg);
+}
+.close[data-on='inverse']:hover {
+  background: var(--gds-button-inverse-secondary-bg-hover);
+}
+.close[data-on='inverse']:active {
+  background: var(--gds-button-inverse-secondary-bg-active);
+}
+/* In a small dialog the close is the small mark of the Figma Popover. */
+.close[data-compact] {
+  width: var(--gds-size-control-check);
+  height: var(--gds-size-control-check);
+  border: 0;
+  border-radius: var(--gds-radius-small);
+  background: var(--gds-color-interactive-item-bg);
+  color: var(--gds-color-interactive-item-fg);
+}
+.close[data-compact]:hover {
+  background: var(--gds-color-interactive-item-bg-hover);
+}
+.close[data-compact]:active {
+  background: var(--gds-color-interactive-item-bg-active);
+}
+.close[data-compact][data-on='inverse'] {
+  background: var(--gds-color-interactive-item-on-inverse-bg);
+  color: var(--gds-color-interactive-item-on-inverse-fg);
+}
+.close[data-compact][data-on='inverse']:hover {
+  background: var(--gds-color-interactive-item-on-inverse-bg-hover);
+}
+.close[data-compact][data-on='inverse']:active {
+  background: var(--gds-color-interactive-item-on-inverse-bg-active);
+}
+
+/* Dialog.Header, the Figma "Dialog header": the top band of a full dialog. */
+.band {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gds-space-gap-control);
+  padding-block: var(--gds-space-inset-md);
+  padding-inline: var(--gds-space-inset-xl) var(--gds-space-inset-lg);
+  border-bottom: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
+  background: var(--gds-color-surface-default-base);
+  color: var(--gds-color-content-default-primary);
+}
+.app {
+  flex: none;
+  margin: 0;
+  font: var(--gds-type-body-s-strong);
+  letter-spacing: var(--gds-type-body-s-strong-letter-spacing);
+  text-transform: var(--gds-type-body-s-strong-text-transform);
+  white-space: nowrap;
+}
+.info {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--gds-space-gap-control);
+  min-width: 0;
+  color: var(--gds-color-content-default-secondary);
+}
+.context {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+}
+.meta {
+  flex: none;
+  margin: 0;
+  font: var(--gds-type-label);
+  letter-spacing: var(--gds-type-label-letter-spacing);
+  text-transform: var(--gds-type-label-text-transform);
+  white-space: nowrap;
+}
+.band[data-on='inverse'] {
+  border-bottom-color: var(--gds-color-line-border-on-inverse-subtle);
+  background: var(--gds-color-surface-inverse-base);
+  color: var(--gds-color-content-on-inverse-primary);
+}
+.band[data-on='inverse'] .info {
+  color: var(--gds-color-content-on-inverse-secondary);
 }
