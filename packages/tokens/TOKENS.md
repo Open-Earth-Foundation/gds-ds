@@ -114,6 +114,7 @@ Type, space, size, radius, elevation and motion are the same in every tool. Ther
   The build keeps writing the old CSS name with the replacement's value, lists the old path in `deprecated` and `DeprecatedTokenPath` in `tokens.ts`, and leaves it out of Figma. `gds/no-deprecated-tokens` stops it being written in new code. The file is flat, not a token tree, because an old leaf is often a group now (`color.interactive.default` was a colour and is a group of four). An entry points at one live tier 2 or tier 3 token. It stays for two minor versions; the file's `removeIn` names the release that drops it.
 
 - **Removing**: only after deprecation and a search showing no uses in the front end.
+- **Finding old names in an application**: `pnpm exec gds-migrate <folder>` lists deprecated names, names that only the interim brand preview had, removed tier 1 names and dark-mode leftovers; `--write` rewrites the ones with one replacement. It reads `dist/meta.json` and `tools/migration-map.json`, so it follows `deprecated.json`. It exits with 1 while a person is needed, so an application can run it in CI.
 
 Tier 1 is not part of this promise: it is the raw material of the roles, a stylesheet outside this package does not read it, and its steps follow the Figma file.
 
