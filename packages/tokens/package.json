@@ -46,6 +46,7 @@
     "build": "node build/build.mjs && tsc -p build/tsconfig.json",
     "lint": "node build/build.mjs --dry-run",
     "parity": "node tools/figma-parity.mjs",
+    "report": "node tools/parity-report.mjs",
     "typecheck": "tsc -p build/tsconfig.json --noEmit",
     "test": "vitest run"
   },

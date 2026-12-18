@@ -16,9 +16,9 @@ import { highcharts, highchartsTheme, highchartsAccent } from '../dist/highchart
 const css = readFileSync(new URL('../dist/variables.css', import.meta.url), 'utf8');
 const fonts = readFileSync(new URL('../dist/fonts.css', import.meta.url), 'utf8');
 const meta = JSON.parse(readFileSync(new URL('../dist/meta.json', import.meta.url), 'utf8'));
-const published = readFileSync(new URL('./published-0.1.2.txt', import.meta.url), 'utf8')
-  .split('\n')
-  .filter(Boolean);
+const published: string[] = JSON.parse(
+  readFileSync(new URL('./published-0.1.2.json', import.meta.url), 'utf8'),
+).tier23;
 
 const flatten = (o: object, p: string[] = []): string[] =>
   Object.entries(o).flatMap(([k, v]) =>
