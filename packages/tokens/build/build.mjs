@@ -16,7 +16,7 @@
 // `node build/build.mjs --dry-run` resolves everything and writes nothing (used as the lint step).
 
 import StyleDictionary from 'style-dictionary';
-import { copyFile, mkdir, readFile, readdir, writeFile, rm } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -105,7 +105,7 @@ async function dictionary(tool) {
   });
   await sd.hasInitialized;
   const { allTokens } = await sd.getPlatformTokens('resolved');
-  return allTokens.map((t) => ({
+  const tokens = allTokens.map((t) => ({
     path: t.path,
     dotted: t.path.join('.'),
     type: t.$type ?? t.type,
@@ -115,6 +115,19 @@ async function dictionary(tool) {
     gds: t.$extensions?.gds ?? t.original?.$extensions?.gds ?? {},
     ...placeOf(t.filePath),
   }));
+  // A type alias (button.type -> type.label-s) is set in the case of the style it points at.
+  const byPath = new Map(tokens.map((t) => [t.dotted, t]));
+  const caseOf = (t, depth = 0) => {
+    if (t.gds.textTransform) return t.gds.textTransform;
+    const target =
+      typeof t.original === 'string' && byPath.get(t.original.match(/^\{(.+)\}$/)?.[1]);
+    return target && depth < 5 ? caseOf(target, depth + 1) : undefined;
+  };
+  for (const t of tokens.filter((x) => x.type === 'typography')) {
+    const textTransform = caseOf(t);
+    if (textTransform) t.gds = { ...t.gds, textTransform };
+  }
+  return tokens;
 }
 
 // Where a token lives: its tier and the Figma collection it mirrors.
@@ -665,12 +678,40 @@ if (dryRun) {
     `ok: ${count} tokens resolve for ${TOOLS.length} tools, ${deprecatedByTool[DEFAULT_TOOL].length} deprecated paths; ${Object.keys(outputs).length} outputs would be written`,
   );
 } else {
-  await rm(dist, { recursive: true, force: true });
-  await mkdir(dist, { recursive: true });
-  for (const [file, content] of Object.entries(outputs))
-    await writeFile(path.join(dist, file), content);
+  // Several builds can run at once (people, agents, a watcher), and tests read dist/ while it is rebuilt.
+  // So: one build at a time, every file replaced in one step, and nothing removed before its replacement exists.
   await mkdir(path.join(dist, 'fonts'), { recursive: true });
-  for (const [from, to] of font.copies) await copyFile(from, path.join(dist, to));
+  const lock = path.join(dist, '.build.lock');
+  for (let tries = 0; ; tries += 1) {
+    try {
+      await writeFile(lock, String(process.pid), { flag: 'wx' });
+      break;
+    } catch (error) {
+      const age = Date.now() - (await stat(lock).catch(() => ({ mtimeMs: 0 }))).mtimeMs;
+      if (error.code !== 'EEXIST' || tries > 200) throw error;
+      if (age > 60_000) await rm(lock, { force: true });
+      else await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+  }
+  try {
+    const put = async (to, write) => {
+      const tmp = `${to}.${process.pid}.tmp`;
+      await write(tmp);
+      await rename(tmp, to);
+    };
+    for (const [file, content] of Object.entries(outputs))
+      await put(path.join(dist, file), (tmp) => writeFile(tmp, content));
+    for (const [from, to] of font.copies)
+      await put(path.join(dist, to), (tmp) => copyFile(from, tmp));
+    // What an earlier build left and this one does not write. tsc owns the .js and .d.ts files.
+    const fontFiles = new Set(font.copies.map(([, to]) => path.basename(to)));
+    for (const f of await readdir(path.join(dist, 'fonts')))
+      if (!fontFiles.has(f)) await rm(path.join(dist, 'fonts', f), { force: true });
+    for (const f of await readdir(dist))
+      if (/\.(css|json)$/.test(f) && !(f in outputs)) await rm(path.join(dist, f), { force: true });
+  } finally {
+    await rm(lock, { force: true });
+  }
   console.log(
     `wrote ${Object.keys(outputs).join(', ')} and ${font.copies.length} font files to dist/ (${count} tokens, ${TOOLS.length} tools)`,
   );
