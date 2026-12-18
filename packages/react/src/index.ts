@@ -176,3 +176,25 @@ export type {
   ChartCardLegendItemProps,
   ChartCardLegendItemVariant,
 } from './components/ChartCard/ChartCard';
+export { TopBar } from './components/TopBar/TopBar';
+export type {
+  TopBarProps,
+  TopBarType,
+  TopBarLink,
+  TopBarAccount,
+  TopBarContextProps,
+  TopBarBackLinkProps,
+  TopBarAvatarProps,
+} from './components/TopBar/TopBar';
+export { CompactHeader } from './components/CompactHeader/CompactHeader';
+export type {
+  CompactHeaderProps,
+  CompactHeaderSegmentProps,
+  CompactHeaderAccount,
+} from './components/CompactHeader/CompactHeader';
+export { ConvertUnitDialog } from './components/ConvertUnitDialog/ConvertUnitDialog';
+export type {
+  ConvertUnitDialogProps,
+  ConvertUnit,
+  ConvertResult,
+} from './components/ConvertUnitDialog/ConvertUnitDialog';

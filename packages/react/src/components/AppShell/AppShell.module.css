@@ -1,19 +1,54 @@
+/* The page: the tool ground from edge to edge. The content is as wide as the layout allows and
+   keeps the page edge on both sides. The footer ends the page, so there is no bottom padding. */
 .root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: var(--gds-space-inset-lg)
+    max(
+      var(--gds-space-page-edge),
+      calc((100% - var(--gds-size-layout-content-max)) / 2 + var(--gds-space-page-edge))
+    )
+    0;
+  overflow-x: clip;
+  background: var(--gds-nav-bg);
+  color: var(--gds-color-content-on-tool-primary);
+}
+/* Not in Figma: with a side navigation the pane sits beside it. */
+.root:has(> .sideNav) {
   display: grid;
   grid-template-columns: var(--gds-nav-sidebar-width) minmax(0, 1fr);
-  grid-template-rows: var(--gds-nav-topbar-height) minmax(0, 1fr);
-  min-height: 100%;
-  background: var(--gds-color-surface-default-base);
-  color: var(--gds-color-content-default-primary);
+  align-content: start;
 }
-.topBar {
+.root:has(> .sideNav) > * {
   grid-column: 1 / -1;
+}
+.root:has(> .sideNav) > .sideNav {
+  grid-column: 1;
+}
+.root:has(> .sideNav) > .main {
+  grid-column: 2;
+}
+
+/* The top region. Figma places Steps 36 under the top bar: a frame inset of 12 and one of 24. */
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gds-space-gap-control) + var(--gds-space-gap-lg));
+}
+/* Not in Figma: with no steps, the pane keeps clear of the top bar. */
+.top:has(> :only-child) {
+  padding-bottom: var(--gds-space-inset-lg);
+}
+
+/* Deprecated bar: the 0.1 slots on the tool ground. */
+.topBar {
   display: flex;
   align-items: center;
   gap: var(--gds-space-gap-md);
-  padding: 0 var(--gds-space-inset-lg);
-  background: var(--gds-nav-bg);
-  border-bottom: var(--gds-border-width-default) solid var(--gds-nav-border);
+  min-height: var(--gds-nav-topbar-height);
+  padding: 0 var(--gds-space-page-edge);
+  margin-bottom: var(--gds-space-inset-lg);
 }
 .brand {
   display: flex;
@@ -21,6 +56,7 @@
   gap: var(--gds-space-gap-sm);
   font: var(--gds-type-body-m-strong);
   letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
 }
 .switcher {
   display: flex;
@@ -33,14 +69,16 @@
   align-items: center;
   gap: var(--gds-space-gap-xs);
 }
+
+/* Not in Figma: 1508's pages have no side navigation. It sits on the tool ground beside the pane. */
 .sideNav {
   display: flex;
   flex-direction: column;
   gap: var(--gds-space-gap-xs);
-  padding: var(--gds-space-inset-md);
-  background: var(--gds-nav-bg);
-  border-right: var(--gds-border-width-default) solid var(--gds-nav-border);
-  overflow-y: auto;
+  padding: var(--gds-space-inset-md) var(--gds-space-inset-md) var(--gds-space-inset-md) 0;
+}
+.sideNav :focus-visible {
+  outline-color: var(--gds-nav-item-fg);
 }
 .navGroup {
   margin: var(--gds-space-inset-md) 0 var(--gds-space-inset-xs);
@@ -48,7 +86,7 @@
   font: var(--gds-type-label);
   letter-spacing: var(--gds-type-label-letter-spacing);
   text-transform: uppercase;
-  color: var(--gds-color-content-default-secondary);
+  color: var(--gds-nav-item-fg);
 }
 .navItem {
   display: flex;
@@ -59,13 +97,13 @@
   border-radius: var(--gds-radius-control);
   font: var(--gds-nav-item-type);
   letter-spacing: var(--gds-nav-item-type-letter-spacing);
+  text-transform: var(--gds-nav-item-type-text-transform);
   color: var(--gds-nav-item-fg);
   text-decoration: none;
-  transition: background var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+  transition: background-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 .navItem:hover {
   background: var(--gds-nav-item-bg-hover);
-  color: var(--gds-nav-item-fg-hover);
 }
 .navItem[data-current] {
   background: var(--gds-nav-item-bg-current);
@@ -90,20 +128,54 @@
 }
 .navStep {
   font: var(--gds-type-label);
-  font-size: var(--gds-type-body-s-font-size);
-  color: var(--gds-color-content-default-secondary);
+  letter-spacing: var(--gds-type-label-letter-spacing);
+  text-transform: var(--gds-type-label-text-transform);
 }
+
+/* The content pane. It has the colour of the current step of Steps, so the two read as one shape. */
 .main {
-  display: grid;
-  align-content: start;
-  gap: var(--gds-space-gap-md);
-  padding: var(--gds-space-inset-lg) var(--gds-space-inset-xl);
-  max-width: var(--gds-size-layout-content-max);
-  width: 100%;
-  overflow: auto;
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--gds-space-section);
+  min-width: 0;
+  padding: var(--gds-space-inset-pane) var(--gds-space-inset-pane)
+    var(--gds-space-inset-pane-bottom);
+  border-radius: var(--gds-radius-pane);
+  background: var(--gds-color-surface-default-subtle);
+  box-shadow: var(--gds-elevation-pane);
+  color: var(--gds-color-content-default-primary);
 }
+/* The current step is the first or the last tab: its outer edge runs into the pane's edge. */
+.main[data-joins='start'] {
+  border-start-start-radius: 0;
+}
+.main[data-joins='end'] {
+  border-start-end-radius: 0;
+}
+/* Steps draws a fillet on both sides of the current tab. On the outer side of the first or the last
+   tab there is no pane for it to meet, so the shell paints the ground over it. */
+.main[data-joins]::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - var(--gds-step-border-width));
+  width: calc(var(--gds-step-radius) + var(--gds-step-border-width));
+  height: calc(var(--gds-step-radius) + var(--gds-step-border-width));
+  background: var(--gds-nav-bg);
+  pointer-events: none;
+}
+.main[data-joins='start']::before {
+  right: 100%;
+}
+.main[data-joins='end']::before {
+  left: 100%;
+}
+
 .breadcrumb {
   font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
   color: var(--gds-color-content-default-secondary);
 }
 .breadcrumbList {
@@ -134,11 +206,14 @@
   margin: 0;
   font: var(--gds-type-title);
   letter-spacing: var(--gds-type-title-letter-spacing);
+  text-transform: var(--gds-type-title-text-transform);
   color: var(--gds-color-content-default-primary);
 }
 .pageSubtitle {
   margin: var(--gds-space-gap-xs) 0 0;
   font: var(--gds-type-body-m);
+  letter-spacing: var(--gds-type-body-m-letter-spacing);
+  text-transform: var(--gds-type-body-m-text-transform);
   color: var(--gds-color-content-default-secondary);
 }
 .pageActions {
@@ -159,6 +234,8 @@
 .emptyTitle {
   margin: 0;
   font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
   color: var(--gds-color-content-default-primary);
 }
 .emptyText {
@@ -168,14 +245,18 @@
   margin: 0;
 }
 
+/* Not in Figma, which draws the page at 1440 only. */
 @media (max-width: 48rem) {
-  .root {
+  .root:has(> .sideNav) {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .root:has(> .sideNav) > .main {
+    grid-column: 1;
   }
   .sideNav {
     display: none;
   }
   .main {
-    padding: var(--gds-space-inset-md);
+    padding: var(--gds-space-inset-lg);
   }
 }

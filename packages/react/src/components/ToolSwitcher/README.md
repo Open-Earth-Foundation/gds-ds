@@ -47,6 +47,7 @@ Behavior comes from Base UI `Menu`. An item is an `a` when it has `href`, a `div
 | `tools`        | `{ tool, label?, href? }[]`. The list, in order. `label` replaces the name from `toolNames`             | all seven tools |
 | `onToolChange` | `(tool) => void`. Called for an item without `href`. Not called for the current tool                    |                 |
 | `aria-label`   | string. What the control does. The pill's name is this and the current tool: "Switch tool: Report"      | `Switch tool`   |
+| `compact`      | boolean. The round button with the grid icon only (Figma: the switcher in `Compact header`)             | `false`         |
 | `open`         | boolean. The parent owns the open state                                                                 |                 |
 | `defaultOpen`  | boolean                                                                                                 | `false`         |
 | `onOpenChange` | `(open, details) => void`                                                                               |                 |

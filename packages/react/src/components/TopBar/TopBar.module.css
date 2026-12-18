@@ -1,0 +1,178 @@
+/* The bar paints no ground: it sits on the tool ground and reads the text colour of that ground. */
+.root {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-nav);
+  min-height: var(--gds-size-bar-top);
+  padding: 0 var(--gds-space-page-edge);
+  color: var(--gds-color-content-on-tool-primary);
+}
+/* The default ring colour can equal the tool ground, so the ring takes the text colour of the ground. */
+.root :focus-visible {
+  outline-color: var(--gds-top-bar-focus-ring);
+}
+
+/* Start and end take equal shares, so the lockup stays in the centre. The start gives way first. */
+.start {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-width: 0;
+}
+.centre {
+  display: flex;
+  flex: none;
+  justify-content: center;
+}
+.end {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--gds-space-gap-lg);
+}
+/* With a lockup in the centre the end starts from nothing too, so both sides are the same width. */
+.centre + .end {
+  flex-basis: 0;
+}
+
+.home {
+  display: inline-flex;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The lockup of the tool: its symbol, its name and the line under it. */
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gds-space-gap-control);
+}
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-gap-sm);
+  white-space: nowrap;
+}
+.name {
+  font: var(--gds-type-wordmark);
+  letter-spacing: var(--gds-type-wordmark-letter-spacing);
+  text-transform: var(--gds-type-wordmark-text-transform);
+}
+.tagline {
+  font: var(--gds-type-label-s);
+  letter-spacing: var(--gds-type-label-s-letter-spacing);
+  text-transform: var(--gds-type-label-s-text-transform);
+  opacity: var(--gds-opacity-muted);
+}
+
+/* Figma "Top bar / Context": the city in the serif and the lines beside it. */
+.context {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-control);
+  min-width: 0;
+  white-space: nowrap;
+}
+.city {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font: var(--gds-type-serif-xs);
+  letter-spacing: var(--gds-type-serif-xs-letter-spacing);
+  text-transform: var(--gds-type-serif-xs-text-transform);
+  text-overflow: ellipsis;
+}
+.meta {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+.line {
+  margin: 0;
+  font: var(--gds-type-label);
+  letter-spacing: var(--gds-type-label-letter-spacing);
+  text-transform: uppercase;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+  text-decoration: none;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: flex;
+}
+.link {
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+  text-decoration: none;
+  white-space: nowrap;
+  color: inherit;
+}
+/* Not in Figma: a link shows its underline under the pointer. */
+.link:hover,
+.backLink:hover,
+a.account:hover .accountName {
+  text-decoration: underline;
+  text-underline-offset: var(--gds-space-gap-xs);
+}
+
+.account {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gds-space-gap-control);
+  text-decoration: none;
+  white-space: nowrap;
+  color: inherit;
+}
+.accountName {
+  font: var(--gds-type-body-m);
+  letter-spacing: var(--gds-type-body-m-letter-spacing);
+  text-transform: var(--gds-type-body-m-text-transform);
+}
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--gds-size-avatar);
+  height: var(--gds-size-avatar);
+  overflow: hidden;
+  border-radius: var(--gds-radius-pill);
+  background: var(--gds-color-surface-default-subtle);
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-primary);
+}
+
+/* Not in Figma, which draws the bar at one width. On a narrow screen the words that repeat what a
+   symbol says leave: the name beside the avatar and the words of the lockup. */
+@media (max-width: 64rem) {
+  .accountName,
+  .words {
+    position: absolute;
+    width: var(--gds-border-width-default);
+    height: var(--gds-border-width-default);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

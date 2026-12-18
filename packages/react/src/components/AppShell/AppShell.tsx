@@ -3,11 +3,11 @@ import { join } from '../../utils';
 import styles from './AppShell.module.css';
 
 /*
- * The service shell: top bar across, side nav on the left, main area for whatever module is mounted.
- * Modules render inside <AppShell.Main>; the shell owns nothing about their content.
+ * The page frame: the tool ground, the top region (TopBar and Steps), the content pane, the footer.
+ * The shell owns the ground and the places; the application passes what goes in them.
  *
- * Anatomy: root > top-bar(brand, switcher?, spacer, actions) + side-nav(group*, item*) + main(breadcrumb?, page-header?, content)
- * State: data-current on the current nav item.
+ * Anatomy: root > top(TopBar, Steps?) + side-nav?(nav-group*, nav-item*) + main (the pane) + Footer?
+ * Props as data attributes: data-joins on main. State: data-current on the current nav item.
  */
 
 type RootProps = Omit<ComponentProps<'div'>, 'className'> & { className?: string };
@@ -15,9 +15,15 @@ const Root = ({ className, ...rest }: RootProps) => (
   <div className={join(styles.root, className)} {...rest} />
 );
 
+type TopProps = Omit<ComponentProps<'div'>, 'className'> & { className?: string };
+/** The top region on the tool ground: `TopBar`, and `Steps` under it. */
+const Top = ({ className, ...rest }: TopProps) => (
+  <div className={join(styles.top, className)} {...rest} />
+);
+
 type TopBarProps = Omit<ComponentProps<'header'>, 'className'> & {
   className?: string;
-  /** Logo and service name. The brand mark goes here and only here. */
+  /** Logo and service name. */
   brand: ReactNode;
   /** Programme, organisation or city switcher. */
   switcher?: ReactNode;
@@ -65,9 +71,17 @@ const NavItem = ({ className, icon, current, step, children, ...rest }: NavItemP
   </a>
 );
 
-type MainProps = Omit<ComponentProps<'main'>, 'className'> & { className?: string };
-const Main = ({ className, ...rest }: MainProps) => (
-  <main className={join(styles.main, className)} {...rest} />
+type MainProps = Omit<ComponentProps<'main'>, 'className'> & {
+  className?: string;
+  /**
+   * The top corner the current step sits over, when it is the first (`start`) or the last (`end`)
+   * step of the `Steps` row above. That corner is square, so the tab and the pane read as one shape.
+   */
+  joins?: 'start' | 'end';
+};
+/** The content pane: the light surface the page's content sits on. */
+const Main = ({ className, joins, ...rest }: MainProps) => (
+  <main className={join(styles.main, className)} data-joins={joins} {...rest} />
 );
 
 type BreadcrumbProps = Omit<ComponentProps<'nav'>, 'className'> & {
@@ -120,12 +134,16 @@ const Empty = ({ className, title, children, ...rest }: EmptyProps) => (
 
 export const AppShell = {
   Root,
+  Top,
+  /** @deprecated Use the `TopBar` component inside `AppShell.Top`. This bar still works and sits on the tool ground. */
   TopBar,
   SideNav,
   NavGroup,
   NavItem,
   Main,
+  /** @deprecated Use `context` of the `PageHeader` component. */
   Breadcrumb,
+  /** @deprecated Use the `PageHeader` component. */
   PageHeader,
   Empty,
 };

@@ -33,6 +33,11 @@ export interface ToolSwitcherProps extends Omit<
    * The list takes the same name.
    */
   'aria-label'?: string;
+  /**
+   * The round button with the grid icon only, as `CompactHeader` shows it. The name stays the same.
+   * @default false
+   */
+  compact?: boolean;
   /** Whether the list is open. With it the parent owns the state; pair it with `onOpenChange`. */
   open?: RootProps['open'];
   /** Whether the list is open at first. */
@@ -49,7 +54,7 @@ const DEFAULT_ITEMS: ToolSwitcherItem[] = allTools.map((tool) => ({ tool }));
  * item[data-current]* (ToolIcon + item-label + check?).
  * State from Base UI: data-popup-open on the root (Figma State=Open); data-open, data-closed and data-side on
  * the positioner and the menu; data-highlighted on the item under the pointer or the arrow keys.
- * Props as data attributes: data-tool on the root, data-current on the item of the current tool.
+ * Props as data attributes: data-tool and data-compact on the root, data-current on the item of the current tool.
  * The pill sits on the tool ground. The list is a floating panel on the default layer.
  */
 export function ToolSwitcher({
@@ -57,6 +62,7 @@ export function ToolSwitcher({
   tools = DEFAULT_ITEMS,
   onToolChange,
   'aria-label': ariaLabel = 'Switch tool',
+  compact = false,
   open,
   defaultOpen,
   onOpenChange,
@@ -74,14 +80,19 @@ export function ToolSwitcher({
         className={join(styles.root, className)}
         aria-label={`${ariaLabel}: ${currentName}`}
         data-tool={tool}
+        data-compact={compact ? '' : undefined}
       >
         <span className={styles.icon}>
           <Icon name="grid" />
         </span>
-        <span className={styles.label}>{currentName}</span>
-        <span className={styles.chevron}>
-          <Icon name="chevron-down" />
-        </span>
+        {!compact && (
+          <>
+            <span className={styles.label}>{currentName}</span>
+            <span className={styles.chevron}>
+              <Icon name="chevron-down" />
+            </span>
+          </>
+        )}
       </BaseMenu.Trigger>
       <BaseMenu.Portal>
         <BaseMenu.Positioner side="bottom" align="start" className={styles.positioner}>

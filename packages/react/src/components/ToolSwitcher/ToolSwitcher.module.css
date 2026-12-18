@@ -36,6 +36,13 @@
 }
 
 /* A long name is cut with an ellipsis when the top bar has no room. */
+/* Compact: the round button of the compact header. Icon only; the name stays on the button. */
+.root[data-compact] {
+  justify-content: center;
+  width: var(--gds-size-control-compact);
+  height: var(--gds-size-control-compact);
+  padding: 0;
+}
 .label {
   min-width: 0;
   overflow: hidden;

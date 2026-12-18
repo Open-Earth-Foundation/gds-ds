@@ -127,3 +127,12 @@ describe('ToolSwitcher', () => {
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   });
 });
+
+describe('ToolSwitcher compact', () => {
+  it('shows the icon only and keeps its name', () => {
+    render(<ToolSwitcher tool="inventory" compact />);
+    const button = screen.getByRole('button', { name: 'Switch tool: Inventory' });
+    expect(button).toHaveAttribute('data-compact');
+    expect(button).not.toHaveTextContent('Inventory');
+  });
+});
