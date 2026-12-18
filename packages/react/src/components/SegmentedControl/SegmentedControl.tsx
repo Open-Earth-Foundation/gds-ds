@@ -44,6 +44,8 @@ function Item<V extends string>({ className, ...rest }: ItemProps<V>) {
 /**
  * Anatomy: root[role=group][data-disabled] > item[data-pressed][data-disabled]*
  * State from Base UI ToggleGroup / Toggle: data-pressed, data-disabled, aria-pressed.
+ * Not in Figma. The sibling of PeriodSwitch: the same track, with a neutral fill on the selected
+ * option where PeriodSwitch has the tool accent.
  */
 export const SegmentedControl = { Root, Item };
 export type { RootProps as SegmentedControlProps, ItemProps as SegmentedControlItemProps };

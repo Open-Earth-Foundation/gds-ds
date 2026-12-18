@@ -45,8 +45,9 @@ export interface MissingValueProps extends Omit<ComponentProps<'span'>, 'classNa
 /**
  * Anatomy: root[data-reason] > dash(aria-hidden) + label
  * Props as data attributes: data-reason.
- * Use wherever a value would go: a table cell, a key figure, a summary line. Never leave a blank
+ * Use wherever a value would go: a table cell, a field row, a key figure. Never leave a blank
  * or write a zero.
+ * Not in Figma. Plain secondary text in `type.body-s`, as the supporting text of Table and FieldRow.
  */
 export function MissingValue({
   reason = 'not-estimated',

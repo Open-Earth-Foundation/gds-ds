@@ -59,4 +59,32 @@ describe('Drawer', () => {
     );
     expect(await screen.findByRole('button', { name: 'Schließen' })).toBeInTheDocument();
   });
+
+  it('says its layer on the panel and on the close button, default unless told', async () => {
+    const { unmount } = render(
+      <Drawer.Root defaultOpen>
+        <Drawer.Popup title="Contents" />
+      </Drawer.Root>,
+    );
+    expect(await screen.findByRole('dialog')).toHaveAttribute('data-on', 'default');
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveAttribute('data-on', 'default');
+    unmount();
+    render(
+      <Drawer.Root defaultOpen>
+        <Drawer.Popup title="Contents" on="inverse" />
+      </Drawer.Root>,
+    );
+    expect(await screen.findByRole('dialog')).toHaveAttribute('data-on', 'inverse');
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveAttribute('data-on', 'inverse');
+  });
+
+  it('leaves the corner close button out with hideClose', async () => {
+    render(
+      <Drawer.Root defaultOpen>
+        <Drawer.Popup title="Contents" hideClose />
+      </Drawer.Root>,
+    );
+    await screen.findByRole('dialog');
+    expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
+  });
 });

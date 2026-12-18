@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Badge } from '../Badge/Badge';
 import { Button } from '../Button/Button';
-import { CloseIcon } from '../../icons';
+import { Icon } from '../Icon/Icon';
+import { IconButton } from '../IconButton/IconButton';
 import {
   FileUpload,
   formatFileSize,
@@ -211,15 +212,14 @@ function InteractiveDemo({ lng, ...args }: FileUploadDropzoneProps & { lng: Loca
               meta={formatFileSize(file.size, lng)}
               error={reason ? t.reasons[reason] : undefined}
             >
-              <Button
-                variant="ghost"
+              <IconButton
+                variant="tertiary"
                 size="sm"
-                iconOnly
                 aria-label={t.remove(file.name)}
                 onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}
               >
-                <CloseIcon />
-              </Button>
+                <Icon name="close" />
+              </IconButton>
             </FileUpload.Item>
           ))}
         </FileUpload.List>
