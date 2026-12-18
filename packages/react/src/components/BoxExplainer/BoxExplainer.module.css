@@ -1,0 +1,134 @@
+/* A column. Container=Card is a box of its own; Container=Plain is a column inside a card, with a line
+   at its start edge. */
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  min-width: 0;
+  color: var(--gds-color-content-default-primary);
+}
+.root[data-container='card'] {
+  gap: var(--gds-space-gap-xl);
+  padding: var(--gds-space-inset-xl);
+  border: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
+  border-radius: var(--gds-radius-container);
+  background: var(--gds-color-surface-default-base);
+}
+/* Only the card with a figure has a least height in Figma. The card with badges takes the height of its list. */
+.root[data-container='card']:has(> .figure) {
+  min-height: var(--gds-box-explainer-card-min-height);
+}
+.root[data-container='plain'] {
+  gap: var(--gds-space-gap-md);
+  padding-inline-start: var(--gds-space-inset-xl);
+  border-inline-start: var(--gds-border-width-default) solid var(--gds-color-line-divider-default);
+}
+
+.eyebrow {
+  margin: 0;
+  font: var(--gds-type-label-s);
+  letter-spacing: var(--gds-type-label-s-letter-spacing);
+  text-transform: var(--gds-type-label-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+
+/* The figure: tag and title, the number with its unit, the change lines. */
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-md);
+  padding-block: var(--gds-space-inset-lg);
+}
+.root[data-container='plain'] .figure {
+  padding-block: var(--gds-space-inset-xl);
+}
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-sm);
+  width: 100%;
+}
+.tag {
+  display: flex;
+}
+.title {
+  margin: 0;
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+}
+/* The unit sits on the baseline of the number. It moves under the number when the two do not fit. */
+.value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--gds-space-gap-sm);
+  max-width: 100%;
+  margin: 0;
+}
+.number {
+  font: var(--gds-box-explainer-value-type);
+  letter-spacing: var(--gds-box-explainer-value-type-letter-spacing);
+  text-transform: var(--gds-box-explainer-value-type-text-transform);
+  white-space: nowrap;
+}
+.unit {
+  font: var(--gds-type-label);
+  letter-spacing: var(--gds-type-label-letter-spacing);
+  text-transform: var(--gds-type-label-text-transform);
+  color: var(--gds-color-content-default-secondary);
+  white-space: nowrap;
+}
+.changes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-gap-xs);
+  width: 100%;
+}
+.change {
+  margin: 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+
+.explanation {
+  margin: 0;
+  font: var(--gds-type-body-m);
+  letter-spacing: var(--gds-type-body-m-letter-spacing);
+  text-transform: var(--gds-type-body-m-text-transform);
+}
+
+/* Box explainer · Badges: the list of badges and a footer with the explanation and the link. */
+.badges {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-gap-md);
+  margin: 0;
+  padding-block: var(--gds-space-inset-lg);
+  padding-inline: 0;
+  list-style: none;
+}
+.badge {
+  min-width: 0;
+}
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-md);
+}
+.link {
+  display: flex;
+}
+
+/* In a card that is taller than its content, the last part stays at the bottom. Beside a chart card of
+   the same height the explanation lines up with the foot of the chart. */
+.root[data-container='card'] > .explanation,
+.root[data-container='card'] > .footer {
+  margin-block-start: auto;
+}

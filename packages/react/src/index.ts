@@ -163,3 +163,16 @@ export type {
   SelectableSectionCardProps,
   SelectableSectionCardSubRowProps,
 } from './components/SelectableSectionCard/SelectableSectionCard';
+export { BoxExplainer } from './components/BoxExplainer/BoxExplainer';
+export type {
+  BoxExplainerProps,
+  BoxExplainerBadgesProps,
+  BoxExplainerContainer,
+} from './components/BoxExplainer/BoxExplainer';
+export { ChartCard } from './components/ChartCard/ChartCard';
+export type {
+  ChartCardProps,
+  ChartCardLegendProps,
+  ChartCardLegendItemProps,
+  ChartCardLegendItemVariant,
+} from './components/ChartCard/ChartCard';

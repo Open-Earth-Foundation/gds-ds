@@ -1,0 +1,18 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of chart-card: the Figma component has no variables of its own. References tier 2 only.",
+  "chart-card": {
+    "legend": {
+      "key-size": {
+        "$type": "dimension",
+        "$value": "{size.icon.sm}",
+        "$description": "The square before a legend label. Figma draws it at a bare 14, with no variable.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}
