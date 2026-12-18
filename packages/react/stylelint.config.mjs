@@ -28,7 +28,7 @@ export default {
       true,
       { primitives: meta.primitives, allow: ['--gds-z-*', '--gds-opacity-*'] },
     ],
-    // A warning while the components published in 0.1.2 are being moved to the 1508 names; an error after.
-    'gds/no-deprecated-tokens': [true, { deprecated: meta.deprecated, severity: 'warning' }],
+    // An error: no component reads a name that leaves in 1.2.0.
+    'gds/no-deprecated-tokens': [true, { deprecated: meta.deprecated }],
   },
 };
