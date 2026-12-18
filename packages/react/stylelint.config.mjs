@@ -9,7 +9,7 @@ export default {
     'gds/no-raw-values': [
       true,
       {
-        // Variables Base UI sets at runtime on positioners, tabs and dialogs.
+        // Variables Base UI sets at runtime on positioners, tabs, dialogs and drawers.
         allowVariables: [
           '--active-tab-*',
           '--anchor-*',
@@ -17,6 +17,7 @@ export default {
           '--positioner-*',
           '--transform-origin',
           '--nested-dialogs',
+          '--drawer-*',
         ],
       },
     ],

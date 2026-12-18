@@ -1,7 +1,9 @@
 // @open-earth-foundation/gds-charts. The Highcharts theme is generated in @open-earth-foundation/gds-tokens; this package adds the
 // conventions every chart in the service follows (principle 6: absence of data is visible).
+import type { Options } from 'highcharts';
 import { highchartsTheme, highcharts } from '@open-earth-foundation/gds-tokens/highcharts';
 import type { HighchartsTool } from '@open-earth-foundation/gds-tokens/highcharts';
+import { merge } from './merge';
 
 export { highchartsTheme };
 export type GdsHighchartsTheme = typeof highcharts;
@@ -45,4 +47,21 @@ export function referenceLine(value: number, label: string) {
     zIndex: 3,
     label: { text: label, style: { color: highcharts.chart.style.color } },
   };
+}
+
+/**
+ * Chart options with the GDS theme underneath, typed as Highcharts `Options`.
+ * Use this instead of merging `highchartsTheme(tool)` by hand: the generated theme is a readonly
+ * literal, and its `gds` extras (reference, estimated and sector colours) are not Highcharts options.
+ *
+ * ```ts
+ * Highcharts.chart(el, withGdsTheme({ chart: { type: 'column' }, series }, 'inventory'));
+ * ```
+ */
+export function withGdsTheme(options: Options, tool?: ChartTool): Options {
+  // Clone: the generated theme is shared and must never be mutated by a chart.
+  const { gds: _gds, ...theme } = structuredClone(highchartsTheme(tool)) as unknown as Options & {
+    gds: unknown;
+  };
+  return merge<Options>(theme, options);
 }

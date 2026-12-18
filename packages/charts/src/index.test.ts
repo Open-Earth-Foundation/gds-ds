@@ -5,6 +5,7 @@ import {
   estimatedSeriesOptions,
   referenceLine,
   highchartsTheme,
+  withGdsTheme,
 } from './index';
 
 describe('@open-earth-foundation/gds-charts', () => {
@@ -25,5 +26,22 @@ describe('@open-earth-foundation/gds-charts', () => {
   });
   it('builds a reference line from the reference token', () => {
     expect(referenceLine(100, 'Target').color).toBe(highchartsTheme().gds.reference);
+  });
+  it('puts the theme under chart options without mutating the shared theme', () => {
+    const options = withGdsTheme({ chart: { type: 'column', height: 300 }, title: { text: 'X' } });
+    expect(options.colors).toEqual([...highchartsTheme().colors]);
+    expect(options.chart).toMatchObject({
+      type: 'column',
+      height: 300,
+      backgroundColor: highchartsTheme().chart.backgroundColor,
+    });
+    expect(options.title).toMatchObject({ text: 'X' });
+    expect(options).not.toHaveProperty('gds');
+    (options.chart as { height: number }).height = 1;
+    expect(withGdsTheme({}).chart).not.toHaveProperty('height');
+  });
+  it('is the same theme for every tool, apart from the accent', () => {
+    expect(withGdsTheme({}, 'plan')).toEqual(withGdsTheme({}));
+    expect(accentColor('plan')).not.toBe(accentColor());
   });
 });

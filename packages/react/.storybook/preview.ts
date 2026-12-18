@@ -37,12 +37,31 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    // CityCatalyst's languages. Components hold no text of their own: a story reads
+    // context.globals.locale and passes text in that language, as an app would.
+    locale: {
+      description: 'Language of the story text',
+      toolbar: {
+        title: 'Language',
+        icon: 'globe',
+        items: [
+          { value: 'en', title: 'English' },
+          { value: 'de', title: 'Deutsch' },
+          { value: 'es', title: 'Español' },
+          { value: 'fr', title: 'Français' },
+          { value: 'pt', title: 'Português' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { tool: tools[0], ground: 'default' },
+  initialGlobals: { tool: tools[0], ground: 'default', locale: 'en' },
   decorators: [
     (Story, context) => {
       const root = document.documentElement;
       root.dataset.gdsTool = String(context.globals.tool ?? tools[0]);
+      // The browser's language-dependent behaviour (hyphenation, screen-reader voice) follows.
+      root.lang = String(context.globals.locale ?? 'en');
       const [bg, fg] = GROUNDS[(context.globals.ground as keyof typeof GROUNDS) ?? 'default'];
       document.body.style.background = `var(${bg})`;
       document.body.style.color = `var(${fg})`;

@@ -73,11 +73,32 @@ The README of a component names its Figma component with a link to the node (`ht
 
 A prop or value published before is not removed in the release that replaces it. It keeps working, maps to its replacement, and carries `@deprecated Use …` in its doc comment. It leaves two minor versions later, with the deprecated tokens.
 
+## Story text and the Language switch
+
+Components hold no translated text: the app passes it in. Storybook's toolbar has a **Language** switch (English, Deutsch, Español, Français, Português, CityCatalyst's languages) that sets `<html lang>` and `globals.locale`. A story with visible text reads it and passes text in that language, so one story checks how every language fits:
+
+```tsx
+type Locale = 'en' | 'de' | 'es' | 'fr' | 'pt';
+const copy: Record<Locale, { label: string }> = {
+  en: { label: 'Upload your documents' },
+  de: { label: 'Laden Sie Ihre Dokumente hoch' },
+  // es, fr, pt
+};
+
+export const Default: Story = {
+  render: (args, { globals }) => (
+    <FileUpload.Dropzone {...args} label={copy[(globals.locale ?? 'en') as Locale].label} />
+  ),
+};
+```
+
+Pass the locale to anything that formats (`formatFileSize(size, locale)`, `Intl`). German is usually the longest: check it before review.
+
 ## Done means
 
 - [ ] Every Figma variant is reachable through props, and every interaction state through CSS
 - [ ] Anatomy in the doc comment and the README match the DOM
-- [ ] A story for every variant and state, one on the inverse layer where the component has one, and one across tools where it reads a tool role
+- [ ] A story for every variant and state, one on the inverse layer where the component has one, and one across tools where it reads a tool role; story text follows the Language switch
 - [ ] The Storybook render matches the Figma component at the same size
 - [ ] Tests cover the role, the accessible name, the state attributes and keyboard use
 - [ ] `pnpm verify` green

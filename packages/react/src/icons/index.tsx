@@ -51,3 +51,14 @@ export const CriticalIcon = (p: IconProps) => (
     <path d="M5.75 5.75l4.5 4.5M10.25 5.75l-4.5 4.5" />
   </svg>
 );
+export const UploadIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M8 10.5V2.5M4.75 5.75L8 2.5l3.25 3.25M2.5 10.5v2.25c0 .41.34.75.75.75h9.5c.41 0 .75-.34.75-.75V10.5" />
+  </svg>
+);
+export const FileIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M9.25 1.75H4.5a1 1 0 00-1 1v10.5a1 1 0 001 1h7a1 1 0 001-1V5z" />
+    <path d="M9.25 1.75V5h3.25" />
+  </svg>
+);
