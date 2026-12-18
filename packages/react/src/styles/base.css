@@ -7,7 +7,8 @@
   /* Figures are tabular in every style, so numbers line up wherever they appear. */
   font-variant-numeric: tabular-nums;
   color: var(--gds-color-content-default-primary);
-  background: var(--gds-color-surface-default-base);
+  /* The page is the content pane; cards, fields and popovers on it are surface.default.base. */
+  background: var(--gds-color-surface-default-subtle);
   -webkit-font-smoothing: antialiased;
 }
 

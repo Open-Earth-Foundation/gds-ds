@@ -21,6 +21,8 @@
     "dist",
     "tokens",
     "figma",
+    "tools/migrate.mjs",
+    "tools/migration-map.json",
     "TOKENS.md"
   ],
   "main": "./dist/tokens.js",
@@ -40,6 +42,9 @@
     "./figma": "./dist/figma.variables.json",
     "./meta": "./dist/meta.json",
     "./tokens/*": "./tokens/*"
+  },
+  "bin": {
+    "gds-migrate": "./tools/migrate.mjs"
   },
   "scripts": {
     "check": "python3 tools/check.py .",
