@@ -117,3 +117,18 @@ export { ToolSwitcher } from './components/ToolSwitcher/ToolSwitcher';
 export type { ToolSwitcherProps, ToolSwitcherItem } from './components/ToolSwitcher/ToolSwitcher';
 export { ConvertTrigger } from './components/ConvertTrigger/ConvertTrigger';
 export type { ConvertTriggerProps } from './components/ConvertTrigger/ConvertTrigger';
+export { PageHeader } from './components/PageHeader/PageHeader';
+export type { PageHeaderProps, PageHeaderSize } from './components/PageHeader/PageHeader';
+export { Footer } from './components/Footer/Footer';
+export type { FooterProps, FooterLink } from './components/Footer/Footer';
+export { Menu } from './components/Menu/Menu';
+export type {
+  MenuSize,
+  MenuPopupProps,
+  MenuItemProps,
+  MenuRadioItemProps,
+  MenuCheckboxItemProps,
+  MenuSectionLabelProps,
+} from './components/Menu/Menu';
+export { Popover } from './components/Popover/Popover';
+export type { PopoverSize, PopoverPopupProps } from './components/Popover/Popover';

@@ -1,0 +1,258 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of menu: the Figma Menu, Menu item and Menu section label bind tier 2 variables directly. References tier 2 only.",
+  "menu": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.default.base}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.border.subtle}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.container}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.float}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.sm}",
+      "$description": "Regular: a menu of actions.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.gap.xs}",
+      "$description": "Between the trigger and the menu.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.reveal}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "inverse": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.inverse.subtle}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.on-inverse-subtle}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "compact": {
+      "$description": "The list a field opens (Figma Type=Listbox).",
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.inset.xs}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "item": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.gap.control}",
+        "$description": "Between icon, text, meta and check.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.inset.md}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding-y": {
+        "$type": "dimension",
+        "$value": "{space.inset.control}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.container}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.body-m}",
+        "$description": "The label.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "description-type": {
+        "$type": "typography",
+        "$value": "{type.body-s}",
+        "$description": "The second line.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "meta-type": {
+        "$type": "typography",
+        "$value": "{type.label}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{size.icon.md}",
+        "$description": "Leading icon and check.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "compact": {
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "{space.inset.control}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "padding-y": {
+          "$type": "dimension",
+          "$value": "{space.inset.sm}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.control}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "type": {
+          "$type": "typography",
+          "$value": "{type.body-s}",
+          "$description": "The label.",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
+      }
+    },
+    "section-label": {
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.inset.control}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding-top": {
+        "$type": "dimension",
+        "$value": "{space.inset.control}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding-bottom": {
+        "$type": "dimension",
+        "$value": "{space.inset.xs}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.label-s}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

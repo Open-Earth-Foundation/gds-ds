@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
-  "$description": "GDS tier 3, gds-only aliases of popover: not in the 1508 Figma file. References tier 2 only.",
+  "$description": "GDS tier 3, gds-only aliases of popover: the Figma Popover binds tier 2 variables directly. References tier 2 only.",
   "popover": {
     "bg": {
       "$type": "color",
@@ -18,7 +18,8 @@
         "gds": {
           "figma": false
         }
-      }
+      },
+      "$description": "Outline on the default layer. The inverse layer has none."
     },
     "radius": {
       "$type": "dimension",
@@ -40,10 +41,59 @@
     },
     "padding": {
       "$type": "dimension",
-      "$value": "{space.inset.sm}",
+      "$value": "{space.inset.lg}",
       "$extensions": {
         "gds": {
           "figma": false
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.md}",
+      "$description": "Between header, body, actions and footnote.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.label-s}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.gap.xs}",
+      "$description": "Between the trigger and the popover.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.reveal}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "inverse": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.inverse.subtle}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
         }
       }
     }

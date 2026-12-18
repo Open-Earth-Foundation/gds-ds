@@ -103,9 +103,13 @@
 }
 
 /* A small dialog, as the Figma Popover: tighter padding, a label for a title, actions at the start.
-   Figma draws the outline inside the padding, so the padding gives up the width of the line. */
+   The outline is added to the padding, as Figma's Popover has it (207 high with the outline, 205
+   without), and on the inverse layer there is no outline at all, so Dialog and Popover measure the same. */
 .root:is([data-size='dialog-sm'], [data-size='dialog-md']) .content {
-  padding: calc(var(--gds-dialog-small-padding) - var(--gds-border-width-default));
+  padding: var(--gds-dialog-small-padding);
+}
+.root:is([data-size='dialog-sm'], [data-size='dialog-md'])[data-on='inverse'] {
+  border-width: 0;
 }
 .root:is([data-size='dialog-sm'], [data-size='dialog-md']) .header {
   align-items: center;
