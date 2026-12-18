@@ -55,3 +55,54 @@ describe('gds/no-raw-values', () => {
     expect(await lint(`.a::after { content: "12px"; }`)).toEqual([]);
   });
 });
+
+const lintWith = async (code, rules) => {
+  const { results } = await stylelint.lint({ code, config: { plugins: ['./index.mjs'], rules } });
+  return results[0].warnings.map((w) => w.text);
+};
+
+describe('gds/no-deprecated-tokens', () => {
+  const rules = {
+    'gds/no-deprecated-tokens': [
+      true,
+      { deprecated: { '--gds-color-text-primary': '--gds-color-content-default-primary' } },
+    ],
+  };
+  it('reports a deprecated name with its replacement, also inside calc() and as a fallback', async () => {
+    const out = await lintWith(
+      `.root { color: var(--gds-color-text-primary); width: calc(var(--gds-size-icon-md) * 2);
+        background: var(--gds-button-primary-bg, var(--gds-color-text-primary)); }`,
+      rules,
+    );
+    expect(out).toHaveLength(2);
+    expect(out[0]).toMatch(
+      /"--gds-color-text-primary" is deprecated. Use --gds-color-content-default-primary\./,
+    );
+  });
+  it('leaves a live name that starts like a deprecated one', async () => {
+    const out = await lintWith(`.root { color: var(--gds-color-text-primary-hover); }`, rules);
+    expect(out).toEqual([]);
+  });
+});
+
+describe('gds/no-primitive-tokens', () => {
+  const rules = {
+    'gds/no-primitive-tokens': [
+      true,
+      {
+        primitives: ['--gds-color-navy-7', '--gds-space-4', '--gds-z-overlay'],
+        allow: ['--gds-z-*'],
+      },
+    ],
+  };
+  it('reports tier 1 values and accepts roles, aliases and the allowed scales', async () => {
+    const out = await lintWith(
+      `.root { color: var(--gds-color-navy-7); padding: var(--gds-space-4) var(--gds-space-inset-md);
+        z-index: var(--gds-z-overlay); background: var(--gds-button-primary-bg); }`,
+      rules,
+    );
+    expect(out).toHaveLength(2);
+    expect(out.join('\n')).toMatch(/"--gds-color-navy-7" is a tier 1 value/);
+    expect(out.join('\n')).toMatch(/"--gds-space-4" is a tier 1 value/);
+  });
+});

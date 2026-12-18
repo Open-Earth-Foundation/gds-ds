@@ -1,0 +1,230 @@
+{
+  "$description": "Paths published in 0.1.2 that GDS 1.0 no longer has. Flat on purpose: several old leaves are groups now (color.interactive.default, button.padding-x), so these cannot live in the token tree. The build writes each one as its replacement's value under the old CSS name. Removed in 1.2.",
+  "removeIn": "1.2.0",
+  "tokens": {
+    "color.surface.base": {
+      "$value": "{color.surface.default.base}",
+      "$deprecated": "Use color.surface.default.base."
+    },
+    "color.surface.subtle": {
+      "$value": "{color.surface.default.subtle}",
+      "$deprecated": "Use color.surface.default.subtle."
+    },
+    "color.surface.muted": {
+      "$value": "{color.surface.default.emphasized}",
+      "$deprecated": "Use color.surface.default.emphasized. The 1508 ladder has three steps; muted and emphasized are now the same."
+    },
+    "color.surface.emphasized": {
+      "$value": "{color.surface.default.emphasized}",
+      "$deprecated": "Use color.surface.default.emphasized."
+    },
+    "color.surface.inverse": {
+      "$value": "{color.surface.inverse.base}",
+      "$deprecated": "Use color.surface.inverse.base."
+    },
+    "color.text.primary": {
+      "$value": "{color.content.default.primary}",
+      "$deprecated": "Use color.content.default.primary."
+    },
+    "color.text.secondary": {
+      "$value": "{color.content.default.secondary}",
+      "$deprecated": "Use color.content.default.secondary."
+    },
+    "color.text.tertiary": {
+      "$value": "{color.content.default.secondary}",
+      "$deprecated": "Use color.content.default.secondary. The 1508 system has two text steps; tertiary is now secondary."
+    },
+    "color.text.disabled": {
+      "$value": "{color.interactive.disabled.fg}",
+      "$deprecated": "Use color.interactive.disabled.fg."
+    },
+    "color.text.inverse": {
+      "$value": "{color.content.on-inverse.primary}",
+      "$deprecated": "Use color.content.on-inverse.primary."
+    },
+    "color.text.link": {
+      "$value": "{color.content.default.primary}",
+      "$deprecated": "Use color.content.default.primary. A link is primary text with the Bright Sun underline: use the Link component."
+    },
+    "color.icon.primary": {
+      "$value": "{color.content.default.primary}",
+      "$deprecated": "Use color.content.default.primary."
+    },
+    "color.icon.secondary": {
+      "$value": "{color.content.default.secondary}",
+      "$deprecated": "Use color.content.default.secondary."
+    },
+    "color.icon.disabled": {
+      "$value": "{color.interactive.disabled.fg}",
+      "$deprecated": "Use color.interactive.disabled.fg."
+    },
+    "color.icon.inverse": {
+      "$value": "{color.content.on-inverse.primary}",
+      "$deprecated": "Use color.content.on-inverse.primary."
+    },
+    "color.border.subtle": {
+      "$value": "{color.line.border.subtle}",
+      "$deprecated": "Use color.line.border.subtle."
+    },
+    "color.border.default": {
+      "$value": "{color.line.border.subtle}",
+      "$deprecated": "Use color.line.border.subtle. The 1508 system has two outlines, subtle and strong; default is now subtle."
+    },
+    "color.border.strong": {
+      "$value": "{color.line.border.strong}",
+      "$deprecated": "Use color.line.border.strong."
+    },
+    "color.border.focus": {
+      "$value": "{color.line.focus}",
+      "$deprecated": "Use color.line.focus."
+    },
+    "color.interactive.default": {
+      "$value": "{color.interactive.default.bg}",
+      "$deprecated": "Use color.interactive.default.bg."
+    },
+    "color.interactive.hover": {
+      "$value": "{color.interactive.default.bg-hover}",
+      "$deprecated": "Use color.interactive.default.bg-hover."
+    },
+    "color.interactive.active": {
+      "$value": "{color.interactive.default.bg-active}",
+      "$deprecated": "Use color.interactive.default.bg-active."
+    },
+    "color.interactive.disabled": {
+      "$value": "{color.interactive.disabled.bg}",
+      "$deprecated": "Use color.interactive.disabled.bg."
+    },
+    "color.interactive.fg": {
+      "$value": "{color.interactive.default.fg}",
+      "$deprecated": "Use color.interactive.default.fg."
+    },
+    "color.interactive.subtle.default": {
+      "$value": "{color.interactive.subtle.bg}",
+      "$deprecated": "Use color.interactive.subtle.bg."
+    },
+    "color.interactive.subtle.hover": {
+      "$value": "{color.interactive.subtle.bg-hover}",
+      "$deprecated": "Use color.interactive.subtle.bg-hover."
+    },
+    "color.interactive.subtle.active": {
+      "$value": "{color.interactive.subtle.bg-active}",
+      "$deprecated": "Use color.interactive.subtle.bg-active."
+    },
+    "color.interactive.selected.subtle-bg": {
+      "$value": "{color.interactive.item.bg-selected}",
+      "$deprecated": "Use color.interactive.item.bg-selected."
+    },
+    "color.interactive.selected.subtle-fg": {
+      "$value": "{color.interactive.item.fg}",
+      "$deprecated": "Use color.interactive.item.fg."
+    },
+    "type.display.xl": {
+      "$value": "{type.serif-xs}",
+      "$deprecated": "Use type.serif-xs. Page titles are serif. Pick the serif size the layout needs."
+    },
+    "type.display.lg": {
+      "$value": "{type.title}",
+      "$deprecated": "Use type.title."
+    },
+    "type.display.md": {
+      "$value": "{type.title}",
+      "$deprecated": "Use type.title."
+    },
+    "type.display.sm": {
+      "$value": "{type.subtitle}",
+      "$deprecated": "Use type.subtitle."
+    },
+    "type.display.xs": {
+      "$value": "{type.body-m-strong}",
+      "$deprecated": "Use type.body-m-strong."
+    },
+    "type.text.lg": {
+      "$value": "{type.body-m}",
+      "$deprecated": "Use type.body-m."
+    },
+    "type.text.md": {
+      "$value": "{type.body-m}",
+      "$deprecated": "Use type.body-m."
+    },
+    "type.text.sm": {
+      "$value": "{type.body-s}",
+      "$deprecated": "Use type.body-s."
+    },
+    "type.text.xs": {
+      "$value": "{type.body-s}",
+      "$deprecated": "Use type.body-s."
+    },
+    "type.label.md": {
+      "$value": "{type.body-m-strong}",
+      "$deprecated": "Use type.body-m-strong."
+    },
+    "type.label.sm": {
+      "$value": "{type.body-s-strong}",
+      "$deprecated": "Use type.body-s-strong."
+    },
+    "type.label.overline": {
+      "$value": "{type.label}",
+      "$deprecated": "Use type.label."
+    },
+    "type.numeric.xl": {
+      "$value": "{type.number-s}",
+      "$deprecated": "Use type.number-s."
+    },
+    "type.numeric.md": {
+      "$value": "{type.body-m}",
+      "$deprecated": "Use type.body-m."
+    },
+    "type.numeric.sm": {
+      "$value": "{type.body-s}",
+      "$deprecated": "Use type.body-s."
+    },
+    "type.code.md": {
+      "$value": "{type.label}",
+      "$deprecated": "Use type.label."
+    },
+    "radius.overlay": {
+      "$value": "{radius.container}",
+      "$deprecated": "Use radius.container."
+    },
+    "border.default": {
+      "$value": "{border.width.default}",
+      "$deprecated": "Use border.width.default."
+    },
+    "border.focus": {
+      "$value": "{border.width.focus}",
+      "$deprecated": "Use border.width.focus."
+    },
+    "elevation.overlay": {
+      "$value": "{elevation.float}",
+      "$deprecated": "Use elevation.float."
+    },
+    "elevation.modal": {
+      "$value": "{elevation.float}",
+      "$deprecated": "Use elevation.float. Dialogs use the float shadow."
+    },
+    "size.reading-width": {
+      "$value": "{size.measure.text}",
+      "$deprecated": "Use size.measure.text."
+    },
+    "size.layout.topbar": {
+      "$value": "{size.bar.top}",
+      "$deprecated": "Use size.bar.top."
+    },
+    "button.primary.bg-disabled": {
+      "$value": "{button.disabled.bg}",
+      "$deprecated": "Use button.disabled.bg."
+    },
+    "button.padding-x": {
+      "$value": "{button.padding-x.md}",
+      "$deprecated": "Use button.padding-x.md."
+    },
+    "button.padding-x-sm": {
+      "$value": "{button.padding-x.sm}",
+      "$deprecated": "Use button.padding-x.sm."
+    },
+    "button.padding-x-lg": {
+      "$value": "{button.padding-x.lg}",
+      "$deprecated": "Use button.padding-x.lg."
+    }
+  }
+}

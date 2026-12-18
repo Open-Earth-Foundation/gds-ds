@@ -1,24 +1,34 @@
 // @open-earth-foundation/gds-charts. The Highcharts theme is generated in @open-earth-foundation/gds-tokens; this package adds the
 // conventions every chart in the service follows (principle 6: absence of data is visible).
-import { highchartsTheme, highchartsLight } from '@open-earth-foundation/gds-tokens/highcharts';
+import { highchartsTheme, highcharts } from '@open-earth-foundation/gds-tokens/highcharts';
+import type { HighchartsTool } from '@open-earth-foundation/gds-tokens/highcharts';
 
 export { highchartsTheme };
-export type GdsHighchartsTheme = typeof highchartsLight;
+export type GdsHighchartsTheme = typeof highcharts;
+/** The tool a chart sits in. It sets one thing: the accent colour. */
+export type ChartTool = HighchartsTool;
 
-export type ChartMode = 'light' | 'dark';
-
-/** Series colour n (1-based) from the categorical ramp, wrapping after eight. */
-export function seriesColor(n: number, mode: ChartMode = 'light'): string {
-  const colors = highchartsTheme(mode).colors;
+/** Series colour n (1-based) from the categorical ramp, wrapping after eight. The same for every tool. */
+export function seriesColor(n: number): string {
+  const colors = highcharts.colors;
   return colors[(n - 1) % colors.length] as string;
 }
 
+/** The tool's colour in a chart: the focus mark, the line, the current bar. */
+export function accentColor(tool?: ChartTool): string {
+  return highchartsTheme(tool).gds.accent;
+}
+
+/** Fill and label colour of a GPC sector. */
+export function sectorColor(sector: keyof GdsHighchartsTheme['gds']['sectors']) {
+  return highcharts.gds.sectors[sector];
+}
+
 /** Style for a value that is estimated rather than reported: same hue, hatched, labelled. */
-export function estimatedSeriesOptions(mode: ChartMode = 'light') {
-  const t = highchartsTheme(mode);
+export function estimatedSeriesOptions() {
   return {
     dashStyle: 'ShortDash' as const,
-    color: t.gds.estimated,
+    color: highcharts.gds.estimated,
     marker: { symbol: 'diamond' as const },
     // A reader must be able to tell the series is estimated without colour (principle 5).
     name: (name: string) => `${name} (estimated)`,
@@ -26,14 +36,13 @@ export function estimatedSeriesOptions(mode: ChartMode = 'light') {
 }
 
 /** A reference line (a target, a baseline year) in the reference colour. */
-export function referenceLine(value: number, label: string, mode: ChartMode = 'light') {
-  const t = highchartsTheme(mode);
+export function referenceLine(value: number, label: string) {
   return {
     value,
-    color: t.gds.reference,
+    color: highcharts.gds.reference,
     width: 1,
     dashStyle: 'Dash' as const,
     zIndex: 3,
-    label: { text: label, style: { color: t.chart.style.color } },
+    label: { text: label, style: { color: highcharts.chart.style.color } },
   };
 }

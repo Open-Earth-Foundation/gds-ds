@@ -1,412 +1,1772 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
-  "$description": "GDS tier 1: raw values. Colours and typeface are the GCoM Digital Service brand (guideline by Parallel, 2026/7); scales for space, size, radius, elevation and motion are GDS's own, which the brand does not state.",
+  "$description": "GDS tier 1: raw values. Mirrors the Primitives collection of the 1508 Figma file (Digital Service Prototype), plus the scales Figma has no variables for, each marked $extensions.gds.figma = false.",
   "color": {
-    "$type": "color",
-    "$description": "GCoM Digital Service brand colours, exactly as in the guideline (Parallel, 2026/7, pp. 2-4): ten hues of 11 steps, 1 lightest to 11 darkest, and the neutral family under the brand's own names. No modes: light and dark roles pick different steps of the same ramps.",
-    "white": { "$description": "Surface colour.", "1": { "$value": "#ffffff" } },
+    "$description": "The Digital Service palette, exactly as the Figma file's Primitives collection (1508, Identity V3): a neutral scale 0 (white) to 11 (black), ten hues of 11 steps (1 lightest, 11 darkest) and the alpha steps the design uses, named base-step.percent.",
     "neutral": {
-      "$description": "Neutral 1 is the page background of the brand; Neutral 2 the next step down.",
-      "1": { "$value": "#f7f5f2" },
-      "2": { "$value": "#dcdad7" }
-    },
-    "grey": {
-      "$description": "Neutral scale between Neutral 2 and Black 1, lightest first.",
-      "1": { "$value": "#c0bfbc" },
-      "2": { "$value": "#a5a3a1" },
-      "3": { "$value": "#898886" },
-      "4": { "$value": "#6e6d6c" },
-      "5": { "$value": "#525251" },
-      "6": { "$value": "#373636" }
-    },
-    "black": {
-      "$description": "Black 1 is the soft black; Black 2 is pure black.",
-      "1": { "$value": "#1b1b1b" },
-      "2": { "$value": "#000000" }
+      "0": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "White 1 · surface #ffffff · Identity V3 guidelines · Neutral scale (0 = white → 11 = black)"
+      },
+      "1": {
+        "$type": "color",
+        "$value": "#f7f5f2",
+        "$description": "Neutral 1 · background #f7f5f2 · Identity V3 guidelines · Neutral scale (0 = white → 11 = black)"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#dcdad7",
+        "$description": "Neutral 2 #dcdad7 · Identity V3 guidelines · Neutral scale (0 = white → 11 = black)"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#c0bfbc",
+        "$description": "Grey 1 #c0bfbc · Identity V3 guidelines · Neutral scale (0 = white → 11 = black)"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#a5a3a1",
+        "$description": "Grey 2 #a5a3a1 · Identity V3 guidelines · Neutral scale (0 = white → 11 = black)"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#898886",
+        "$description": "Grey 3 #898886 · Identity V3 guidelines · Neutral scale (0 = white → 11 = black)"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#6e6d6c",
+        "$description": "Grey 4 #6e6d6c · Identity V3 guidelines · Neutral scale (0 = white → 11 = black)"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#525251",
+        "$description": "Grey 5 #525251 · Identity V3 guidelines · Neutral scale (0 = white → 11 = black)"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#373636",
+        "$description": "Grey 6 #373636 · Identity V3 guidelines · Neutral scale (0 = white → 11 = black)"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#292828",
+        "$description": "Grey 7 · Digital Service extension between Grey 6 and Black 1 #292828 · Identity V3 guidelines · Neutral scale (0 = white → 11 = black)"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#1b1b1b",
+        "$description": "Black 1 · text #1b1b1b · Identity V3 guidelines · Neutral scale (0 = white → 11 = black)"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "Black 2 · brand hue #000000 · Identity V3 guidelines · Neutral scale (0 = white → 11 = black)"
+      }
     },
     "navy": {
-      "$description": "Core brand colour. Brand hue at step 7.",
-      "1": { "$value": "#eeeff3" },
-      "2": { "$value": "#dce0e8" },
-      "3": { "$value": "#b9c1d0" },
-      "4": { "$value": "#96a2b9" },
-      "5": { "$value": "#627396" },
-      "6": { "$value": "#2d4573" },
-      "7": { "$value": "#1c3567", "$description": "Brand hue" },
-      "8": { "$value": "#16294f" },
-      "9": { "$value": "#0f1d37" },
-      "10": { "$value": "#0b1428" },
-      "11": { "$value": "#040810" }
+      "1": {
+        "$type": "color",
+        "$value": "#eeeff3",
+        "$description": "Navy 1 #eeeff3 · Identity V3 guidelines · Core brand colour"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#dce0e8",
+        "$description": "Navy 2 #dce0e8 · Identity V3 guidelines · Core brand colour"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#b9c1d0",
+        "$description": "Navy 3 #b9c1d0 · Identity V3 guidelines · Core brand colour"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#96a2b9",
+        "$description": "Navy 4 #96a2b9 · Identity V3 guidelines · Core brand colour"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#627396",
+        "$description": "Navy 5 #627396 · Identity V3 guidelines · Core brand colour"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#2d4573",
+        "$description": "Navy 6 #2d4573 · Identity V3 guidelines · Core brand colour"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#1c3567",
+        "$description": "Navy 7 #1c3567 · Identity V3 guidelines · Core brand colour · brand hue"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#16294f",
+        "$description": "Navy 8 #16294f · Identity V3 guidelines · Core brand colour"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#0f1d37",
+        "$description": "Navy 9 #0f1d37 · Identity V3 guidelines · Core brand colour"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#0b1428",
+        "$description": "Navy 10 #0b1428 · Identity V3 guidelines · Core brand colour"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#040810",
+        "$description": "Navy 11 #040810 · Identity V3 guidelines · Core brand colour"
+      }
     },
     "blue": {
-      "$description": "Core brand colour. Brand hue at step 7.",
-      "1": { "$value": "#ebf6fa" },
-      "2": { "$value": "#d8edf5" },
-      "3": { "$value": "#b1dceb" },
-      "4": { "$value": "#76c1dc" },
-      "5": { "$value": "#4eafd2" },
-      "6": { "$value": "#1495c3" },
-      "7": { "$value": "#008cbe", "$description": "Brand hue" },
-      "8": { "$value": "#0076a1" },
-      "9": { "$value": "#006184" },
-      "10": { "$value": "#004b66" },
-      "11": { "$value": "#003649" }
+      "1": {
+        "$type": "color",
+        "$value": "#ebf6fa",
+        "$description": "Blue 1 #ebf6fa · Identity V3 guidelines · Core brand colour"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#d8edf5",
+        "$description": "Blue 2 #d8edf5 · Identity V3 guidelines · Core brand colour"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#b1dceb",
+        "$description": "Blue 3 #b1dceb · Identity V3 guidelines · Core brand colour"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#76c1dc",
+        "$description": "Blue 4 #76c1dc · Identity V3 guidelines · Core brand colour"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#4eafd2",
+        "$description": "Blue 5 #4eafd2 · Identity V3 guidelines · Core brand colour"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#1495c3",
+        "$description": "Blue 6 #1495c3 · Identity V3 guidelines · Core brand colour"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#008cbe",
+        "$description": "Blue 7 #008cbe · Identity V3 guidelines · Core brand colour · brand hue"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#0076a1",
+        "$description": "Blue 8 #0076a1 · Identity V3 guidelines · Core brand colour"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#006184",
+        "$description": "Blue 9 #006184 · Identity V3 guidelines · Core brand colour"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#004b66",
+        "$description": "Blue 10 #004b66 · Identity V3 guidelines · Core brand colour"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#003649",
+        "$description": "Blue 11 #003649 · Identity V3 guidelines · Core brand colour"
+      }
     },
     "green": {
-      "$description": "Core brand colour. Brand hue at step 6.",
-      "1": { "$value": "#ecf6f0" },
-      "2": { "$value": "#d8ede2" },
-      "3": { "$value": "#b1dac5" },
-      "4": { "$value": "#77bf99" },
-      "5": { "$value": "#2a9a5f" },
-      "6": { "$value": "#038842", "$description": "Brand hue" },
-      "7": { "$value": "#037338" },
-      "8": { "$value": "#024924" },
-      "9": { "$value": "#013419" },
-      "10": { "$value": "#011f0f" },
-      "11": { "$value": "#00150a" }
+      "1": {
+        "$type": "color",
+        "$value": "#ecf6f0",
+        "$description": "Green 1 #ecf6f0 · Identity V3 guidelines · Core brand colour"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#d8ede2",
+        "$description": "Green 2 #d8ede2 · Identity V3 guidelines · Core brand colour"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#b1dac5",
+        "$description": "Green 3 #b1dac5 · Identity V3 guidelines · Core brand colour"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#77bf99",
+        "$description": "Green 4 #77bf99 · Identity V3 guidelines · Core brand colour"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#2a9a5f",
+        "$description": "Green 5 #2a9a5f · Identity V3 guidelines · Core brand colour"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#038842",
+        "$description": "Green 6 #038842 · Identity V3 guidelines · Core brand colour · brand hue"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#037338",
+        "$description": "Green 7 #037338 · Identity V3 guidelines · Core brand colour"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#024924",
+        "$description": "Green 8 #024924 · Identity V3 guidelines · Core brand colour"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#013419",
+        "$description": "Green 9 #013419 · Identity V3 guidelines · Core brand colour"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#011f0f",
+        "$description": "Green 10 #011f0f · Identity V3 guidelines · Core brand colour"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#00150a",
+        "$description": "Green 11 #00150a · Identity V3 guidelines · Core brand colour"
+      }
     },
     "lime": {
-      "$description": "Core brand colour. Brand hue at step 6.",
-      "1": { "$value": "#ebf2db" },
-      "2": { "$value": "#c4d892" },
-      "3": { "$value": "#b0ca6d" },
-      "4": { "$value": "#9cbd49" },
-      "5": { "$value": "#89b024" },
-      "6": { "$value": "#75a300", "$description": "Brand hue" },
-      "7": { "$value": "#648c00" },
-      "8": { "$value": "#547400" },
-      "9": { "$value": "#435d00" },
-      "10": { "$value": "#324600" },
-      "11": { "$value": "#212f00" }
+      "1": {
+        "$type": "color",
+        "$value": "#ebf2db",
+        "$description": "Lime 1 #ebf2db · Identity V3 guidelines · Core brand colour"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#c4d892",
+        "$description": "Lime 2 #c4d892 · Identity V3 guidelines · Core brand colour"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#b0ca6d",
+        "$description": "Lime 3 #b0ca6d · Identity V3 guidelines · Core brand colour"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#9cbd49",
+        "$description": "Lime 4 #9cbd49 · Identity V3 guidelines · Core brand colour"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#89b024",
+        "$description": "Lime 5 #89b024 · Identity V3 guidelines · Core brand colour"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#75a300",
+        "$description": "Lime 6 #75a300 · Identity V3 guidelines · Core brand colour · brand hue"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#648c00",
+        "$description": "Lime 7 #648c00 · Identity V3 guidelines · Core brand colour"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#547400",
+        "$description": "Lime 8 #547400 · Identity V3 guidelines · Core brand colour"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#435d00",
+        "$description": "Lime 9 #435d00 · Identity V3 guidelines · Core brand colour"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#324600",
+        "$description": "Lime 10 #324600 · Identity V3 guidelines · Core brand colour"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#212f00",
+        "$description": "Lime 11 #212f00 · Identity V3 guidelines · Core brand colour"
+      }
     },
     "yellow": {
-      "$description": "Action and status colour. Brand hue at step 6.",
-      "1": { "$value": "#fffcec" },
-      "2": { "$value": "#fef5c6" },
-      "3": { "$value": "#fdeea0" },
-      "4": { "$value": "#fce153" },
-      "5": { "$value": "#fbda2d" },
-      "6": { "$value": "#fad307", "$description": "Brand hue" },
-      "7": { "$value": "#e7c306" },
-      "8": { "$value": "#c0a205" },
-      "9": { "$value": "#9a8204" },
-      "10": { "$value": "#736103" },
-      "11": { "$value": "#4d4102" }
+      "1": {
+        "$type": "color",
+        "$value": "#fffcec",
+        "$description": "Yellow 1 #fffcec · Identity V3 guidelines · Action and status colour"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#fef5c6",
+        "$description": "Yellow 2 #fef5c6 · Identity V3 guidelines · Action and status colour"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#fdeea0",
+        "$description": "Yellow 3 #fdeea0 · Identity V3 guidelines · Action and status colour"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#fce153",
+        "$description": "Yellow 4 #fce153 · Identity V3 guidelines · Action and status colour"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#fbda2d",
+        "$description": "Yellow 5 #fbda2d · Identity V3 guidelines · Action and status colour"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#fad307",
+        "$description": "Yellow 6 #fad307 · Identity V3 guidelines · Action and status colour · brand hue"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#e7c306",
+        "$description": "Yellow 7 #e7c306 · Identity V3 guidelines · Action and status colour"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#c0a205",
+        "$description": "Yellow 8 #c0a205 · Identity V3 guidelines · Action and status colour"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#9a8204",
+        "$description": "Yellow 9 #9a8204 · Identity V3 guidelines · Action and status colour"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#736103",
+        "$description": "Yellow 10 #736103 · Identity V3 guidelines · Action and status colour"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#4d4102",
+        "$description": "Yellow 11 #4d4102 · Identity V3 guidelines · Action and status colour"
+      },
+      "bright-sun": {
+        "$type": "color",
+        "$value": "#ffe50e",
+        "$description": "Bright Sun #ffe50e · Digital Service extension, not in the guidelines (sits between Yellow 5 and 6) · highlight action"
+      }
     },
     "red": {
-      "$description": "Action and status colour. Brand hue at step 7.",
-      "1": { "$value": "#fceeee" },
-      "2": { "$value": "#f6cdcc" },
-      "3": { "$value": "#f0aca9" },
-      "4": { "$value": "#ea8b87" },
-      "5": { "$value": "#e46a65" },
-      "6": { "$value": "#de4942" },
-      "7": { "$value": "#d82820", "$description": "Brand hue" },
-      "8": { "$value": "#b7221b" },
-      "9": { "$value": "#961c16" },
-      "10": { "$value": "#741611" },
-      "11": { "$value": "#530f0c" }
+      "1": {
+        "$type": "color",
+        "$value": "#fceeee",
+        "$description": "Red 1 #fceeee · Identity V3 guidelines · Action and status colour"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#f6cdcc",
+        "$description": "Red 2 #f6cdcc · Identity V3 guidelines · Action and status colour"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#f0aca9",
+        "$description": "Red 3 #f0aca9 · Identity V3 guidelines · Action and status colour"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#ea8b87",
+        "$description": "Red 4 #ea8b87 · Identity V3 guidelines · Action and status colour"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#e46a65",
+        "$description": "Red 5 #e46a65 · Identity V3 guidelines · Action and status colour"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#de4942",
+        "$description": "Red 6 #de4942 · Identity V3 guidelines · Action and status colour"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#d82820",
+        "$description": "Red 7 #d82820 · Identity V3 guidelines · Action and status colour · brand hue"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#b7221b",
+        "$description": "Red 8 #b7221b · Identity V3 guidelines · Action and status colour"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#961c16",
+        "$description": "Red 9 #961c16 · Identity V3 guidelines · Action and status colour"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#741611",
+        "$description": "Red 10 #741611 · Identity V3 guidelines · Action and status colour"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#530f0c",
+        "$description": "Red 11 #530f0c · Identity V3 guidelines · Action and status colour"
+      }
     },
     "purple": {
-      "$description": "Secondary colour, charts first. Brand hue at step 6.",
-      "1": { "$value": "#f0e5fa" },
-      "2": { "$value": "#e1ccf5" },
-      "3": { "$value": "#d2b2f0" },
-      "4": { "$value": "#c398ec" },
-      "5": { "$value": "#a565e2" },
-      "6": { "$value": "#964bdd", "$description": "Brand hue" },
-      "7": { "$value": "#8140bd" },
-      "8": { "$value": "#6b369e" },
-      "9": { "$value": "#562b7e" },
-      "10": { "$value": "#40205f" },
-      "11": { "$value": "#2b153f" }
+      "1": {
+        "$type": "color",
+        "$value": "#f0e5fa",
+        "$description": "Purple 1 #f0e5fa · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#e1ccf5",
+        "$description": "Purple 2 #e1ccf5 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#d2b2f0",
+        "$description": "Purple 3 #d2b2f0 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#c398ec",
+        "$description": "Purple 4 #c398ec · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#a565e2",
+        "$description": "Purple 5 #a565e2 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#964bdd",
+        "$description": "Purple 6 #964bdd · Identity V3 guidelines · Secondary colour, charts · brand hue"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#8140bd",
+        "$description": "Purple 7 #8140bd · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#6b369e",
+        "$description": "Purple 8 #6b369e · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#562b7e",
+        "$description": "Purple 9 #562b7e · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#40205f",
+        "$description": "Purple 10 #40205f · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#2b153f",
+        "$description": "Purple 11 #2b153f · Identity V3 guidelines · Secondary colour, charts"
+      }
     },
     "orange": {
-      "$description": "Secondary colour for charts. Brand hue at step 7.",
-      "1": { "$value": "#fff5eb" },
-      "2": { "$value": "#ffe0c4" },
-      "3": { "$value": "#fecc9d" },
-      "4": { "$value": "#feb776" },
-      "5": { "$value": "#fea34e" },
-      "6": { "$value": "#fd8e27" },
-      "7": { "$value": "#fd7a00", "$description": "Brand hue" },
-      "8": { "$value": "#ea7100" },
-      "9": { "$value": "#d66700" },
-      "10": { "$value": "#9c4b00" },
-      "11": { "$value": "#753800" }
+      "1": {
+        "$type": "color",
+        "$value": "#fff5eb",
+        "$description": "Orange 1 #fff5eb · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#ffe0c4",
+        "$description": "Orange 2 #ffe0c4 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#fecc9d",
+        "$description": "Orange 3 #fecc9d · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#feb776",
+        "$description": "Orange 4 #feb776 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#fea34e",
+        "$description": "Orange 5 #fea34e · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#fd8e27",
+        "$description": "Orange 6 #fd8e27 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#fd7a00",
+        "$description": "Orange 7 #fd7a00 · Identity V3 guidelines · Secondary colour, charts · brand hue"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#ea7100",
+        "$description": "Orange 8 #ea7100 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#d66700",
+        "$description": "Orange 9 #d66700 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#9c4b00",
+        "$description": "Orange 10 #9c4b00 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#753800",
+        "$description": "Orange 11 #753800 · Identity V3 guidelines · Secondary colour, charts"
+      }
     },
     "pink": {
-      "$description": "Secondary colour for charts. Brand hue at step 7.",
-      "1": { "$value": "#fbdbeb" },
-      "2": { "$value": "#f8b6d7" },
-      "3": { "$value": "#f492c3" },
-      "4": { "$value": "#f16daf" },
-      "5": { "$value": "#ed499b" },
-      "6": { "$value": "#ea2487" },
-      "7": { "$value": "#e60073", "$description": "Brand hue" },
-      "8": { "$value": "#c50063" },
-      "9": { "$value": "#a40052" },
-      "10": { "$value": "#630031" },
-      "11": { "$value": "#420021" }
+      "1": {
+        "$type": "color",
+        "$value": "#fbdbeb",
+        "$description": "Pink 1 #fbdbeb · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#f8b6d7",
+        "$description": "Pink 2 #f8b6d7 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#f492c3",
+        "$description": "Pink 3 #f492c3 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#f16daf",
+        "$description": "Pink 4 #f16daf · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#ed499b",
+        "$description": "Pink 5 #ed499b · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#ea2487",
+        "$description": "Pink 6 #ea2487 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#e60073",
+        "$description": "Pink 7 #e60073 · Identity V3 guidelines · Secondary colour, charts · brand hue"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#c50063",
+        "$description": "Pink 8 #c50063 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#a40052",
+        "$description": "Pink 9 #a40052 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#630031",
+        "$description": "Pink 10 #630031 · Identity V3 guidelines · Secondary colour, charts"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#420021",
+        "$description": "Pink 11 #420021 · Identity V3 guidelines · Secondary colour, charts"
+      }
     },
-    "ultramarine": {
-      "$description": "Secondary colour for charts. Brand hue at step 7.",
-      "1": { "$value": "#e3e5ff" },
-      "2": { "$value": "#c7cafe" },
-      "3": { "$value": "#abb0fe" },
-      "4": { "$value": "#8e96fe" },
-      "5": { "$value": "#727cfe" },
-      "6": { "$value": "#5661fd" },
-      "7": { "$value": "#3a47fd", "$description": "Brand hue" },
-      "8": { "$value": "#323dd9" },
-      "9": { "$value": "#212991" },
-      "10": { "$value": "#191e6c" },
-      "11": { "$value": "#111448" }
+    "azure": {
+      "1": {
+        "$type": "color",
+        "$value": "#ebf4ff",
+        "$description": "Azure 1 #ebf4ff · tint of Azure 7 (92% white)"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#c4ddff",
+        "$description": "Azure 2 #c4ddff · tint of Azure 7 (77% white)"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#9dc7ff",
+        "$description": "Azure 3 #9dc7ff · tint of Azure 7 (62% white)"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#76b0ff",
+        "$description": "Azure 4 #76b0ff · tint of Azure 7 (46% white)"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#4e9aff",
+        "$description": "Azure 5 #4e9aff · tint of Azure 7 (31% white)"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#2783ff",
+        "$description": "Azure 6 #2783ff · tint of Azure 7 (15% white)"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#006dff",
+        "$description": "Azure 7 · base #006dff · Digital Service brand accent (ground, focus). Ladder follows the Identity V3 rule: 1–6 tints, 8–11 shades."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#005cd8",
+        "$description": "Azure 8 #005cd8 · shade of Azure 7 (15% black)"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#004bb1",
+        "$description": "Azure 9 #004bb1 · shade of Azure 7 (31% black)"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#003b89",
+        "$description": "Azure 10 #003b89 · shade of Azure 7 (46% black)"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#002a62",
+        "$description": "Azure 11 #002a62 · shade of Azure 7 (62% black)"
+      }
     },
     "alpha": {
-      "$description": "Colours with transparency. Black and white are scrims. The hue entries are the brand's glow colour: a ramp step at 40% (opacity.glow), named hue-step.",
-      "black": { "40": { "$value": "#00000066" }, "60": { "$value": "#00000099" } },
-      "white": { "40": { "$value": "#ffffff66" } },
-      "navy-6": { "40": { "$value": "#2d457366" } },
-      "navy-7": { "40": { "$value": "#1c356766" } },
-      "blue-6": { "40": { "$value": "#1495c366" } },
-      "blue-7": { "40": { "$value": "#008cbe66" } },
-      "green-6": { "40": { "$value": "#03884266" } },
-      "lime-6": { "40": { "$value": "#75a30066" } },
-      "yellow-6": { "40": { "$value": "#fad30766" } },
-      "purple-6": { "40": { "$value": "#964bdd66" } },
-      "orange-7": { "40": { "$value": "#fd7a0066" } },
-      "pink-7": { "40": { "$value": "#e6007366" } },
-      "ultramarine-7": { "40": { "$value": "#3a47fd66" } }
+      "neutral-0": {
+        "0": {
+          "$type": "color",
+          "$value": "#ffffff00",
+          "$description": "Neutral 0 (white) at 0% · fully transparent, for outlined controls"
+        },
+        "18": {
+          "$type": "color",
+          "$value": "#ffffff33",
+          "$description": "Neutral 0 (white) at 18% · selected item on a tool ground"
+        },
+        "40": {
+          "$type": "color",
+          "$value": "#ffffff66",
+          "$description": "Neutral 0 (white) at 40% · lines on a tool ground"
+        }
+      },
+      "neutral-1": {
+        "8": {
+          "$type": "color",
+          "$value": "#f7f5f214"
+        },
+        "16": {
+          "$type": "color",
+          "$value": "#f7f5f229",
+          "$description": "Neutral 1 at 16% · lines on dark panels"
+        }
+      },
+      "neutral-10": {
+        "30": {
+          "$type": "color",
+          "$value": "#1b1b1b4d",
+          "$description": "Neutral 10 (Black 1) at 30% · scrim behind dialogs and overlays"
+        }
+      }
     }
   },
   "font": {
+    "$description": "Families and weights are Figma variables. Sizes, line heights and letter spacing are gds-only scales holding the values of the 18 Figma text styles, which are not bound to variables.",
     "family": {
-      "$type": "fontFamily",
       "display": {
-        "$value": ["Instrument Sans", "ui-sans-serif", "system-ui", "sans-serif"],
-        "$description": "Brand face. Medium and SemiBold for titles and labels read at a glance."
+        "$type": "fontFamily",
+        "$value": ["Instrument Serif", "ui-serif", "Georgia", "serif"],
+        "$description": "Display: page and section titles, key figures"
       },
       "text": {
+        "$type": "fontFamily",
         "$value": ["Instrument Sans", "ui-sans-serif", "system-ui", "sans-serif"],
-        "$description": "Brand face. Regular and Medium for bodies, legends and descriptions."
+        "$description": "Text: body, labels, buttons"
       },
-      "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"] }
+      "mono": {
+        "$type": "fontFamily",
+        "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        "$description": "Mono: eyebrows, meta lines, codes"
+      }
     },
     "weight": {
-      "$type": "fontWeight",
-      "regular": { "$value": 400 },
-      "medium": { "$value": 500 },
-      "semibold": { "$value": 600 },
-      "bold": { "$value": 700 }
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$description": "Regular"
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500,
+        "$description": "Medium"
+      }
     },
     "size": {
-      "$type": "dimension",
-      "$description": "16px base, ratio 1.2. Step 200 is body.",
-      "50": { "$value": { "value": 0.75, "unit": "rem" } },
-      "100": { "$value": { "value": 0.875, "unit": "rem" } },
-      "200": { "$value": { "value": 1, "unit": "rem" } },
-      "300": { "$value": { "value": 1.2, "unit": "rem" } },
-      "400": { "$value": { "value": 1.44, "unit": "rem" } },
-      "500": { "$value": { "value": 1.728, "unit": "rem" } },
-      "600": { "$value": { "value": 2.074, "unit": "rem" } },
-      "700": { "$value": { "value": 2.488, "unit": "rem" } },
-      "800": { "$value": { "value": 2.986, "unit": "rem" } }
+      "px": {
+        "10": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.625,
+            "unit": "rem"
+          },
+          "$description": "10px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "12": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.75,
+            "unit": "rem"
+          },
+          "$description": "12px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "14": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.875,
+            "unit": "rem"
+          },
+          "$description": "14px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "15": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.9375,
+            "unit": "rem"
+          },
+          "$description": "15px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "16": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1,
+            "unit": "rem"
+          },
+          "$description": "16px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "18": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.125,
+            "unit": "rem"
+          },
+          "$description": "18px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "24": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.5,
+            "unit": "rem"
+          },
+          "$description": "24px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "32": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2,
+            "unit": "rem"
+          },
+          "$description": "32px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "40": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2.5,
+            "unit": "rem"
+          },
+          "$description": "40px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "52": {
+          "$type": "dimension",
+          "$value": {
+            "value": 3.25,
+            "unit": "rem"
+          },
+          "$description": "52px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "72": {
+          "$type": "dimension",
+          "$value": {
+            "value": 4.5,
+            "unit": "rem"
+          },
+          "$description": "72px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "104": {
+          "$type": "dimension",
+          "$value": {
+            "value": 6.5,
+            "unit": "rem"
+          },
+          "$description": "104px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "128": {
+          "$type": "dimension",
+          "$value": {
+            "value": 8,
+            "unit": "rem"
+          },
+          "$description": "128px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "200": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12.5,
+            "unit": "rem"
+          },
+          "$description": "200px at a 16px root",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
+      }
     },
     "line-height": {
-      "$type": "number",
-      "tight": { "$value": 1.1 },
-      "snug": { "$value": 1.25 },
-      "normal": { "$value": 1.5 },
-      "relaxed": { "$value": 1.6 }
+      "90": {
+        "$type": "number",
+        "$value": 0.9,
+        "$description": "90% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "96": {
+        "$type": "number",
+        "$value": 0.96,
+        "$description": "96% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "100": {
+        "$type": "number",
+        "$value": 1.0,
+        "$description": "100% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "105": {
+        "$type": "number",
+        "$value": 1.05,
+        "$description": "105% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "130": {
+        "$type": "number",
+        "$value": 1.3,
+        "$description": "130% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "140": {
+        "$type": "number",
+        "$value": 1.4,
+        "$description": "140% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "145": {
+        "$type": "number",
+        "$value": 1.45,
+        "$description": "145% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "150": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "150% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
     },
     "letter-spacing": {
-      "$type": "number",
-      "$description": "A multiple of the font size, written out as em. The guideline gives -1 for display and -0.5 for text without a unit; read as percent of the size, to be confirmed by Parallel.",
-      "tight": { "$value": -0.01, "$description": "Display" },
-      "snug": { "$value": -0.005, "$description": "Text" },
-      "normal": { "$value": 0 },
-      "wide": { "$value": 0.05, "$description": "Uppercase overlines" }
+      "minus-3": {
+        "$type": "number",
+        "$value": -0.03,
+        "$description": "-3% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "minus-2": {
+        "$type": "number",
+        "$value": -0.02,
+        "$description": "-2% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "minus-1": {
+        "$type": "number",
+        "$value": -0.01,
+        "$description": "-1% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "0": {
+        "$type": "number",
+        "$value": 0,
+        "$description": "0% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "3": {
+        "$type": "number",
+        "$value": 0.03,
+        "$description": "3% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "6": {
+        "$type": "number",
+        "$value": 0.06,
+        "$description": "6% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "15": {
+        "$type": "number",
+        "$value": 0.15,
+        "$description": "15% of the font size",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
     }
   },
   "space": {
-    "$type": "dimension",
-    "$description": "4px base. Step n = n × 0.25rem.",
-    "0": { "$value": { "value": 0, "unit": "rem" } },
-    "1": { "$value": { "value": 0.25, "unit": "rem" } },
-    "2": { "$value": { "value": 0.5, "unit": "rem" } },
-    "3": { "$value": { "value": 0.75, "unit": "rem" } },
-    "4": { "$value": { "value": 1, "unit": "rem" } },
-    "5": { "$value": { "value": 1.25, "unit": "rem" } },
-    "6": { "$value": { "value": 1.5, "unit": "rem" } },
-    "8": { "$value": { "value": 2, "unit": "rem" } },
-    "10": { "$value": { "value": 2.5, "unit": "rem" } },
-    "12": { "$value": { "value": 3, "unit": "rem" } },
-    "16": { "$value": { "value": 4, "unit": "rem" } },
-    "20": { "$value": { "value": 5, "unit": "rem" } },
-    "24": { "$value": { "value": 6, "unit": "rem" } }
+    "$description": "4px scale in rem (16px root); the step is the multiple of 4px.",
+    "0": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "rem"
+      },
+      "$description": "0px · 4px scale, step 0"
+    },
+    "0-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.125,
+        "unit": "rem"
+      },
+      "$description": "2px · half step of the 4px scale, hairline gaps"
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      },
+      "$description": "4px · 4px scale, step 1"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$description": "8px · 4px scale, step 2"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$description": "12px · 4px scale, step 3"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "16px · 4px scale, step 4"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$description": "24px · 4px scale, step 6"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      },
+      "$description": "32px · 4px scale, step 8"
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      },
+      "$description": "40px · 4px scale, step 10"
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      },
+      "$description": "48px · 4px scale, step 12"
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3.5,
+        "unit": "rem"
+      },
+      "$description": "56px · 4px scale, step 14"
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 5,
+        "unit": "rem"
+      },
+      "$description": "80px · 4px scale, step 20"
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "rem"
+      },
+      "$description": "96px · 4px scale, step 24"
+    }
   },
   "size": {
-    "$type": "dimension",
-    "$description": "Fixed sizes. px steps do not scale with user font size; rem steps do. Roles (control, icon, layout) live in semantic/base.",
+    "$description": "Fixed sizes in px, named by their value.",
     "px": {
-      "16": { "$value": { "value": 16, "unit": "px" } },
-      "20": { "$value": { "value": 20, "unit": "px" } },
-      "24": { "$value": { "value": 24, "unit": "px" } },
-      "32": { "$value": { "value": 32, "unit": "px" } },
-      "40": { "$value": { "value": 40, "unit": "px" } },
-      "44": { "$value": { "value": 44, "unit": "px" } },
-      "48": { "$value": { "value": 48, "unit": "px" } },
-      "56": { "$value": { "value": 56, "unit": "px" } },
-      "264": { "$value": { "value": 264, "unit": "px" } },
-      "1440": { "$value": { "value": 1440, "unit": "px" } }
-    },
-    "rem": { "42": { "$value": { "value": 42, "unit": "rem" } } }
+      "14": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        },
+        "$description": "14px · fixed size"
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "16px · fixed size"
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "20px · fixed size"
+      },
+      "28": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "36": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$description": "36px · fixed size"
+      },
+      "40": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "44": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$description": "44px · fixed size"
+      },
+      "56": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "56px · fixed size"
+      },
+      "78": {
+        "$type": "dimension",
+        "$value": {
+          "value": 78,
+          "unit": "px"
+        }
+      },
+      "84": {
+        "$type": "dimension",
+        "$value": {
+          "value": 84,
+          "unit": "px"
+        }
+      },
+      "312": {
+        "$type": "dimension",
+        "$value": {
+          "value": 312,
+          "unit": "px"
+        }
+      },
+      "320": {
+        "$type": "dimension",
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        }
+      },
+      "400": {
+        "$type": "dimension",
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        }
+      },
+      "520": {
+        "$type": "dimension",
+        "$value": {
+          "value": 520,
+          "unit": "px"
+        }
+      },
+      "800": {
+        "$type": "dimension",
+        "$value": {
+          "value": 800,
+          "unit": "px"
+        }
+      },
+      "1040": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1040,
+          "unit": "px"
+        }
+      },
+      "264": {
+        "$type": "dimension",
+        "$value": {
+          "value": 264,
+          "unit": "px"
+        },
+        "$description": "264px · sidebar width",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "1440": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1440,
+          "unit": "px"
+        },
+        "$description": "1440px · widest content",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
   },
   "radius": {
-    "$type": "dimension",
-    "0": { "$value": { "value": 0, "unit": "px" } },
-    "1": { "$value": { "value": 2, "unit": "px" } },
-    "2": {
-      "$value": { "value": 6, "unit": "px" },
-      "$description": "The corner of every button, tab, badge, field and card. The guideline says 5px (p. 10); GDS uses 6px."
+    "$description": "Corner radii in px.",
+    "0": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "0px · square"
     },
-    "3": { "$value": { "value": 8, "unit": "px" } },
-    "4": { "$value": { "value": 12, "unit": "px" } },
-    "full": { "$value": { "value": 9999, "unit": "px" } }
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "2px · chips, thin bars"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "4px · small elements"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "8px · inputs, menu items"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "14px · cards"
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "16px · tabs"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "32px · panes, black total card"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "9999px · pills, buttons, focus ring"
+    }
   },
   "border": {
+    "$description": "Line widths in px.",
     "width": {
-      "$type": "dimension",
-      "1": { "$value": { "value": 1, "unit": "px" } },
-      "2": { "$value": { "value": 2, "unit": "px" } }
+      "1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$description": "1px · default lines"
+      },
+      "1-2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.2,
+          "unit": "px"
+        },
+        "$description": "1.2px · tool icon on light"
+      },
+      "1-5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.5,
+          "unit": "px"
+        },
+        "$description": "1.5px · tool icon on tool ground and dark"
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "2px · focus ring, strong lines"
+      },
+      "2-5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.5,
+          "unit": "px"
+        }
+      }
     }
   },
   "shadow": {
-    "$type": "shadow",
-    "$description": "Elevation (1 to 3) and the brand glow. Elevation is neutral and offset downwards; the glow is a colour from color.alpha with no offset, and its blur follows the size of the element.",
+    "$description": "The parts of the four shadows, as Figma holds them: one number or colour per variable. Tier 2 elevation.* joins them.",
     "1": {
-      "$value": {
-        "color": "#00000014",
-        "offsetX": { "value": 0, "unit": "px" },
-        "offsetY": { "value": 1, "unit": "px" },
-        "blur": { "value": 2, "unit": "px" },
-        "spread": { "value": 0, "unit": "px" }
+      "offset-y": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Z1 content pane · y offset"
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 60,
+          "unit": "px"
+        },
+        "$description": "Z1 content pane · blur"
+      },
+      "spread": {
+        "$type": "dimension",
+        "$value": {
+          "value": -20,
+          "unit": "px"
+        },
+        "$description": "Z1 content pane · spread"
+      },
+      "color": {
+        "$type": "color",
+        "$value": "#000d4059",
+        "$description": "Z1 content pane · #000d40 at 35%"
       }
     },
     "2": {
-      "$value": {
-        "color": "#0000001f",
-        "offsetX": { "value": 0, "unit": "px" },
-        "offsetY": { "value": 4, "unit": "px" },
-        "blur": { "value": 12, "unit": "px" },
-        "spread": { "value": 0, "unit": "px" }
+      "key": {
+        "offset-y": {
+          "$type": "dimension",
+          "$value": {
+            "value": 48,
+            "unit": "px"
+          },
+          "$description": "Z2 input pane · key · y offset"
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": {
+            "value": 96,
+            "unit": "px"
+          },
+          "$description": "Z2 input pane · key · blur"
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": {
+            "value": -24,
+            "unit": "px"
+          },
+          "$description": "Z2 input pane · key · spread"
+        },
+        "color": {
+          "$type": "color",
+          "$value": "#00051f99",
+          "$description": "Z2 input pane · key · #00051f at 60%"
+        }
+      },
+      "ambient": {
+        "offset-y": {
+          "$type": "dimension",
+          "$value": {
+            "value": 16,
+            "unit": "px"
+          },
+          "$description": "Z2 input pane · ambient · y offset"
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": {
+            "value": 32,
+            "unit": "px"
+          },
+          "$description": "Z2 input pane · ambient · blur"
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": {
+            "value": -16,
+            "unit": "px"
+          },
+          "$description": "Z2 input pane · ambient · spread"
+        },
+        "color": {
+          "$type": "color",
+          "$value": "#00051f73",
+          "$description": "Z2 input pane · ambient · #00051f at 45%"
+        }
       }
     },
     "3": {
-      "$value": {
-        "color": "#00000029",
-        "offsetX": { "value": 0, "unit": "px" },
-        "offsetY": { "value": 12, "unit": "px" },
-        "blur": { "value": 32, "unit": "px" },
-        "spread": { "value": 0, "unit": "px" }
+      "key": {
+        "offset-y": {
+          "$type": "dimension",
+          "$value": {
+            "value": 20,
+            "unit": "px"
+          },
+          "$description": "Z2 float (menus, popovers) · key · y offset"
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": {
+            "value": 44,
+            "unit": "px"
+          },
+          "$description": "Z2 float (menus, popovers) · key · blur"
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": {
+            "value": -8,
+            "unit": "px"
+          },
+          "$description": "Z2 float (menus, popovers) · key · spread"
+        },
+        "color": {
+          "$type": "color",
+          "$value": "#00000052",
+          "$description": "Z2 float (menus, popovers) · key · #000000 at 32%"
+        }
+      },
+      "ambient": {
+        "offset-y": {
+          "$type": "dimension",
+          "$value": {
+            "value": 4,
+            "unit": "px"
+          },
+          "$description": "Z2 float (menus, popovers) · ambient · y offset"
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": {
+            "value": 10,
+            "unit": "px"
+          },
+          "$description": "Z2 float (menus, popovers) · ambient · blur"
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": {
+            "value": -2,
+            "unit": "px"
+          },
+          "$description": "Z2 float (menus, popovers) · ambient · spread"
+        },
+        "color": {
+          "$type": "color",
+          "$value": "#00000040",
+          "$description": "Z2 float (menus, popovers) · ambient · #000000 at 25%"
+        }
       }
     },
-    "glow": {
-      "$type": "number",
-      "$description": "Blur of a glow as a multiple of the element's diameter. The guideline writes 15% and 100%, which is not a unit a browser has; these two values are measured from its own drawings.",
-      "node": {
-        "$value": 0.55,
-        "$description": "Data node: fill with glow means growth, scale or completion"
+    "4": {
+      "offset-y": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Raised panel · y offset"
       },
-      "halo": { "$value": 0.3, "$description": "Large background disc" }
+      "blur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 42,
+          "unit": "px"
+        },
+        "$description": "Raised panel · blur"
+      },
+      "spread": {
+        "$type": "dimension",
+        "$value": {
+          "value": -20,
+          "unit": "px"
+        },
+        "$description": "Raised panel · spread"
+      },
+      "color": {
+        "$type": "color",
+        "$value": "#000d4059",
+        "$description": "Raised panel · #000d40 at 35%"
+      }
     }
   },
-  "gradient": {
-    "$type": "gradient",
-    "$description": "Radial glows for backgrounds, core brand colours only (yellow first). Stops are step 6 of the hue fading to transparent; the guideline says opacity 100 to 0%, its drawings peak near 70% and ease out, and the stops follow the drawings. Use as radial-gradient(closest-side, <stops>).",
-    "glow": {
-      "yellow": {
-        "$value": [
-          { "color": "#fad307b2", "position": 0 },
-          { "color": "#fad30780", "position": 0.2 },
-          { "color": "#fad30753", "position": 0.4 },
-          { "color": "#fad3072d", "position": 0.6 },
-          { "color": "#fad30710", "position": 0.8 },
-          { "color": "#fad30700", "position": 1 }
-        ]
+  "blur": {
+    "$description": "Background blur radii in px.",
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
       },
-      "blue": {
-        "$value": [
-          { "color": "#1495c3b2", "position": 0 },
-          { "color": "#1495c380", "position": 0.2 },
-          { "color": "#1495c353", "position": 0.4 },
-          { "color": "#1495c32d", "position": 0.6 },
-          { "color": "#1495c310", "position": 0.8 },
-          { "color": "#1495c300", "position": 1 }
-        ]
-      },
-      "green": {
-        "$value": [
-          { "color": "#038842b2", "position": 0 },
-          { "color": "#03884280", "position": 0.2 },
-          { "color": "#03884253", "position": 0.4 },
-          { "color": "#0388422d", "position": 0.6 },
-          { "color": "#03884210", "position": 0.8 },
-          { "color": "#03884200", "position": 1 }
-        ]
-      },
-      "lime": {
-        "$value": [
-          { "color": "#75a300b2", "position": 0 },
-          { "color": "#75a30080", "position": 0.2 },
-          { "color": "#75a30053", "position": 0.4 },
-          { "color": "#75a3002d", "position": 0.6 },
-          { "color": "#75a30010", "position": 0.8 },
-          { "color": "#75a30000", "position": 1 }
-        ]
-      },
-      "navy": {
-        "$value": [
-          { "color": "#2d4573b2", "position": 0 },
-          { "color": "#2d457380", "position": 0.2 },
-          { "color": "#2d457353", "position": 0.4 },
-          { "color": "#2d45732d", "position": 0.6 },
-          { "color": "#2d457310", "position": 0.8 },
-          { "color": "#2d457300", "position": 1 }
-        ]
-      }
+      "$description": "6px · background blur behind overlays"
     }
   },
   "motion": {
+    "$description": "Durations and curves. gds-only: the Figma file has no motion.",
     "duration": {
-      "$type": "duration",
-      "fast": { "$value": { "value": 100, "unit": "ms" } },
-      "base": { "$value": { "value": 200, "unit": "ms" } },
-      "slow": { "$value": { "value": 320, "unit": "ms" } }
+      "fast": {
+        "$type": "duration",
+        "$value": {
+          "value": 100,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "base": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
     },
     "curve": {
-      "$type": "cubicBezier",
-      "standard": { "$value": [0.2, 0, 0, 1] },
-      "enter": { "$value": [0, 0, 0.2, 1] },
-      "exit": { "$value": [0.4, 0, 1, 1] }
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": [0.2, 0, 0, 1],
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "enter": {
+        "$type": "cubicBezier",
+        "$value": [0, 0, 0.2, 1],
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "exit": {
+        "$type": "cubicBezier",
+        "$value": [0.4, 0, 1, 1],
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
     }
   },
   "opacity": {
-    "$type": "number",
-    "disabled": { "$value": 0.5 },
-    "muted": { "$value": 0.7 },
-    "glow": { "$value": 0.4, "$description": "Opacity of every brand glow colour in color.alpha" }
+    "$description": "gds-only.",
+    "disabled": {
+      "$type": "number",
+      "$value": 0.5,
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "muted": {
+      "$type": "number",
+      "$value": 0.7,
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
   },
   "z": {
-    "$type": "number",
-    "$description": "Stacking order. Components use these, never literals.",
-    "base": { "$value": 0 },
-    "raised": { "$value": 10 },
-    "sticky": { "$value": 100 },
-    "overlay": { "$value": 1000 },
-    "popover": { "$value": 1100 },
-    "toast": { "$value": 1200 }
+    "$description": "Stacking order. gds-only.",
+    "base": {
+      "$type": "number",
+      "$value": 0,
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "raised": {
+      "$type": "number",
+      "$value": 10,
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "sticky": {
+      "$type": "number",
+      "$value": 100,
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": 1000,
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "popover": {
+      "$type": "number",
+      "$value": 1100,
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 1200,
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
   }
 }

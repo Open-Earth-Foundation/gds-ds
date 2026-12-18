@@ -1,0 +1,60 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of card: not in the 1508 Figma file. References tier 2 only.",
+  "card": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.default.base}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.border.subtle}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.container}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.lg}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.raised}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.subtitle}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of badge: not in the 1508 Figma file. References tier 2 only.",
+  "badge": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inset.sm}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.body-s-strong}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "good": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.good.bg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.status.good.fg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "warning": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.warning.bg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.status.warning.fg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "critical": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.critical.bg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.status.critical.fg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "info": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.info.bg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.status.info.fg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "neutral": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.neutral.bg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.status.neutral.fg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

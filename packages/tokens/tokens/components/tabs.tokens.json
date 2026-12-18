@@ -1,0 +1,51 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of tabs: not in the 1508 Figma file. References tier 2 only.",
+  "tabs": {
+    "fg": {
+      "$type": "color",
+      "$value": "{color.content.default.secondary}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "fg-active": {
+      "$type": "color",
+      "$value": "{color.content.default.primary}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "indicator": {
+      "$type": "color",
+      "$value": "{color.interactive.default.bg}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.border.subtle}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.body-m-strong}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of button: not in the 1508 Figma file. References tier 2 only.",
+  "button": {
+    "destructive": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.critical.solid}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.primary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.body-m-strong}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

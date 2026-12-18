@@ -1,0 +1,98 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of nav: not in the 1508 Figma file. References tier 2 only.",
+  "nav": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.default.subtle}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.border.subtle}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "item": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.secondary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg-hover": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.surface.default.emphasized}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "bg-current": {
+        "$type": "color",
+        "$value": "{color.surface.default.emphasized}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg-current": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.body-m-strong}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "sidebar-width": {
+      "$type": "dimension",
+      "$value": "{size.layout.sidebar}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "topbar-height": {
+      "$type": "dimension",
+      "$value": "{size.bar.top}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

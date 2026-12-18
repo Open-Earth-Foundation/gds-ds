@@ -1,0 +1,69 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of dialog: not in the 1508 Figma file. References tier 2 only.",
+  "dialog": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.default.base}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{color.surface.overlay}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.container}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.float}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.xl}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.title}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.move}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

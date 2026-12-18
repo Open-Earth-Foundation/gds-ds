@@ -1,0 +1,51 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of key-figure: not in the 1508 Figma file. References tier 2 only.",
+  "key-figure": {
+    "value-type": {
+      "$type": "typography",
+      "$value": "{type.number-s}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "label-type": {
+      "$type": "typography",
+      "$value": "{type.label}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "label-fg": {
+      "$type": "color",
+      "$value": "{color.content.default.secondary}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "delta-good": {
+      "$type": "color",
+      "$value": "{color.status.good.fg}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "delta-bad": {
+      "$type": "color",
+      "$value": "{color.status.critical.fg}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

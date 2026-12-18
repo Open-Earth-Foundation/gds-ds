@@ -20,6 +20,7 @@
   "files": [
     "dist",
     "tokens",
+    "figma",
     "TOKENS.md"
   ],
   "main": "./dist/tokens.js",
@@ -37,17 +38,21 @@
       "import": "./dist/highcharts.js"
     },
     "./figma": "./dist/figma.variables.json",
+    "./meta": "./dist/meta.json",
     "./tokens/*": "./tokens/*"
   },
   "scripts": {
     "check": "python3 tools/check.py .",
     "build": "node build/build.mjs && tsc -p build/tsconfig.json",
     "lint": "node build/build.mjs --dry-run",
+    "parity": "node tools/figma-parity.mjs",
     "typecheck": "tsc -p build/tsconfig.json --noEmit",
     "test": "vitest run"
   },
   "devDependencies": {
     "@fontsource-variable/instrument-sans": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@fontsource/instrument-serif": "5.3.1",
     "style-dictionary": "^5.8.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.0"

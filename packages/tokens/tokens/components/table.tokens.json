@@ -1,0 +1,137 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of table: not in the 1508 Figma file. References tier 2 only.",
+  "table": {
+    "header": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.default.subtle}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.secondary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.body-m-strong}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "row": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.default.base}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "striped": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.surface.default.subtle}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
+      },
+      "hover": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.surface.default.emphasized}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
+      },
+      "selected": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.surface.default.emphasized}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.subtle}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "cell": {
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.inset.sm}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding-y": {
+        "$type": "dimension",
+        "$value": "{space.inset.sm}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.body-s}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "numeric-type": {
+        "$type": "typography",
+        "$value": "{type.body-s}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "empty": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.secondary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

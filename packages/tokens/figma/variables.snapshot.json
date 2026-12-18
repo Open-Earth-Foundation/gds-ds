@@ -9,9 +9,7 @@
   "collections": [
     {
       "name": "Primitives",
-      "modes": [
-        "Value"
-      ],
+      "modes": ["Value"],
       "variables": [
         {
           "name": "color/navy/1",
@@ -2015,9 +2013,7 @@
     },
     {
       "name": "Semantic Base",
-      "modes": [
-        "Value"
-      ],
+      "modes": ["Value"],
       "variables": [
         {
           "name": "radius/mark",
@@ -2027,9 +2023,7 @@
           },
           "description": "Chips, thin bars and progress lines → radius/1",
           "codeSyntax": "var(--gds-radius-mark)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
+          "scopes": ["CORNER_RADIUS"]
         },
         {
           "name": "radius/control",
@@ -2039,9 +2033,7 @@
           },
           "description": "Inputs, menu items → radius/3",
           "codeSyntax": "var(--gds-radius-control)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
+          "scopes": ["CORNER_RADIUS"]
         },
         {
           "name": "radius/container",
@@ -2051,9 +2043,7 @@
           },
           "description": "Cards, popovers → radius/4",
           "codeSyntax": "var(--gds-radius-container)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
+          "scopes": ["CORNER_RADIUS"]
         },
         {
           "name": "radius/tab",
@@ -2063,9 +2053,7 @@
           },
           "description": "Tab tops → radius/5",
           "codeSyntax": "var(--gds-radius-tab)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
+          "scopes": ["CORNER_RADIUS"]
         },
         {
           "name": "radius/pane",
@@ -2075,9 +2063,7 @@
           },
           "description": "Z1 and Z2 panes, black total card → radius/6",
           "codeSyntax": "var(--gds-radius-pane)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
+          "scopes": ["CORNER_RADIUS"]
         },
         {
           "name": "radius/pill",
@@ -2087,9 +2073,7 @@
           },
           "description": "Buttons, pills, focus ring → radius/full",
           "codeSyntax": "var(--gds-radius-pill)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
+          "scopes": ["CORNER_RADIUS"]
         },
         {
           "name": "space/inset/xs",
@@ -2099,9 +2083,7 @@
           },
           "description": "Padding inside a container, 4 → space/1",
           "codeSyntax": "var(--gds-space-inset-xs)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/inset/sm",
@@ -2111,9 +2093,7 @@
           },
           "description": "Padding inside a container, 8 → space/2",
           "codeSyntax": "var(--gds-space-inset-sm)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/inset/md",
@@ -2123,9 +2103,7 @@
           },
           "description": "Padding inside a container, 16 → space/4",
           "codeSyntax": "var(--gds-space-inset-md)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/inset/lg",
@@ -2135,9 +2113,7 @@
           },
           "description": "Padding inside a container, 24 → space/6",
           "codeSyntax": "var(--gds-space-inset-lg)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/inset/xl",
@@ -2147,9 +2123,7 @@
           },
           "description": "Card padding, 32 → space/8",
           "codeSyntax": "var(--gds-space-inset-xl)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/inset/input-pane",
@@ -2159,9 +2133,7 @@
           },
           "description": "Padding of the Z2 input pane, 48 → space/12",
           "codeSyntax": "var(--gds-space-inset-input-pane)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/inset/pane",
@@ -2171,9 +2143,7 @@
           },
           "description": "Padding of the Z1 content pane, 80 → space/20",
           "codeSyntax": "var(--gds-space-inset-pane)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/gap/xs",
@@ -2183,9 +2153,7 @@
           },
           "description": "Gap between siblings, 4 → space/1",
           "codeSyntax": "var(--gds-space-gap-xs)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/gap/sm",
@@ -2195,9 +2163,7 @@
           },
           "description": "Gap between siblings, 8 (tight) → space/2",
           "codeSyntax": "var(--gds-space-gap-sm)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/gap/md",
@@ -2207,9 +2173,7 @@
           },
           "description": "Gap between siblings, 16 (row) → space/4",
           "codeSyntax": "var(--gds-space-gap-md)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/gap/lg",
@@ -2219,9 +2183,7 @@
           },
           "description": "Gap between siblings, 24 (group) → space/6",
           "codeSyntax": "var(--gds-space-gap-lg)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/gap/xl",
@@ -2231,9 +2193,7 @@
           },
           "description": "Gap between siblings, 40 → space/10",
           "codeSyntax": "var(--gds-space-gap-xl)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/section",
@@ -2243,9 +2203,7 @@
           },
           "description": "Between page sections, 56 → space/14",
           "codeSyntax": "var(--gds-space-section)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/gutter",
@@ -2255,9 +2213,7 @@
           },
           "description": "Grid gutter, 24 → space/6",
           "codeSyntax": "var(--gds-space-gutter)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/page-margin",
@@ -2267,9 +2223,7 @@
           },
           "description": "Page side margin, 96 → space/24",
           "codeSyntax": "var(--gds-space-page-margin)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/page-edge",
@@ -2279,9 +2233,7 @@
           },
           "description": "Edge of the page frame, 16 → space/4",
           "codeSyntax": "var(--gds-space-page-edge)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "border/width/default",
@@ -2291,9 +2243,7 @@
           },
           "description": "Default lines → border/width/1",
           "codeSyntax": "var(--gds-border-width-default)",
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "border/width/focus",
@@ -2303,9 +2253,7 @@
           },
           "description": "Focus ring → border/width/2",
           "codeSyntax": "var(--gds-border-width-focus)",
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "border/width/icon/default",
@@ -2315,9 +2263,7 @@
           },
           "description": "Tool icon stroke on the default layer → border/width/1-2",
           "codeSyntax": "var(--gds-border-width-icon-default)",
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "border/width/icon/on-tool",
@@ -2327,9 +2273,7 @@
           },
           "description": "Tool icon stroke on the tool ground and the inverse layer → border/width/1-5",
           "codeSyntax": "var(--gds-border-width-icon-on-tool)",
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "size/control/sm",
@@ -2339,9 +2283,7 @@
           },
           "description": "Small control height (button S) → size/px/36",
           "codeSyntax": "var(--gds-size-control-sm)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/control/md",
@@ -2351,9 +2293,7 @@
           },
           "description": "Medium control height (button M) → size/px/44",
           "codeSyntax": "var(--gds-size-control-md)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/control/lg",
@@ -2363,9 +2303,7 @@
           },
           "description": "Large control height (button L) → size/px/56",
           "codeSyntax": "var(--gds-size-control-lg)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/icon/sm",
@@ -2375,9 +2313,7 @@
           },
           "description": "Small interface icon → size/px/14",
           "codeSyntax": "var(--gds-size-icon-sm)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/icon/md",
@@ -2387,9 +2323,7 @@
           },
           "description": "Medium interface icon → size/px/16",
           "codeSyntax": "var(--gds-size-icon-md)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "space/gap/control",
@@ -2399,9 +2333,7 @@
           },
           "description": "Gap between icon and label inside a control, 12 → space/3",
           "codeSyntax": "var(--gds-space-gap-control)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/inset/pane-bottom",
@@ -2411,9 +2343,7 @@
           },
           "description": "Bottom padding of the Z1 content pane, 96 → space/24",
           "codeSyntax": "var(--gds-space-inset-pane-bottom)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/gap/nav",
@@ -2423,9 +2353,7 @@
           },
           "description": "Gap between navigation items (top bar, footer links), 32 → space/8",
           "codeSyntax": "var(--gds-space-gap-nav)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "space/gap/layout",
@@ -2435,9 +2363,7 @@
           },
           "description": "Gap between major blocks of a layout (hero columns and stack), 48 → space/12",
           "codeSyntax": "var(--gds-space-gap-layout)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "radius/small",
@@ -2447,9 +2373,7 @@
           },
           "description": "Small controls: checkbox → radius/2 (4)",
           "codeSyntax": "var(--gds-radius-small)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
+          "scopes": ["CORNER_RADIUS"]
         },
         {
           "name": "size/control/check",
@@ -2459,9 +2383,7 @@
           },
           "description": "Checkbox and radio box, 20 → size/px/20",
           "codeSyntax": "var(--gds-size-control-check)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "border/width/control",
@@ -2471,9 +2393,7 @@
           },
           "description": "Outline of small controls (checkbox off) → border/width/1-5",
           "codeSyntax": "var(--gds-border-width-control)",
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "space/inset/control",
@@ -2483,9 +2403,7 @@
           },
           "description": "Padding inside small controls and step tabs, 12 → space/3",
           "codeSyntax": "var(--gds-space-inset-control)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "border/width/progress",
@@ -2495,9 +2413,7 @@
           },
           "description": "Progress line → border/width/2",
           "codeSyntax": "var(--gds-border-width-progress)",
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "space/gap/hairline",
@@ -2507,9 +2423,7 @@
           },
           "description": "Gap between the done and the remaining part of a progress line, 2 → space/0-5",
           "codeSyntax": "var(--gds-space-gap-hairline)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "size/tab/default",
@@ -2519,9 +2433,7 @@
           },
           "description": "Height of a tab that sits on the tool ground.",
           "codeSyntax": "var(--gds-size-tab-default)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/tab/current",
@@ -2531,9 +2443,7 @@
           },
           "description": "Height of the current tab: 6 px taller so it merges into the pane below.",
           "codeSyntax": "var(--gds-size-tab-current)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/avatar",
@@ -2543,9 +2453,7 @@
           },
           "description": "User avatar circle.",
           "codeSyntax": "var(--gds-size-avatar)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/bar/top",
@@ -2555,9 +2463,7 @@
           },
           "description": "Height of the top bar.",
           "codeSyntax": "var(--gds-size-bar-top)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/control/compact",
@@ -2567,9 +2473,7 @@
           },
           "description": "Controls inside the compact header (segments, icon switcher).",
           "codeSyntax": "var(--gds-size-control-compact)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/icon/lg",
@@ -2579,9 +2483,7 @@
           },
           "description": "Tool symbol in the compact header.",
           "codeSyntax": "var(--gds-size-icon-lg)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/measure/text",
@@ -2591,9 +2493,7 @@
           },
           "description": "Max line length for running text at 24 px (about 65–70 characters). Use as max width on descriptions.",
           "codeSyntax": "var(--gds-size-measure-text)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/modal/sm",
@@ -2603,9 +2503,7 @@
           },
           "description": "Small modal width — focused tasks: log in, app menu, confirmations",
           "codeSyntax": null,
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/modal/lg",
@@ -2615,9 +2513,7 @@
           },
           "description": "Large modal width — two-column or data-heavy dialogs: import, review",
           "codeSyntax": null,
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "border/width/chart/line",
@@ -2627,9 +2523,7 @@
           },
           "description": "Data lines and point markers in charts (reported values).",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "border/width/chart/projection",
@@ -2639,9 +2533,7 @@
           },
           "description": "Dotted projection / target lines in charts.",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "size/dialog/sm",
@@ -2651,9 +2543,7 @@
           },
           "description": "Small dialog / popover anchored to a control (confirmations, short pickers).",
           "codeSyntax": null,
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/dialog/md",
@@ -2663,9 +2553,7 @@
           },
           "description": "Medium dialog / popover anchored to a control (e.g. unit converter on an inline value).",
           "codeSyntax": null,
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "size/tooltip/max",
@@ -2675,9 +2563,7 @@
           },
           "description": "Width of a tooltip (312).",
           "codeSyntax": null,
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "border/width/selected",
@@ -2687,9 +2573,7 @@
           },
           "description": "Border of a selected element (e.g. a selected card or option), 2 px.",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "border/width/active",
@@ -2699,17 +2583,13 @@
           },
           "description": "Border width of an active (open / expanded) container, 2 px.",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         }
       ]
     },
     {
       "name": "Semantic",
-      "modes": [
-        "Light"
-      ],
+      "modes": ["Light"],
       "variables": [
         {
           "name": "color/surface/default/base",
@@ -2719,10 +2599,7 @@
           },
           "description": "Default layer. Cards, inputs, popovers. → color/white/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-surface-default-base)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/surface/default/subtle",
@@ -2732,10 +2609,7 @@
           },
           "description": "Default layer. The content pane behind cards. → color/neutral/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-surface-default-subtle)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/surface/default/emphasized",
@@ -2745,10 +2619,7 @@
           },
           "description": "Default layer. Tracks, selected and current items. → color/neutral/2. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-surface-default-emphasized)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/surface/inverse/base",
@@ -2758,10 +2629,7 @@
           },
           "description": "Inverse layer. Dark input pane, black total cards, tooltips. → color/black/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-surface-inverse-base)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/surface/inverse/subtle",
@@ -2771,10 +2639,7 @@
           },
           "description": "Inverse layer, one step up: cards and fields on a dark panel. → color/grey/7. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-surface-inverse-subtle)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/surface/highlight/base",
@@ -2784,10 +2649,7 @@
           },
           "description": "Highlight layer. The one next action: action button, attention marker. → color/yellow/bright-sun. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-surface-highlight-base)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/content/default/primary",
@@ -2797,11 +2659,7 @@
           },
           "description": "Text and icons on the default layer. → color/black/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-content-default-primary)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/content/default/secondary",
@@ -2811,11 +2669,7 @@
           },
           "description": "Supporting text, eyebrows and meta lines on the default layer. → color/grey/5. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-content-default-secondary)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/content/on-inverse/primary",
@@ -2825,11 +2679,7 @@
           },
           "description": "Text and icons on the inverse layer. → color/neutral/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-content-on-inverse-primary)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/content/on-inverse/secondary",
@@ -2839,11 +2689,7 @@
           },
           "description": "Supporting text on the inverse layer. → color/grey/2. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-content-on-inverse-secondary)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/content/on-highlight/primary",
@@ -2853,11 +2699,7 @@
           },
           "description": "Text and icons on the highlight layer. → color/black/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-content-on-highlight-primary)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/line/border/subtle",
@@ -2867,9 +2709,7 @@
           },
           "description": "Subtle outline: cards, sections.",
           "codeSyntax": "var(--gds-color-line-border-subtle)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/line/border/strong",
@@ -2879,9 +2719,7 @@
           },
           "description": "Strong outline: outlined buttons, tags, checkbox.",
           "codeSyntax": "var(--gds-color-line-border-strong)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/line/focus",
@@ -2891,9 +2729,7 @@
           },
           "description": "Focus ring.",
           "codeSyntax": "var(--gds-color-line-focus)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/line/border/on-inverse-subtle",
@@ -2903,9 +2739,7 @@
           },
           "description": "Subtle outline for cards and sections on dark surfaces.",
           "codeSyntax": "var(--gds-color-line-border-on-inverse-subtle)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/interactive/default/bg",
@@ -2915,10 +2749,7 @@
           },
           "description": "Primary action fill, rest (primary button). → color/black/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-default-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/default/bg-hover",
@@ -2928,10 +2759,7 @@
           },
           "description": "Primary action fill, hover. → color/grey/6. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-default-bg-hover)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/default/bg-active",
@@ -2941,10 +2769,7 @@
           },
           "description": "Primary action fill, pressed. → color/grey/5. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-default-bg-active)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/default/fg",
@@ -2954,11 +2779,7 @@
           },
           "description": "Text and icons on the primary action fill. → color/white/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-default-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/interactive/disabled/bg",
@@ -2968,10 +2789,7 @@
           },
           "description": "Fill of any disabled action. → color/neutral/2. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-disabled-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/disabled/fg",
@@ -2981,11 +2799,7 @@
           },
           "description": "Text and icons on a disabled action. → color/grey/2. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-disabled-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/interactive/subtle/bg",
@@ -2995,10 +2809,7 @@
           },
           "description": "Secondary action fill, rest (transparent; outline from border/default/strong). → color/alpha/white/0. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-subtle-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/subtle/bg-hover",
@@ -3008,10 +2819,7 @@
           },
           "description": "Secondary action fill, hover. → color/neutral/2. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-subtle-bg-hover)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/subtle/bg-active",
@@ -3021,10 +2829,7 @@
           },
           "description": "Secondary action fill, pressed. → color/grey/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-subtle-bg-active)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/subtle/fg",
@@ -3034,11 +2839,7 @@
           },
           "description": "Text and icons on a secondary action. → color/black/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-subtle-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/interactive/highlight/bg",
@@ -3048,10 +2849,7 @@
           },
           "description": "The one next action (action button), rest. → color/yellow/bright-sun. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-highlight-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/highlight/bg-hover",
@@ -3061,10 +2859,7 @@
           },
           "description": "Highlight action, hover. → color/yellow/6. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-highlight-bg-hover)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/highlight/bg-active",
@@ -3074,10 +2869,7 @@
           },
           "description": "Highlight action, pressed. → color/yellow/7. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-highlight-bg-active)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/highlight/fg",
@@ -3087,11 +2879,7 @@
           },
           "description": "Text and icons on the highlight action. → color/black/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-highlight-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/interactive/on-inverse/bg",
@@ -3101,10 +2889,7 @@
           },
           "description": "Action on the inverse layer (button on a dark panel), rest. → color/neutral/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-on-inverse-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/on-inverse/bg-hover",
@@ -3114,10 +2899,7 @@
           },
           "description": "Action on the inverse layer, hover. → color/neutral/2. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-on-inverse-bg-hover)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/on-inverse/fg",
@@ -3127,11 +2909,7 @@
           },
           "description": "Text and icons on an action on the inverse layer. → color/black/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-on-inverse-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/interactive/selected/bg",
@@ -3141,10 +2919,7 @@
           },
           "description": "Selected item on the default layer (pill, tab, option). The tool-coloured selection lives in the Tool set. → color/black/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-selected-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/selected/fg",
@@ -3154,11 +2929,7 @@
           },
           "description": "Text and icons on a selected item. → color/white/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-selected-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/interactive/on-inverse-subtle/bg",
@@ -3168,10 +2939,7 @@
           },
           "description": "Secondary action on the inverse layer (On dark secondary button), rest: transparent; outline from border/on-inverse/subtle. → color/alpha/white/0. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-on-inverse-subtle-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/on-inverse-subtle/bg-hover",
@@ -3181,10 +2949,7 @@
           },
           "description": "Secondary action on the inverse layer, hover. → color/alpha/neutral-1/16. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-on-inverse-subtle-bg-hover)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/on-inverse-subtle/bg-active",
@@ -3194,10 +2959,7 @@
           },
           "description": "Secondary action on the inverse layer, pressed. → color/grey/6. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-on-inverse-subtle-bg-active)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/on-inverse-subtle/fg",
@@ -3207,11 +2969,7 @@
           },
           "description": "Text and icons on a secondary action on the inverse layer. → color/neutral/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-on-inverse-subtle-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/interactive/on-inverse/bg-active",
@@ -3221,10 +2979,7 @@
           },
           "description": "Action on the inverse layer (On dark primary button), pressed. → color/grey/1. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-interactive-on-inverse-bg-active)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/surface/overlay",
@@ -3234,10 +2989,7 @@
           },
           "description": "Scrim behind dialogs, drawers and the log-in overlay → color/alpha/black-1/30. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-surface-overlay)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/status/ready",
@@ -3247,11 +2999,7 @@
           },
           "description": "Ready / available status dot → color/azure. Dark: same as Light until dark screens exist.",
           "codeSyntax": "var(--gds-color-status-ready)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/line/border/on-inverse",
@@ -3261,9 +3009,7 @@
           },
           "description": "Outline on dark cards and tool grounds (white 40%).",
           "codeSyntax": "var(--gds-color-line-border-on-inverse)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/surface/on-inverse/subtle",
@@ -3273,9 +3019,7 @@
           },
           "description": "Light translucent fill for elements sitting on dark or coloured surfaces. Neutral 1 at 16%.",
           "codeSyntax": "var(--gds-color-surface-on-inverse-subtle)",
-          "scopes": [
-            "FRAME_FILL"
-          ]
+          "scopes": ["FRAME_FILL"]
         },
         {
           "name": "color/data/sector/stationary-energy",
@@ -3285,11 +3029,7 @@
           },
           "description": "Sector 1 of 5 (fixed order). Only for this sector. Same value on default and inverse surfaces (4.53/3.8 contrast white/inverse).",
           "codeSyntax": "var(--gds-color-data-sector-stationary-energy)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/data/on-sector/stationary-energy",
@@ -3299,9 +3039,7 @@
           },
           "description": "Text inside a stationary-energy fill (4.5:1).",
           "codeSyntax": "var(--gds-color-data-on-sector-stationary-energy)",
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "color/data/sector/transportation",
@@ -3311,11 +3049,7 @@
           },
           "description": "Sector 2 of 5 (fixed order). Only for this sector. Same value on default and inverse surfaces (3.77/4.57 contrast white/inverse).",
           "codeSyntax": "var(--gds-color-data-sector-transportation)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/data/on-sector/transportation",
@@ -3325,9 +3059,7 @@
           },
           "description": "Text inside a transportation fill (4.6:1).",
           "codeSyntax": "var(--gds-color-data-on-sector-transportation)",
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "color/data/sector/waste",
@@ -3337,11 +3069,7 @@
           },
           "description": "Sector 3 of 5 (fixed order). Only for this sector. Same value on default and inverse surfaces (4.56/3.78 contrast white/inverse).",
           "codeSyntax": "var(--gds-color-data-sector-waste)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/data/on-sector/waste",
@@ -3351,9 +3079,7 @@
           },
           "description": "Text inside a waste fill (4.6:1).",
           "codeSyntax": "var(--gds-color-data-on-sector-waste)",
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "color/data/sector/ippu",
@@ -3363,11 +3089,7 @@
           },
           "description": "Sector 4 of 5 (fixed order). Only for this sector. Same value on default and inverse surfaces (4.83/3.57 contrast white/inverse).",
           "codeSyntax": "var(--gds-color-data-sector-ippu)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/data/on-sector/ippu",
@@ -3377,9 +3099,7 @@
           },
           "description": "Text inside a ippu fill (4.8:1).",
           "codeSyntax": "var(--gds-color-data-on-sector-ippu)",
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "color/data/sector/afolu",
@@ -3389,11 +3109,7 @@
           },
           "description": "Sector 5 of 5 (fixed order). Only for this sector. Same value on default and inverse surfaces (3.62/4.76 contrast white/inverse).",
           "codeSyntax": "var(--gds-color-data-sector-afolu)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/data/on-sector/afolu",
@@ -3403,9 +3119,7 @@
           },
           "description": "Text inside a afolu fill (4.8:1).",
           "codeSyntax": "var(--gds-color-data-on-sector-afolu)",
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "color/data/stipple",
@@ -3415,9 +3129,7 @@
           },
           "description": "Stippled marks: still to come (targets, drafts, carried-in, NE).",
           "codeSyntax": "var(--gds-color-data-stipple)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/content/highlight",
@@ -3427,9 +3139,7 @@
           },
           "description": "Bright Sun for key words in text on inverse (dark) surfaces, e.g. a notice title. Not readable on light surfaces.",
           "codeSyntax": "var(--gds-color-content-highlight)",
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "color/line/divider/default",
@@ -3439,11 +3149,7 @@
           },
           "description": "Grids, gridlines, axes and dividers on light surfaces. Never louder than the data.",
           "codeSyntax": "var(--gds-color-line-divider-default)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/line/divider/on-inverse",
@@ -3453,11 +3159,7 @@
           },
           "description": "Grids, gridlines and dividers on dark surfaces.",
           "codeSyntax": "var(--gds-color-line-divider-on-inverse)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/line/divider/strong",
@@ -3467,11 +3169,7 @@
           },
           "description": "Strong rule: table header and table end",
           "codeSyntax": null,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/interactive/item/bg",
@@ -3481,10 +3179,7 @@
           },
           "description": "Clickable non-button surface (menu item, row, card header): resting background.",
           "codeSyntax": null,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/item/bg-hover",
@@ -3494,10 +3189,7 @@
           },
           "description": "Hover on a clickable non-button surface. Lighter than the subtle-button hover.",
           "codeSyntax": null,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/item/bg-active",
@@ -3507,10 +3199,7 @@
           },
           "description": "Pressed state of a clickable non-button surface.",
           "codeSyntax": null,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/item/bg-selected",
@@ -3520,10 +3209,7 @@
           },
           "description": "Selected item (menu option with check, selected card with its selected border). Stronger than bg-hover so the two never look alike.",
           "codeSyntax": null,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/item/fg",
@@ -3533,11 +3219,7 @@
           },
           "description": "Text and icons on a clickable non-button surface.",
           "codeSyntax": null,
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/interactive/item/fg-disabled",
@@ -3547,11 +3229,7 @@
           },
           "description": "Text and icons of a disabled item.",
           "codeSyntax": null,
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/interactive/item-on-inverse/bg",
@@ -3561,10 +3239,7 @@
           },
           "description": "Clickable non-button surface on an inverse background: resting.",
           "codeSyntax": null,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/item-on-inverse/bg-hover",
@@ -3574,10 +3249,7 @@
           },
           "description": "Hover on inverse.",
           "codeSyntax": null,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/item-on-inverse/bg-active",
@@ -3587,10 +3259,7 @@
           },
           "description": "Pressed on inverse.",
           "codeSyntax": null,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/item-on-inverse/bg-selected",
@@ -3600,10 +3269,7 @@
           },
           "description": "Selected on inverse, together with a check.",
           "codeSyntax": null,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/item-on-inverse/fg",
@@ -3613,11 +3279,7 @@
           },
           "description": "Text and icons on inverse.",
           "codeSyntax": null,
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/interactive/item-on-inverse/fg-disabled",
@@ -3627,11 +3289,7 @@
           },
           "description": "Disabled text and icons on inverse.",
           "codeSyntax": null,
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/interactive/field/bg",
@@ -3641,10 +3299,7 @@
           },
           "description": "Background of an editable field (Input, Dropdown, inline fields in focus).",
           "codeSyntax": null,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/field/bg-disabled",
@@ -3654,10 +3309,7 @@
           },
           "description": "Background of a disabled field.",
           "codeSyntax": null,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/field/border",
@@ -3667,9 +3319,7 @@
           },
           "description": "Border of a field at rest (empty or filled).",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/interactive/field/border-hover",
@@ -3679,9 +3329,7 @@
           },
           "description": "Border of a field on hover.",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/interactive/field/border-focus",
@@ -3691,9 +3339,7 @@
           },
           "description": "Border of a field in focus or open (Dropdown).",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/interactive/field/fg",
@@ -3703,9 +3349,7 @@
           },
           "description": "Value typed or chosen in a field.",
           "codeSyntax": null,
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "color/interactive/field/fg-placeholder",
@@ -3715,9 +3359,7 @@
           },
           "description": "Placeholder text in an empty field.",
           "codeSyntax": null,
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "color/interactive/field/fg-disabled",
@@ -3727,9 +3369,7 @@
           },
           "description": "Text in a disabled field.",
           "codeSyntax": null,
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "color/interactive/field-on-inverse/bg",
@@ -3739,10 +3379,7 @@
           },
           "description": "Field background on an inverse surface.",
           "codeSyntax": null,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/field-on-inverse/bg-disabled",
@@ -3752,10 +3389,7 @@
           },
           "description": "Disabled field on inverse: sinks into the surface.",
           "codeSyntax": null,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/interactive/field-on-inverse/border",
@@ -3765,9 +3399,7 @@
           },
           "description": "Field border on inverse at rest.",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/interactive/field-on-inverse/border-hover",
@@ -3777,9 +3409,7 @@
           },
           "description": "Field border on inverse on hover.",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/interactive/field-on-inverse/border-focus",
@@ -3789,9 +3419,7 @@
           },
           "description": "Field border on inverse in focus or open.",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/interactive/field-on-inverse/fg",
@@ -3801,9 +3429,7 @@
           },
           "description": "Value in a field on inverse.",
           "codeSyntax": null,
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "color/interactive/field-on-inverse/fg-placeholder",
@@ -3813,9 +3439,7 @@
           },
           "description": "Placeholder in a field on inverse.",
           "codeSyntax": null,
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "color/interactive/field-on-inverse/fg-disabled",
@@ -3825,9 +3449,7 @@
           },
           "description": "Text in a disabled field on inverse (dimmer than the placeholder).",
           "codeSyntax": null,
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "color/line/border/selected",
@@ -3837,9 +3459,7 @@
           },
           "description": "Border of a selected element on a default surface (e.g. selected card or option). Use with border/width/selected.",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/line/border/selected-on-inverse",
@@ -3849,9 +3469,7 @@
           },
           "description": "Border of a selected element on an inverse surface. Use with border/width/selected.",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/line/border/active",
@@ -3861,9 +3479,7 @@
           },
           "description": "Border of an active (open / expanded) container. Same colour as focus. Use with border/width/active.",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/line/border/active-on-inverse",
@@ -3873,9 +3489,7 @@
           },
           "description": "Border of an active (open / expanded) container on an inverse surface. Same colour as focus.",
           "codeSyntax": null,
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         }
       ]
     },
@@ -3905,10 +3519,7 @@
           },
           "description": "Tool layer. The tool ground: top bar, tabs band, footer. DS azure · Report navy/7 · Inventory blue/8 · Plan green/7 · Risk orange/10 · Monitor lime/8 · Knowledge purple/7.",
           "codeSyntax": "var(--gds-color-surface-tool-base)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/surface/tool/accent",
@@ -3924,10 +3535,7 @@
           },
           "description": "Tool accent. Only as a fill behind content/on-tool-accent (badge circle, button on a dark band, selected pill). Never as text or thin lines on the default layer. Monitor uses lime/6 with black on top.",
           "codeSyntax": "var(--gds-color-surface-tool-accent)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/surface/tool/tint",
@@ -3943,10 +3551,7 @@
           },
           "description": "Soft tool fill, chart highlights. Step 3 of the tool ramp; Digital Service uses blue/3 until Azure has a ramp.",
           "codeSyntax": "var(--gds-color-surface-tool-tint)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/surface/on-tool/selected",
@@ -3962,10 +3567,7 @@
           },
           "description": "Selected item on the tool ground: tool switcher, current tab.",
           "codeSyntax": "var(--gds-color-surface-on-tool-selected)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "color/content/on-tool/primary",
@@ -3981,11 +3583,7 @@
           },
           "description": "Text and icons on the tool ground, including meta lines.",
           "codeSyntax": "var(--gds-color-content-on-tool-primary)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/content/on-tool-accent/primary",
@@ -4001,11 +3599,7 @@
           },
           "description": "Text and icons on surface/tool/accent. White, except Monitor (black on lime/6).",
           "codeSyntax": "var(--gds-color-content-on-tool-accent-primary)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "color/line/border/on-tool",
@@ -4021,9 +3615,7 @@
           },
           "description": "Outline on the app’s tool ground (white 40%).",
           "codeSyntax": "var(--gds-color-line-border-on-tool)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "color/data/accent",
@@ -4039,19 +3631,13 @@
           },
           "description": "The app’s colour in charts: focus mark, line, current bar. Picked per app to read at 3:1+ on white and on inverse surfaces.",
           "codeSyntax": "var(--gds-color-data-accent)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
         }
       ]
     },
     {
       "name": "Component",
-      "modes": [
-        "Value"
-      ],
+      "modes": ["Value"],
       "variables": [
         {
           "name": "button/primary/bg",
@@ -4061,10 +3647,7 @@
           },
           "description": "Primary button fill → color/interactive/default",
           "codeSyntax": "var(--gds-button-primary-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/primary/bg-hover",
@@ -4074,10 +3657,7 @@
           },
           "description": "Primary button fill, hover → color/interactive/hover",
           "codeSyntax": "var(--gds-button-primary-bg-hover)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/primary/bg-active",
@@ -4087,10 +3667,7 @@
           },
           "description": "Primary button fill, pressed → color/interactive/active",
           "codeSyntax": "var(--gds-button-primary-bg-active)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/primary/fg",
@@ -4100,11 +3677,7 @@
           },
           "description": "Primary button label and icon → color/interactive/fg",
           "codeSyntax": "var(--gds-button-primary-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "button/secondary/bg",
@@ -4114,10 +3687,7 @@
           },
           "description": "Secondary button fill (transparent) → color/interactive/subtle/default",
           "codeSyntax": "var(--gds-button-secondary-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/secondary/bg-hover",
@@ -4127,10 +3697,7 @@
           },
           "description": "Secondary button fill, hover → color/interactive/subtle/hover",
           "codeSyntax": "var(--gds-button-secondary-bg-hover)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/secondary/bg-active",
@@ -4140,10 +3707,7 @@
           },
           "description": "Secondary button fill, pressed → color/interactive/subtle/active",
           "codeSyntax": "var(--gds-button-secondary-bg-active)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/secondary/fg",
@@ -4153,11 +3717,7 @@
           },
           "description": "Secondary button label and icon → color/interactive/subtle/fg",
           "codeSyntax": "var(--gds-button-secondary-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "button/secondary/border",
@@ -4167,9 +3727,7 @@
           },
           "description": "Secondary button outline → color/border/default/strong",
           "codeSyntax": "var(--gds-button-secondary-border)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "button/action/bg",
@@ -4179,10 +3737,7 @@
           },
           "description": "Action button fill → color/interactive/highlight/default",
           "codeSyntax": "var(--gds-button-action-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/action/bg-hover",
@@ -4192,10 +3747,7 @@
           },
           "description": "Action button fill, hover → color/interactive/highlight/hover",
           "codeSyntax": "var(--gds-button-action-bg-hover)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/action/bg-active",
@@ -4205,10 +3757,7 @@
           },
           "description": "Action button fill, pressed → color/interactive/highlight/active",
           "codeSyntax": "var(--gds-button-action-bg-active)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/action/fg",
@@ -4218,11 +3767,7 @@
           },
           "description": "Action button label and icon → color/interactive/highlight/fg",
           "codeSyntax": "var(--gds-button-action-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "button/tertiary/fg",
@@ -4232,11 +3777,7 @@
           },
           "description": "Tertiary (text) button label and icon → color/content/default/primary",
           "codeSyntax": "var(--gds-button-tertiary-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "button/inverse-primary/bg",
@@ -4246,10 +3787,7 @@
           },
           "description": "Inverse primary button fill → color/interactive/on-inverse/default",
           "codeSyntax": "var(--gds-button-inverse-primary-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/inverse-primary/bg-hover",
@@ -4259,10 +3797,7 @@
           },
           "description": "Inverse primary button fill, hover → color/interactive/on-inverse/hover",
           "codeSyntax": "var(--gds-button-inverse-primary-bg-hover)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/inverse-primary/bg-active",
@@ -4272,10 +3807,7 @@
           },
           "description": "Inverse primary button fill, pressed → color/interactive/on-inverse/active",
           "codeSyntax": "var(--gds-button-inverse-primary-bg-active)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/inverse-primary/fg",
@@ -4285,11 +3817,7 @@
           },
           "description": "Inverse primary button label and icon → color/interactive/on-inverse/fg",
           "codeSyntax": "var(--gds-button-inverse-primary-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "button/inverse-secondary/bg",
@@ -4299,10 +3827,7 @@
           },
           "description": "Inverse secondary button fill (transparent) → color/interactive/on-inverse/subtle/default",
           "codeSyntax": "var(--gds-button-inverse-secondary-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/inverse-secondary/bg-hover",
@@ -4312,10 +3837,7 @@
           },
           "description": "Inverse secondary button fill, hover → color/interactive/on-inverse/subtle/hover",
           "codeSyntax": "var(--gds-button-inverse-secondary-bg-hover)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/inverse-secondary/bg-active",
@@ -4325,10 +3847,7 @@
           },
           "description": "Inverse secondary button fill, pressed → color/interactive/on-inverse/subtle/active",
           "codeSyntax": "var(--gds-button-inverse-secondary-bg-active)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/inverse-secondary/fg",
@@ -4338,11 +3857,7 @@
           },
           "description": "Inverse secondary button label and icon → color/interactive/on-inverse/subtle/fg",
           "codeSyntax": "var(--gds-button-inverse-secondary-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "button/inverse-secondary/border",
@@ -4352,9 +3867,7 @@
           },
           "description": "Inverse secondary button outline → color/border/on-inverse/subtle",
           "codeSyntax": "var(--gds-button-inverse-secondary-border)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "button/disabled/bg",
@@ -4364,10 +3877,7 @@
           },
           "description": "Any disabled button fill → color/interactive/disabled",
           "codeSyntax": "var(--gds-button-disabled-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "button/disabled/fg",
@@ -4377,11 +3887,7 @@
           },
           "description": "Any disabled button label and icon → color/interactive/disabled-fg",
           "codeSyntax": "var(--gds-button-disabled-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "button/disabled/border",
@@ -4391,9 +3897,7 @@
           },
           "description": "Disabled outlined button → color/border/default/subtle",
           "codeSyntax": "var(--gds-button-disabled-border)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "button/focus-ring/color",
@@ -4403,9 +3907,7 @@
           },
           "description": "Focus ring and open dropdown ring → color/border/default/focus",
           "codeSyntax": "var(--gds-button-focus-ring-color)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "button/radius",
@@ -4415,9 +3917,7 @@
           },
           "description": "Button corner (pill) → radius/pill",
           "codeSyntax": "var(--gds-button-radius)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
+          "scopes": ["CORNER_RADIUS"]
         },
         {
           "name": "button/border-width",
@@ -4427,9 +3927,7 @@
           },
           "description": "Button outline width → border/width/default",
           "codeSyntax": "var(--gds-button-border-width)",
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "button/focus-ring/width",
@@ -4439,9 +3937,7 @@
           },
           "description": "Focus ring width → border/width/focus",
           "codeSyntax": "var(--gds-button-focus-ring-width)",
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "button/height/lg",
@@ -4451,9 +3947,7 @@
           },
           "description": "Height L 56 → size/control/lg",
           "codeSyntax": "var(--gds-button-height-lg)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "button/height/md",
@@ -4463,9 +3957,7 @@
           },
           "description": "Height M 44 → size/control/md",
           "codeSyntax": "var(--gds-button-height-md)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "button/height/sm",
@@ -4475,9 +3967,7 @@
           },
           "description": "Height S 36 → size/control/sm",
           "codeSyntax": "var(--gds-button-height-sm)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "button/padding-x/lg",
@@ -4487,9 +3977,7 @@
           },
           "description": "Side padding L 32 → space/inset/xl",
           "codeSyntax": "var(--gds-button-padding-x-lg)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "button/padding-x/md",
@@ -4499,9 +3987,7 @@
           },
           "description": "Side padding M 24 → space/inset/lg",
           "codeSyntax": "var(--gds-button-padding-x-md)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "button/padding-x/sm",
@@ -4511,9 +3997,7 @@
           },
           "description": "Side padding S 16 → space/inset/md",
           "codeSyntax": "var(--gds-button-padding-x-sm)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "button/gap/lg",
@@ -4523,9 +4007,7 @@
           },
           "description": "Icon–label gap L 12 → space/gap/control",
           "codeSyntax": "var(--gds-button-gap-lg)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "button/gap/md",
@@ -4535,9 +4017,7 @@
           },
           "description": "Icon–label gap M 12 → space/gap/control",
           "codeSyntax": "var(--gds-button-gap-md)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "button/gap/sm",
@@ -4547,9 +4027,7 @@
           },
           "description": "Icon–label gap S 8 → space/gap/sm",
           "codeSyntax": "var(--gds-button-gap-sm)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "button/icon/lg",
@@ -4559,9 +4037,7 @@
           },
           "description": "Icon size L 16 → size/icon/md",
           "codeSyntax": "var(--gds-button-icon-lg)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "button/icon/md",
@@ -4571,9 +4047,7 @@
           },
           "description": "Icon size M 16 → size/icon/md",
           "codeSyntax": "var(--gds-button-icon-md)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "button/icon/sm",
@@ -4583,9 +4057,7 @@
           },
           "description": "Icon size S 14 → size/icon/sm",
           "codeSyntax": "var(--gds-button-icon-sm)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "link/default/fg",
@@ -4595,11 +4067,7 @@
           },
           "description": "Link label and arrow on the default layer → color/content/default/primary",
           "codeSyntax": "var(--gds-link-default-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "link/inverse/fg",
@@ -4609,11 +4077,7 @@
           },
           "description": "Link label and arrow on the inverse layer → color/content/on-inverse/primary",
           "codeSyntax": "var(--gds-link-inverse-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "link/accent",
@@ -4623,10 +4087,7 @@
           },
           "description": "Bright Sun accent for links: the action-link bar and (via the Link text style) the underline.",
           "codeSyntax": "var(--gds-link-accent)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "link/gap",
@@ -4636,9 +4097,7 @@
           },
           "description": "Gap between label and arrow, 8 → space/gap/sm",
           "codeSyntax": "var(--gds-link-gap)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "link/action/bar-gap",
@@ -4648,9 +4107,7 @@
           },
           "description": "Gap between label row and bar, 4 → space/gap/xs",
           "codeSyntax": "var(--gds-link-action-bar-gap)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "link/icon",
@@ -4660,9 +4117,7 @@
           },
           "description": "Arrow size 14 → size/icon/sm",
           "codeSyntax": "var(--gds-link-icon)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "link/action/icon",
@@ -4672,9 +4127,7 @@
           },
           "description": "Action link arrow size 16 → size/icon/md",
           "codeSyntax": "var(--gds-link-action-icon)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "checkbox/default/on-bg",
@@ -4684,10 +4137,7 @@
           },
           "description": "Checked box fill, default layer",
           "codeSyntax": "var(--gds-checkbox-default-on-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "checkbox/default/on-fg",
@@ -4697,11 +4147,7 @@
           },
           "description": "Check mark, default layer",
           "codeSyntax": "var(--gds-checkbox-default-on-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "checkbox/default/off-border",
@@ -4711,9 +4157,7 @@
           },
           "description": "Unchecked box outline, default layer",
           "codeSyntax": "var(--gds-checkbox-default-off-border)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "checkbox/inverse/on-bg",
@@ -4723,10 +4167,7 @@
           },
           "description": "Checked box fill, inverse layer",
           "codeSyntax": "var(--gds-checkbox-inverse-on-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "checkbox/inverse/on-fg",
@@ -4736,11 +4177,7 @@
           },
           "description": "Check mark, inverse layer",
           "codeSyntax": "var(--gds-checkbox-inverse-on-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "checkbox/inverse/off-border",
@@ -4750,9 +4187,7 @@
           },
           "description": "Unchecked box outline, inverse layer",
           "codeSyntax": "var(--gds-checkbox-inverse-off-border)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "checkbox/size",
@@ -4762,9 +4197,7 @@
           },
           "description": "Checkbox size 20",
           "codeSyntax": "var(--gds-checkbox-size)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "checkbox/radius",
@@ -4774,9 +4207,7 @@
           },
           "description": "Checkbox corner 4",
           "codeSyntax": "var(--gds-checkbox-radius)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
+          "scopes": ["CORNER_RADIUS"]
         },
         {
           "name": "checkbox/border-width",
@@ -4786,9 +4217,7 @@
           },
           "description": "Checkbox outline 1.5",
           "codeSyntax": "var(--gds-checkbox-border-width)",
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "checkbox/icon",
@@ -4798,9 +4227,7 @@
           },
           "description": "Check mark size 16",
           "codeSyntax": "var(--gds-checkbox-icon)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "step/default/border",
@@ -4810,9 +4237,7 @@
           },
           "description": "Step tab outline on the tool ground",
           "codeSyntax": "var(--gds-step-default-border)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "step/default/fg",
@@ -4822,11 +4247,7 @@
           },
           "description": "Step label and status on the tool ground",
           "codeSyntax": "var(--gds-step-default-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "step/current/bg",
@@ -4836,10 +4257,7 @@
           },
           "description": "Current step: same as the content pane, so the tab joins it",
           "codeSyntax": "var(--gds-step-current-bg)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "step/current/fg",
@@ -4849,11 +4267,7 @@
           },
           "description": "Current step label and status",
           "codeSyntax": "var(--gds-step-current-fg)",
-          "scopes": [
-            "SHAPE_FILL",
-            "TEXT_FILL",
-            "STROKE_COLOR"
-          ]
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
           "name": "step/signal",
@@ -4863,10 +4277,7 @@
           },
           "description": "Attention dot (yellow)",
           "codeSyntax": "var(--gds-step-signal)",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
           "name": "step/signal-border",
@@ -4876,9 +4287,7 @@
           },
           "description": "Outline of the attention dot on the current step",
           "codeSyntax": "var(--gds-step-signal-border)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "step/padding-x",
@@ -4888,9 +4297,7 @@
           },
           "description": "Side padding 12",
           "codeSyntax": "var(--gds-step-padding-x)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "step/padding-top",
@@ -4900,9 +4307,7 @@
           },
           "description": "Top padding 16",
           "codeSyntax": "var(--gds-step-padding-top)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "step/padding-bottom",
@@ -4912,9 +4317,7 @@
           },
           "description": "Bottom padding 12",
           "codeSyntax": "var(--gds-step-padding-bottom)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "step/gap",
@@ -4924,9 +4327,7 @@
           },
           "description": "Gap between label, status and progress 8",
           "codeSyntax": "var(--gds-step-gap)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "steps/gap",
@@ -4936,9 +4337,7 @@
           },
           "description": "Gap between steps 4",
           "codeSyntax": "var(--gds-steps-gap)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "step/radius",
@@ -4948,9 +4347,7 @@
           },
           "description": "Tab corner 16",
           "codeSyntax": "var(--gds-step-radius)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
+          "scopes": ["CORNER_RADIUS"]
         },
         {
           "name": "step/border-width",
@@ -4960,9 +4357,7 @@
           },
           "description": "Tab outline 1",
           "codeSyntax": "var(--gds-step-border-width)",
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "step/progress-width",
@@ -4972,9 +4367,7 @@
           },
           "description": "Progress line 2",
           "codeSyntax": "var(--gds-step-progress-width)",
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "step/progress-gap",
@@ -4984,9 +4377,7 @@
           },
           "description": "Gap between done and rest, 2",
           "codeSyntax": "var(--gds-step-progress-gap)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "step/height/default",
@@ -4996,9 +4387,7 @@
           },
           "description": "Default step: always 78.",
           "codeSyntax": "var(--gds-step-height-default)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "step/height/current",
@@ -5008,9 +4397,7 @@
           },
           "description": "Current step: always 84.",
           "codeSyntax": "var(--gds-step-height-current)",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
+          "scopes": ["WIDTH_HEIGHT"]
         },
         {
           "name": "tag/padding-x",
@@ -5019,9 +4406,7 @@
             "Value": "@space/inset/sm"
           },
           "codeSyntax": "var(--gds-tag-padding-x)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "tag/padding-y",
@@ -5030,9 +4415,7 @@
             "Value": "@space/inset/xs"
           },
           "codeSyntax": "var(--gds-tag-padding-y)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "tag/gap",
@@ -5041,9 +4424,7 @@
             "Value": "@space/gap/xs"
           },
           "codeSyntax": "var(--gds-tag-gap)",
-          "scopes": [
-            "GAP"
-          ]
+          "scopes": ["GAP"]
         },
         {
           "name": "tag/radius",
@@ -5052,9 +4433,7 @@
             "Value": "@radius/small"
           },
           "codeSyntax": "var(--gds-tag-radius)",
-          "scopes": [
-            "CORNER_RADIUS"
-          ]
+          "scopes": ["CORNER_RADIUS"]
         },
         {
           "name": "tag/border-width",
@@ -5063,9 +4442,7 @@
             "Value": "@border/width/default"
           },
           "codeSyntax": "var(--gds-tag-border-width)",
-          "scopes": [
-            "STROKE_FLOAT"
-          ]
+          "scopes": ["STROKE_FLOAT"]
         },
         {
           "name": "tag/default/fg",
@@ -5074,9 +4451,7 @@
             "Value": "@color/content/default/primary"
           },
           "codeSyntax": "var(--gds-tag-default-fg)",
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "tag/default/border",
@@ -5085,9 +4460,7 @@
             "Value": "@color/line/border/strong"
           },
           "codeSyntax": "var(--gds-tag-default-border)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "tag/default/subtle-bg",
@@ -5096,9 +4469,7 @@
             "Value": "@color/surface/default/emphasized"
           },
           "codeSyntax": "var(--gds-tag-default-subtle-bg)",
-          "scopes": [
-            "FRAME_FILL"
-          ]
+          "scopes": ["FRAME_FILL"]
         },
         {
           "name": "tag/default/solid-bg",
@@ -5107,9 +4478,7 @@
             "Value": "@color/surface/inverse/base"
           },
           "codeSyntax": "var(--gds-tag-default-solid-bg)",
-          "scopes": [
-            "FRAME_FILL"
-          ]
+          "scopes": ["FRAME_FILL"]
         },
         {
           "name": "tag/default/solid-fg",
@@ -5118,9 +4487,7 @@
             "Value": "@color/content/on-inverse/primary"
           },
           "codeSyntax": "var(--gds-tag-default-solid-fg)",
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "tag/default/dot",
@@ -5129,9 +4496,7 @@
             "Value": "@color/surface/highlight/base"
           },
           "codeSyntax": "var(--gds-tag-default-dot)",
-          "scopes": [
-            "SHAPE_FILL"
-          ]
+          "scopes": ["SHAPE_FILL"]
         },
         {
           "name": "tag/default/dot-border",
@@ -5140,9 +4505,7 @@
             "Value": "@color/line/border/strong"
           },
           "codeSyntax": "var(--gds-tag-default-dot-border)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "tag/inverse/fg",
@@ -5151,9 +4514,7 @@
             "Value": "@color/content/on-inverse/primary"
           },
           "codeSyntax": "var(--gds-tag-inverse-fg)",
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "tag/inverse/border",
@@ -5162,9 +4523,7 @@
             "Value": "@color/line/border/on-inverse"
           },
           "codeSyntax": "var(--gds-tag-inverse-border)",
-          "scopes": [
-            "STROKE_COLOR"
-          ]
+          "scopes": ["STROKE_COLOR"]
         },
         {
           "name": "tag/inverse/subtle-bg",
@@ -5173,9 +4532,7 @@
             "Value": "@color/surface/on-inverse/subtle"
           },
           "codeSyntax": "var(--gds-tag-inverse-subtle-bg)",
-          "scopes": [
-            "FRAME_FILL"
-          ]
+          "scopes": ["FRAME_FILL"]
         },
         {
           "name": "tag/inverse/solid-bg",
@@ -5184,9 +4541,7 @@
             "Value": "@color/surface/default/subtle"
           },
           "codeSyntax": "var(--gds-tag-inverse-solid-bg)",
-          "scopes": [
-            "FRAME_FILL"
-          ]
+          "scopes": ["FRAME_FILL"]
         },
         {
           "name": "tag/inverse/solid-fg",
@@ -5195,9 +4550,7 @@
             "Value": "@color/content/default/primary"
           },
           "codeSyntax": "var(--gds-tag-inverse-solid-fg)",
-          "scopes": [
-            "TEXT_FILL"
-          ]
+          "scopes": ["TEXT_FILL"]
         },
         {
           "name": "tag/inverse/dot",
@@ -5206,9 +4559,7 @@
             "Value": "@color/surface/highlight/base"
           },
           "codeSyntax": "var(--gds-tag-inverse-dot)",
-          "scopes": [
-            "SHAPE_FILL"
-          ]
+          "scopes": ["SHAPE_FILL"]
         }
       ]
     }
@@ -5559,9 +4910,7 @@
           "name": "Style",
           "type": "VARIANT",
           "def": "Lines",
-          "options": [
-            "Lines"
-          ]
+          "options": ["Lines"]
         }
       ]
     },
@@ -5612,19 +4961,13 @@
           "name": "Type",
           "type": "VARIANT",
           "def": "Tool",
-          "options": [
-            "Tool",
-            "Digital Service"
-          ]
+          "options": ["Tool", "Digital Service"]
         },
         {
           "name": "Access",
           "type": "VARIANT",
           "def": "Signed in",
-          "options": [
-            "Signed in",
-            "Public"
-          ]
+          "options": ["Signed in", "Public"]
         }
       ]
     },
@@ -5645,10 +4988,7 @@
           "name": "State",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Current"
-          ]
+          "options": ["Default", "Current"]
         }
       ]
     },
@@ -5675,12 +5015,7 @@
           "name": "Steps",
           "type": "VARIANT",
           "def": "5",
-          "options": [
-            "5",
-            "6",
-            "7",
-            "8"
-          ]
+          "options": ["5", "6", "7", "8"]
         }
       ]
     },
@@ -5702,10 +5037,7 @@
           "name": "State",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Open"
-          ]
+          "options": ["Default", "Open"]
         }
       ]
     },
@@ -5737,10 +5069,7 @@
           "name": "State",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Current"
-          ]
+          "options": ["Default", "Current"]
         },
         {
           "name": "Progress",
@@ -5771,12 +5100,7 @@
           "name": "Steps",
           "type": "VARIANT",
           "def": "5",
-          "options": [
-            "5",
-            "6",
-            "7",
-            "8"
-          ]
+          "options": ["5", "6", "7", "8"]
         }
       ]
     },
@@ -5807,11 +5131,7 @@
           "name": "Selected",
           "type": "VARIANT",
           "def": "1",
-          "options": [
-            "1",
-            "2",
-            "3"
-          ]
+          "options": ["1", "2", "3"]
         }
       ]
     },
@@ -5922,11 +5242,7 @@
           "name": "Size",
           "type": "VARIANT",
           "def": "Page",
-          "options": [
-            "Page",
-            "Hero",
-            "Section"
-          ]
+          "options": ["Page", "Hero", "Section"]
         }
       ]
     },
@@ -5993,11 +5309,7 @@
           "name": "Type",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Dropdown",
-            "Dropdown open"
-          ]
+          "options": ["Default", "Dropdown", "Dropdown open"]
         },
         {
           "name": "Style",
@@ -6016,11 +5328,7 @@
           "name": "Size",
           "type": "VARIANT",
           "def": "L",
-          "options": [
-            "L",
-            "M",
-            "S"
-          ]
+          "options": ["L", "M", "S"]
         }
       ]
     },
@@ -6050,11 +5358,7 @@
           "name": "Size",
           "type": "VARIANT",
           "def": "L",
-          "options": [
-            "L",
-            "M",
-            "S"
-          ]
+          "options": ["L", "M", "S"]
         }
       ]
     },
@@ -6076,21 +5380,13 @@
           "name": "Style",
           "type": "VARIANT",
           "def": "Underline",
-          "options": [
-            "Underline",
-            "Arrow",
-            "Action",
-            "Subtle"
-          ]
+          "options": ["Underline", "Arrow", "Action", "Subtle"]
         },
         {
           "name": "Layer",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         }
       ]
     },
@@ -6107,19 +5403,13 @@
           "name": "State",
           "type": "VARIANT",
           "def": "On",
-          "options": [
-            "On",
-            "Off"
-          ]
+          "options": ["On", "Off"]
         },
         {
           "name": "Layer",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         }
       ]
     },
@@ -6146,22 +5436,13 @@
           "name": "Style",
           "type": "VARIANT",
           "def": "Outline",
-          "options": [
-            "Outline",
-            "Dashed",
-            "Subtle",
-            "Solid",
-            "Attention"
-          ]
+          "options": ["Outline", "Dashed", "Subtle", "Solid", "Attention"]
         },
         {
           "name": "On",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         }
       ]
     },
@@ -6208,28 +5489,19 @@
           "name": "On",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         },
         {
           "name": "Size",
           "type": "VARIANT",
           "def": "Regular",
-          "options": [
-            "Regular",
-            "Small"
-          ]
+          "options": ["Regular", "Small"]
         },
         {
           "name": "Style",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Subtle"
-          ]
+          "options": ["Default", "Subtle"]
         }
       ]
     },
@@ -6285,22 +5557,13 @@
           "name": "On",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         },
         {
           "name": "State",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Hover",
-            "Focus",
-            "Filled",
-            "Disabled"
-          ]
+          "options": ["Default", "Hover", "Focus", "Filled", "Disabled"]
         }
       ]
     },
@@ -6362,23 +5625,13 @@
           "name": "State",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Hover",
-            "Editing",
-            "Saved",
-            "Read-only",
-            "Empty"
-          ]
+          "options": ["Default", "Hover", "Editing", "Saved", "Read-only", "Empty"]
         },
         {
           "name": "Width",
           "type": "VARIANT",
           "def": "Fill",
-          "options": [
-            "Fill",
-            "Hug"
-          ]
+          "options": ["Fill", "Hug"]
         }
       ]
     },
@@ -6445,22 +5698,13 @@
           "name": "State",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Empty",
-            "Hover",
-            "Open",
-            "Read-only"
-          ]
+          "options": ["Default", "Empty", "Hover", "Open", "Read-only"]
         },
         {
           "name": "Width",
           "type": "VARIANT",
           "def": "Fill",
-          "options": [
-            "Fill",
-            "Hug"
-          ]
+          "options": ["Fill", "Hug"]
         }
       ]
     },
@@ -6517,23 +5761,13 @@
           "name": "On",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         },
         {
           "name": "State",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Hover",
-            "Focus",
-            "Filled",
-            "Disabled",
-            "Open"
-          ]
+          "options": ["Default", "Hover", "Focus", "Filled", "Disabled", "Open"]
         }
       ]
     },
@@ -6592,20 +5826,13 @@
           "name": "Size",
           "type": "VARIANT",
           "def": "Large",
-          "options": [
-            "Large",
-            "Small"
-          ]
+          "options": ["Large", "Small"]
         },
         {
           "name": "Status",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Pending",
-            "Empty"
-          ]
+          "options": ["Default", "Pending", "Empty"]
         }
       ]
     },
@@ -6622,11 +5849,7 @@
           "name": "Status",
           "type": "VARIANT",
           "def": "Complete",
-          "options": [
-            "Complete",
-            "In progress",
-            "Not started"
-          ]
+          "options": ["Complete", "In progress", "Not started"]
         }
       ]
     },
@@ -6642,10 +5865,7 @@
           "name": "Size",
           "type": "VARIANT",
           "def": "M",
-          "options": [
-            "S",
-            "M"
-          ]
+          "options": ["S", "M"]
         }
       ]
     },
@@ -6676,11 +5896,7 @@
           "name": "Tone",
           "type": "VARIANT",
           "def": "Dark",
-          "options": [
-            "Dark",
-            "Light",
-            "Accent"
-          ]
+          "options": ["Dark", "Light", "Accent"]
         }
       ]
     },
@@ -6707,11 +5923,7 @@
           "name": "State",
           "type": "VARIANT",
           "def": "Closed",
-          "options": [
-            "Closed",
-            "Open",
-            "Empty"
-          ]
+          "options": ["Closed", "Open", "Empty"]
         }
       ]
     },
@@ -6772,10 +5984,7 @@
           "name": "Figure",
           "type": "VARIANT",
           "def": "Number",
-          "options": [
-            "Number",
-            "Muted"
-          ]
+          "options": ["Number", "Muted"]
         }
       ]
     },
@@ -6881,20 +6090,13 @@
           "name": "State",
           "type": "VARIANT",
           "def": "Closed",
-          "options": [
-            "Closed",
-            "Open"
-          ]
+          "options": ["Closed", "Open"]
         },
         {
           "name": "Status",
           "type": "VARIANT",
           "def": "Complete",
-          "options": [
-            "Complete",
-            "In progress",
-            "Not started"
-          ]
+          "options": ["Complete", "In progress", "Not started"]
         }
       ]
     },
@@ -6981,23 +6183,13 @@
           "name": "Input",
           "type": "VARIANT",
           "def": "Text",
-          "options": [
-            "Text",
-            "Dropdown"
-          ]
+          "options": ["Text", "Dropdown"]
         },
         {
           "name": "State",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Hover",
-            "Editing",
-            "Saved",
-            "Missing value",
-            "Read-only"
-          ]
+          "options": ["Default", "Hover", "Editing", "Saved", "Missing value", "Read-only"]
         }
       ]
     },
@@ -7034,30 +6226,19 @@
           "name": "Answer",
           "type": "VARIANT",
           "def": "Choice",
-          "options": [
-            "Choice",
-            "Text",
-            "Numbers",
-            "File"
-          ]
+          "options": ["Choice", "Text", "Numbers", "File"]
         },
         {
           "name": "Status",
           "type": "VARIANT",
           "def": "Unanswered",
-          "options": [
-            "Unanswered",
-            "Answered"
-          ]
+          "options": ["Unanswered", "Answered"]
         },
         {
           "name": "Requirement",
           "type": "VARIANT",
           "def": "Required",
-          "options": [
-            "Required",
-            "Optional"
-          ]
+          "options": ["Required", "Optional"]
         }
       ]
     },
@@ -7099,21 +6280,13 @@
           "name": "State",
           "type": "VARIANT",
           "def": "Closed",
-          "options": [
-            "Closed",
-            "Hover",
-            "Open"
-          ]
+          "options": ["Closed", "Hover", "Open"]
         },
         {
           "name": "Progress",
           "type": "VARIANT",
           "def": "Complete",
-          "options": [
-            "Complete",
-            "In progress",
-            "Not started"
-          ]
+          "options": ["Complete", "In progress", "Not started"]
         }
       ]
     },
@@ -7160,47 +6333,31 @@
           "name": "Surface",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Inverse",
-            "Default"
-          ]
+          "options": ["Inverse", "Default"]
         },
         {
           "name": "Selected",
           "type": "VARIANT",
           "def": "Off",
-          "options": [
-            "Off",
-            "On"
-          ]
+          "options": ["Off", "On"]
         },
         {
           "name": "Open",
           "type": "VARIANT",
           "def": "Closed",
-          "options": [
-            "Closed",
-            "Open"
-          ]
+          "options": ["Closed", "Open"]
         },
         {
           "name": "State",
           "type": "VARIANT",
           "def": "Rest",
-          "options": [
-            "Rest",
-            "Focus",
-            "Hover"
-          ]
+          "options": ["Rest", "Focus", "Hover"]
         },
         {
           "name": "Availability",
           "type": "VARIANT",
           "def": "Available",
-          "options": [
-            "Not reported",
-            "Available"
-          ]
+          "options": ["Not reported", "Available"]
         }
       ]
     },
@@ -7226,10 +6383,7 @@
           "name": "Surface",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         }
       ]
     },
@@ -7246,19 +6400,7 @@
           "name": "Value",
           "type": "VARIANT",
           "def": "0",
-          "options": [
-            "0",
-            "10",
-            "20",
-            "30",
-            "40",
-            "50",
-            "60",
-            "70",
-            "80",
-            "90",
-            "100"
-          ]
+          "options": ["0", "10", "20", "30", "40", "50", "60", "70", "80", "90", "100"]
         }
       ]
     },
@@ -7295,11 +6437,7 @@
           "name": "State",
           "type": "VARIANT",
           "def": "Complete",
-          "options": [
-            "Complete",
-            "In progress",
-            "Not started"
-          ]
+          "options": ["Complete", "In progress", "Not started"]
         }
       ]
     },
@@ -7376,10 +6514,7 @@
           "name": "Container",
           "type": "VARIANT",
           "def": "Card",
-          "options": [
-            "Card",
-            "Plain"
-          ]
+          "options": ["Card", "Plain"]
         }
       ]
     },
@@ -7426,10 +6561,7 @@
           "name": "Container",
           "type": "VARIANT",
           "def": "Card",
-          "options": [
-            "Card",
-            "Plain"
-          ]
+          "options": ["Card", "Plain"]
         }
       ]
     },
@@ -7526,12 +6658,7 @@
           "name": "State",
           "type": "VARIANT",
           "def": "Carried in",
-          "options": [
-            "Carried in",
-            "No report",
-            "Approved",
-            "Draft"
-          ]
+          "options": ["Carried in", "No report", "Approved", "Draft"]
         }
       ]
     },
@@ -7573,11 +6700,7 @@
           "name": "Status",
           "type": "VARIANT",
           "def": "Met",
-          "options": [
-            "Met",
-            "Pending",
-            "Not reported"
-          ]
+          "options": ["Met", "Pending", "Not reported"]
         }
       ]
     },
@@ -7613,19 +6736,13 @@
           "name": "On",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         },
         {
           "name": "Size",
           "type": "VARIANT",
           "def": "Regular",
-          "options": [
-            "Regular",
-            "Small"
-          ]
+          "options": ["Regular", "Small"]
         }
       ]
     },
@@ -7677,19 +6794,13 @@
           "name": "On",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         },
         {
           "name": "State",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Highlighted"
-          ]
+          "options": ["Default", "Highlighted"]
         }
       ]
     },
@@ -7841,14 +6952,7 @@
           "name": "State",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Hover",
-            "Empty",
-            "Active",
-            "Saved",
-            "Expanded"
-          ]
+          "options": ["Default", "Hover", "Empty", "Active", "Saved", "Expanded"]
         }
       ]
     },
@@ -7885,14 +6989,7 @@
           "name": "State",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Hover",
-            "Focus",
-            "Read-only",
-            "Disabled",
-            "Empty"
-          ]
+          "options": ["Default", "Hover", "Focus", "Read-only", "Disabled", "Empty"]
         }
       ]
     },
@@ -7909,10 +7006,7 @@
           "name": "State",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Hover"
-          ]
+          "options": ["Default", "Hover"]
         }
       ]
     },
@@ -8029,12 +7123,7 @@
           "name": "Caret",
           "type": "VARIANT",
           "def": "Top start",
-          "options": [
-            "Top start",
-            "Top end",
-            "Bottom start",
-            "Bottom end"
-          ]
+          "options": ["Top start", "Top end", "Bottom start", "Bottom end"]
         }
       ]
     },
@@ -8086,30 +7175,19 @@
           "name": "Surface",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         },
         {
           "name": "State",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Hover",
-            "Selected",
-            "Disabled"
-          ]
+          "options": ["Default", "Hover", "Selected", "Disabled"]
         },
         {
           "name": "Size",
           "type": "VARIANT",
           "def": "Compact",
-          "options": [
-            "Compact",
-            "Regular"
-          ]
+          "options": ["Compact", "Regular"]
         }
       ]
     },
@@ -8136,19 +7214,13 @@
           "name": "Type",
           "type": "VARIANT",
           "def": "Listbox",
-          "options": [
-            "Listbox",
-            "Actions"
-          ]
+          "options": ["Listbox", "Actions"]
         },
         {
           "name": "Surface",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         }
       ]
     },
@@ -8170,10 +7242,7 @@
           "name": "Surface",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         }
       ]
     },
@@ -8225,19 +7294,13 @@
           "name": "Surface",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         },
         {
           "name": "Size",
           "type": "VARIANT",
           "def": "sm",
-          "options": [
-            "sm",
-            "md"
-          ]
+          "options": ["sm", "md"]
         }
       ]
     },
@@ -8309,10 +7372,7 @@
           "name": "On",
           "type": "VARIANT",
           "def": "Default",
-          "options": [
-            "Default",
-            "Inverse"
-          ]
+          "options": ["Default", "Inverse"]
         }
       ]
     }

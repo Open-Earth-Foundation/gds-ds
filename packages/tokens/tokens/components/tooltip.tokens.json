@@ -1,0 +1,60 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of tooltip: not in the 1508 Figma file. References tier 2 only.",
+  "tooltip": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.inverse.base}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.content.on-inverse.primary}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inset.sm}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.inset.xs}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.body-s}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

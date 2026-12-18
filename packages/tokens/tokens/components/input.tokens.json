@@ -1,0 +1,134 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of input: not in the 1508 Figma file. References tier 2 only.",
+  "input": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.default.base}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{color.surface.default.emphasized}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.content.default.primary}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.content.default.secondary}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.border.subtle}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border-hover": {
+      "$type": "color",
+      "$value": "{color.line.border.strong}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border-focus": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border-invalid": {
+      "$type": "color",
+      "$value": "{color.status.critical.border}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "help-fg": {
+      "$type": "color",
+      "$value": "{color.content.default.secondary}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "error-fg": {
+      "$type": "color",
+      "$value": "{color.status.critical.fg}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Buttons are pills; inputs keep radius.control",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.control.md}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inset.md}",
+      "$description": "Both sides of the box, so the text and a suffix sit the same distance from the border",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.body-m}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}
