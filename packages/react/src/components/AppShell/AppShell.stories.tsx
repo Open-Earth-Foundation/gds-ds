@@ -15,7 +15,7 @@ const Mark = () => (
       width: 'var(--gds-size-icon-lg)',
       height: 'var(--gds-size-icon-lg)',
       borderRadius: 'var(--gds-radius-control)',
-      background: 'var(--gds-color-surface-inverse)',
+      background: 'var(--gds-color-surface-inverse-base)',
     }}
   />
 );
@@ -180,7 +180,7 @@ export const Login: Story = {
         minHeight: '100vh',
         display: 'grid',
         placeItems: 'center',
-        background: 'var(--gds-color-surface-subtle)',
+        background: 'var(--gds-color-surface-default-subtle)',
         padding: 'var(--gds-space-inset-lg)',
       }}
     >

@@ -1214,6 +1214,19 @@
         },
         "$description": "44px · fixed size"
       },
+      "48": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$description": "48px · the size the tool symbols and the M logo are drawn at; Figma has no variable for it",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
       "56": {
         "$type": "dimension",
         "$value": {
@@ -1234,6 +1247,19 @@
         "$value": {
           "value": 84,
           "unit": "px"
+        }
+      },
+      "264": {
+        "$type": "dimension",
+        "$value": {
+          "value": 264,
+          "unit": "px"
+        },
+        "$description": "264px · sidebar width",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
         }
       },
       "312": {
@@ -1276,19 +1302,6 @@
         "$value": {
           "value": 1040,
           "unit": "px"
-        }
-      },
-      "264": {
-        "$type": "dimension",
-        "$value": {
-          "value": 264,
-          "unit": "px"
-        },
-        "$description": "264px · sidebar width",
-        "$extensions": {
-          "gds": {
-            "figma": false
-          }
         }
       },
       "1440": {

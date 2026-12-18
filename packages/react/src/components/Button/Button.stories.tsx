@@ -34,7 +34,7 @@ export const IconOnly: Story = {
 export const LongLabel: Story = {
   args: { children: 'Download the consolidated inventory' },
   render: (args) => (
-    <div style={{ width: 'calc(var(--gds-size-reading-width) / 4)' }}>
+    <div style={{ width: 'calc(var(--gds-size-measure-text) / 4)' }}>
       <Button {...args} />
     </div>
   ),

@@ -3,11 +3,11 @@
   align-items: center;
   gap: var(--gds-space-gap-sm);
   min-height: var(--gds-size-icon-lg);
-  font: var(--gds-type-text-md);
+  font: var(--gds-type-body-m);
   cursor: pointer;
 }
 .root:has(.box[data-disabled]) {
-  color: var(--gds-color-text-disabled);
+  color: var(--gds-color-interactive-disabled-fg);
   cursor: not-allowed;
 }
 .box {
@@ -16,9 +16,9 @@
   width: var(--gds-size-icon-md);
   height: var(--gds-size-icon-md);
   flex: none;
-  border: var(--gds-border-default) solid var(--gds-color-border-strong);
+  border: var(--gds-border-width-default) solid var(--gds-color-line-border-strong);
   border-radius: var(--gds-radius-control);
-  background: var(--gds-color-surface-base);
+  background: var(--gds-color-surface-default-base);
   color: var(--gds-color-interactive-selected-fg);
   transition:
     background var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
@@ -33,9 +33,9 @@
   border-color: var(--gds-color-interactive-selected-bg);
 }
 .box[data-disabled] {
-  background: var(--gds-color-surface-muted);
-  border-color: var(--gds-color-border-subtle);
-  color: var(--gds-color-text-disabled);
+  background: var(--gds-color-surface-default-emphasized);
+  border-color: var(--gds-color-line-border-subtle);
+  color: var(--gds-color-interactive-disabled-fg);
 }
 .indicator {
   display: grid;

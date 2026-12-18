@@ -58,7 +58,7 @@ export const Workflow: Story = {
 export const LongLabel: Story = {
   args: { children: 'Waiting for the data owner to confirm' },
   render: (args) => (
-    <div style={{ width: 'calc(var(--gds-size-reading-width) / 4)' }}>
+    <div style={{ width: 'calc(var(--gds-size-measure-text) / 4)' }}>
       <Badge {...args} />
     </div>
   ),

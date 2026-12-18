@@ -3,12 +3,12 @@
   gap: var(--gds-space-gap-xs);
 }
 .label {
-  font: var(--gds-type-label-md);
-  color: var(--gds-color-text-primary);
+  font: var(--gds-type-body-m-strong);
+  color: var(--gds-color-content-default-primary);
 }
 .required {
-  font: var(--gds-type-text-xs);
-  color: var(--gds-color-text-tertiary);
+  font: var(--gds-type-body-s);
+  color: var(--gds-color-content-default-secondary);
 }
 .control {
   display: flex;
@@ -16,7 +16,7 @@
   gap: var(--gds-space-gap-xs);
   height: var(--gds-input-height);
   padding: 0 var(--gds-input-padding-x);
-  border: var(--gds-border-default) solid var(--gds-input-border);
+  border: var(--gds-border-width-default) solid var(--gds-input-border);
   border-radius: var(--gds-input-radius);
   background: var(--gds-input-bg);
   color: var(--gds-input-fg);
@@ -33,8 +33,8 @@
 }
 .root[data-disabled] .control {
   background: var(--gds-input-bg-disabled);
-  color: var(--gds-color-text-disabled);
-  border-color: var(--gds-color-border-subtle);
+  color: var(--gds-color-interactive-disabled-fg);
+  border-color: var(--gds-color-line-border-subtle);
 }
 .input {
   flex: 1;
@@ -51,14 +51,14 @@
   color: var(--gds-input-placeholder);
 }
 .suffix {
-  font: var(--gds-type-text-sm);
-  color: var(--gds-color-text-tertiary);
+  font: var(--gds-type-body-s);
+  color: var(--gds-color-content-default-secondary);
 }
 .help {
-  font: var(--gds-type-text-sm);
+  font: var(--gds-type-body-s);
   color: var(--gds-input-help-fg);
 }
 .error {
-  font: var(--gds-type-text-sm);
+  font: var(--gds-type-body-s);
   color: var(--gds-input-error-fg);
 }

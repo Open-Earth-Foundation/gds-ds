@@ -2,7 +2,7 @@
   z-index: var(--gds-z-popover);
 }
 .root {
-  max-width: calc(var(--gds-size-reading-width) / 2);
+  max-width: calc(var(--gds-size-measure-text) / 2);
   padding: var(--gds-tooltip-padding-y) var(--gds-tooltip-padding-x);
   border-radius: var(--gds-tooltip-radius);
   background: var(--gds-tooltip-bg);

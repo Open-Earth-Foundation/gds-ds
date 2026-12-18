@@ -1,0 +1,10 @@
+.root {
+  display: inline-block;
+  flex: none;
+  width: auto;
+  height: var(--gds-logo-height-m);
+  vertical-align: middle;
+}
+.root[data-size='s'] {
+  height: var(--gds-logo-height-s);
+}

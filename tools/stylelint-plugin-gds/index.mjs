@@ -13,7 +13,7 @@
 //
 // Allowed inside calc(): the same rules apply to each operand.
 //
-// gds/no-deprecated-tokens and gds/no-primitive-tokens are at the end of this file.
+// gds/no-deprecated-tokens, gds/no-primitive-tokens and gds/no-unknown-tokens are at the end of this file.
 
 import stylelint from 'stylelint';
 import valueParser from 'postcss-value-parser';
@@ -198,9 +198,43 @@ primitiveRule.ruleName = primitiveRuleName;
 primitiveRule.messages = primitiveMessages;
 primitiveRule.meta = meta;
 
+// gds/no-unknown-tokens: a --gds- name that the token build does not write is a typo or a removed token, and
+// in CSS it fails silently. `known` is the list of names the build writes.
+//   'gds/no-unknown-tokens': [true, { known: meta.names }]
+const unknownRuleName = 'gds/no-unknown-tokens';
+const unknownMessages = stylelint.utils.ruleMessages(unknownRuleName, {
+  unknown: (v) => `"${v}" is not a token the build writes. Check the name in variables.css.`,
+});
+const unknownRule =
+  (primary, secondaryOptions = {}) =>
+  (root, result) => {
+    const valid = stylelint.utils.validateOptions(result, unknownRuleName, {
+      actual: primary,
+      possible: [true],
+    });
+    if (!valid || !primary) return;
+    const known = new Set(secondaryOptions.known ?? []);
+    root.walkDecls((decl) =>
+      gdsVariables(decl, (name) => {
+        if (name.startsWith('--gds-') && !known.has(name))
+          stylelint.utils.report({
+            ruleName: unknownRuleName,
+            result,
+            node: decl,
+            message: unknownMessages.unknown(name),
+            word: name,
+          });
+      }),
+    );
+  };
+unknownRule.ruleName = unknownRuleName;
+unknownRule.messages = unknownMessages;
+unknownRule.meta = meta;
+
 export default [
+  stylelint.createPlugin(unknownRuleName, unknownRule),
   stylelint.createPlugin(ruleName, rule),
   stylelint.createPlugin(deprecatedRuleName, deprecatedRule),
   stylelint.createPlugin(primitiveRuleName, primitiveRule),
 ];
-export { ruleName, messages, deprecatedRuleName, primitiveRuleName };
+export { ruleName, messages, deprecatedRuleName, primitiveRuleName, unknownRuleName };

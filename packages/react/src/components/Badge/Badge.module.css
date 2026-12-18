@@ -24,7 +24,7 @@
 .label {
   display: inline-block;
   min-width: 0;
-  max-width: calc(var(--gds-size-reading-width) / 2);
+  max-width: calc(var(--gds-size-measure-text) / 2);
   overflow: hidden;
   text-overflow: ellipsis;
   line-height: var(--gds-badge-type-line-height);
@@ -53,17 +53,17 @@
 .root[data-kind='ai'] {
   background: var(--gds-ai-marker-bg);
   color: var(--gds-ai-marker-fg);
-  border: var(--gds-border-default) solid var(--gds-ai-marker-border);
+  border: var(--gds-border-width-default) solid var(--gds-ai-marker-border);
 }
 .root[data-kind='ai'] .dot {
   background: var(--gds-ai-marker-icon);
 }
 
 .root[data-variant='solid'] {
-  color: var(--gds-color-text-inverse);
+  color: var(--gds-color-content-on-inverse-primary);
 }
 .root[data-variant='solid'] .dot {
-  background: var(--gds-color-text-inverse);
+  background: var(--gds-color-content-on-inverse-primary);
 }
 .root[data-variant='solid'][data-kind='good'] {
   background: var(--gds-color-status-good-solid);
@@ -90,9 +90,9 @@
 .root[data-kind='working'],
 .root[data-kind='ready'] {
   background: transparent;
-  border: var(--gds-border-default) solid currentColor;
-  font: var(--gds-type-label-overline);
-  letter-spacing: var(--gds-type-label-overline-letter-spacing);
+  border: var(--gds-border-width-default) solid currentColor;
+  font: var(--gds-type-label);
+  letter-spacing: var(--gds-type-label-letter-spacing);
   text-transform: uppercase;
 }
 .root[data-kind='draft'] {

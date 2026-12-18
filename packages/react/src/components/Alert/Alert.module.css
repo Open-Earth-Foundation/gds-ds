@@ -3,9 +3,9 @@
   align-items: flex-start;
   gap: var(--gds-space-gap-sm);
   padding: var(--gds-alert-padding);
-  border: var(--gds-border-default) solid;
+  border: var(--gds-border-width-default) solid;
   border-radius: var(--gds-alert-radius);
-  font: var(--gds-type-text-md);
+  font: var(--gds-type-body-m);
 }
 .icon {
   display: inline-flex;
@@ -23,7 +23,7 @@
 }
 .title {
   margin: 0;
-  font: var(--gds-type-label-md);
+  font: var(--gds-type-body-m-strong);
 }
 .text {
   margin-top: var(--gds-space-gap-xs);

@@ -7,7 +7,7 @@
   border-collapse: collapse;
   font: var(--gds-table-cell-type);
   letter-spacing: var(--gds-table-cell-type-letter-spacing);
-  color: var(--gds-color-text-primary);
+  color: var(--gds-color-content-default-primary);
 }
 .head {
   background: var(--gds-table-header-bg);
@@ -18,12 +18,12 @@
   font: var(--gds-table-header-type);
   letter-spacing: var(--gds-table-header-type-letter-spacing);
   color: var(--gds-table-header-fg);
-  border-bottom: var(--gds-border-default) solid var(--gds-color-border-default);
+  border-bottom: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
   white-space: nowrap;
 }
 .row {
   background: var(--gds-table-row-bg);
-  border-bottom: var(--gds-border-default) solid var(--gds-table-row-border);
+  border-bottom: var(--gds-border-width-default) solid var(--gds-table-row-border);
   transition: background var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 .root[data-striped] .body .row:nth-child(even) {

@@ -14,17 +14,17 @@
   font: var(--gds-key-figure-value-type);
   letter-spacing: var(--gds-key-figure-value-type-letter-spacing);
   font-variant-numeric: tabular-nums;
-  color: var(--gds-color-text-heading);
+  color: var(--gds-color-content-default-primary);
 }
 .unit {
-  font: var(--gds-type-text-md);
-  color: var(--gds-color-text-secondary);
+  font: var(--gds-type-body-m);
+  color: var(--gds-color-content-default-secondary);
 }
 .delta {
   margin: 0;
-  font: var(--gds-type-numeric-sm);
+  font: var(--gds-type-body-s);
   font-variant-numeric: tabular-nums;
-  color: var(--gds-color-text-secondary);
+  color: var(--gds-color-content-default-secondary);
 }
 .delta[data-tone='good'] {
   color: var(--gds-key-figure-delta-good);

@@ -106,3 +106,15 @@ describe('gds/no-primitive-tokens', () => {
     expect(out.join('\n')).toMatch(/"--gds-space-4" is a tier 1 value/);
   });
 });
+
+describe('gds/no-unknown-tokens', () => {
+  const rules = { 'gds/no-unknown-tokens': [true, { known: ['--gds-space-inset-md'] }] };
+  it('reports a --gds- name the build does not write, and leaves other variables alone', async () => {
+    const out = await lintWith(
+      `.root { padding: var(--gds-space-inset-md) var(--gds-space-inset-medium); left: var(--anchor-left); }`,
+      rules,
+    );
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatch(/"--gds-space-inset-medium" is not a token the build writes/);
+  });
+});

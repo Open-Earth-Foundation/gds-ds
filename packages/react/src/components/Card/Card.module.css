@@ -2,7 +2,7 @@
   display: grid;
   gap: var(--gds-space-gap-md);
   padding: var(--gds-card-padding);
-  border: var(--gds-border-default) solid var(--gds-card-border);
+  border: var(--gds-border-width-default) solid var(--gds-card-border);
   border-radius: var(--gds-card-radius);
   background: var(--gds-card-bg);
 }
@@ -17,16 +17,16 @@
 }
 .eyebrow {
   margin: 0 0 var(--gds-space-gap-xs);
-  font: var(--gds-type-label-overline);
-  letter-spacing: var(--gds-type-label-overline-letter-spacing);
+  font: var(--gds-type-label);
+  letter-spacing: var(--gds-type-label-letter-spacing);
   text-transform: uppercase;
-  color: var(--gds-color-text-secondary);
+  color: var(--gds-color-content-default-secondary);
 }
 .title {
   margin: 0;
   font: var(--gds-card-title-type);
   letter-spacing: var(--gds-card-title-type-letter-spacing);
-  color: var(--gds-color-text-heading);
+  color: var(--gds-color-content-default-primary);
 }
 .actions {
   display: flex;
@@ -41,5 +41,5 @@
   justify-content: flex-end;
   gap: var(--gds-space-gap-sm);
   padding-top: var(--gds-space-inset-md);
-  border-top: var(--gds-border-default) solid var(--gds-color-border-subtle);
+  border-top: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
 }

@@ -3,11 +3,11 @@
   align-items: center;
   gap: var(--gds-space-gap-sm);
   min-height: var(--gds-size-icon-lg);
-  font: var(--gds-type-text-md);
+  font: var(--gds-type-body-m);
   cursor: pointer;
 }
 .root:has(.track[data-disabled]) {
-  color: var(--gds-color-text-disabled);
+  color: var(--gds-color-interactive-disabled-fg);
   cursor: not-allowed;
 }
 .track {
@@ -19,14 +19,14 @@
   padding: 0;
   border: 0;
   border-radius: var(--gds-radius-pill);
-  background: var(--gds-color-border-strong);
+  background: var(--gds-color-line-border-strong);
   transition: background var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 .track[data-checked] {
   background: var(--gds-color-interactive-selected-bg);
 }
 .track[data-disabled] {
-  background: var(--gds-color-border-subtle);
+  background: var(--gds-color-line-border-subtle);
 }
 .thumb {
   position: absolute;
@@ -35,7 +35,7 @@
   width: var(--gds-size-icon-sm);
   height: var(--gds-size-icon-sm);
   border-radius: var(--gds-radius-pill);
-  background: var(--gds-color-surface-base);
+  background: var(--gds-color-surface-default-base);
   box-shadow: var(--gds-elevation-raised);
   transition: translate var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }

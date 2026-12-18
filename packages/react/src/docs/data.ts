@@ -1,13 +1,11 @@
-// What the showcase pages read: the built token values and the token source files, so every page follows
-// the tokens instead of repeating them.
-import { cssVar, dark, light, paths } from '@open-earth-foundation/gds-tokens';
-import type { TokenPath } from '@open-earth-foundation/gds-tokens';
-import components from '@open-earth-foundation/gds-tokens/tokens/components.tokens.json';
-import primitives from '@open-earth-foundation/gds-tokens/tokens/primitives.tokens.json';
-import base from '@open-earth-foundation/gds-tokens/tokens/semantic/base.tokens.json';
-import colorLight from '@open-earth-foundation/gds-tokens/tokens/semantic/color.light.tokens.json';
+// What the showcase pages read: the built token values and what the build knows about each token, so every
+// page follows the tokens instead of repeating them.
+import { cssVar, paths, tokens, toolTokens } from '@open-earth-foundation/gds-tokens';
+import type { TokenPath, Tool } from '@open-earth-foundation/gds-tokens';
+import meta from '@open-earth-foundation/gds-tokens/meta';
 
 export const REPO = 'https://github.com/Open-Earth-Foundation/gds-ds';
+export const FIGMA = 'https://www.figma.com/design/9GqW7XCrmBZMiABaC4AHJd/';
 
 type Tree = { [key: string]: unknown };
 
@@ -32,38 +30,49 @@ const show = (value: unknown): string => {
 export const under = (prefix: string): TokenPath[] =>
   paths.filter((p) => p === prefix || p.startsWith(`${prefix}.`));
 
-/** A token's resolved value in one mode, as text. */
-export const valueOf = (path: string, mode: 'light' | 'dark' = 'light'): string =>
-  show(at(mode === 'light' ? light : dark, path));
+/** A token's resolved value as text: with the default tool, or with the tool given. */
+export const valueOf = (path: string, tool?: Tool): string =>
+  show((tool && at(toolTokens[tool], path)) ?? at(tokens, path));
 
 /** `var(--gds-…)` for a path built at runtime. */
 export const v = (path: string): string => cssVar(path as TokenPath);
+
+const GDS_ONLY = new Set<string>(meta.gdsOnly);
+/** True for a token the 1508 Figma file does not have. */
+export const gdsOnly = (path: string): boolean => GDS_ONLY.has(path);
+
+/** What Figma or the token file says the token is for. */
+export const descriptionOf = (path: string): string | undefined =>
+  (meta.descriptions as Record<string, string>)[path];
+
+/** Old path -> the path to use, for every deprecated name. */
+export const deprecated: [string, string][] = Object.entries(
+  meta.deprecated as Record<string, string>,
+).map(([from, to]) => [from, to]);
+export const removeIn: string = meta.removeIn;
 
 export interface Link {
   tier: 'Component' | 'Semantic' | 'Primitive';
   path: string;
 }
 
-const SOURCES: [Link['tier'], unknown][] = [
-  ['Component', components],
-  ['Semantic', colorLight],
-  ['Semantic', base],
-  ['Primitive', primitives],
-];
+const TIER_NAMES = { 1: 'Primitive', 2: 'Semantic', 3: 'Component' } as const;
+const TIER = new Map<string, Link['tier']>(
+  ([1, 2, 3] as const).flatMap((n) =>
+    (meta.tiers[n] as string[]).map((p) => [p, TIER_NAMES[n]] as [string, Link['tier']]),
+  ),
+);
+const REFERENCES = meta.references as Record<string, string>;
 
-/** A token's references from the source files, tier by tier, down to the value (light mode). */
+/** A token's references, tier by tier, down to the value (with the default tool). */
 export function chain(path: string): { links: Link[]; value: string } {
   const links: Link[] = [];
   let current: string | undefined = path;
   while (current && links.length < 6) {
-    const here: string = current;
-    const found = SOURCES.map(([tier, tree]) => [tier, at(tree, here)] as const).find(
-      ([, node]) => node && typeof node === 'object' && '$value' in (node as Tree),
-    );
-    if (!found) break;
-    links.push({ tier: found[0], path: here });
-    const raw = (found[1] as Tree).$value;
-    current = typeof raw === 'string' ? /^\{(.+)\}$/.exec(raw)?.[1] : undefined;
+    const tier = TIER.get(current);
+    if (!tier) break;
+    links.push({ tier, path: current });
+    current = REFERENCES[current];
   }
   return { links, value: valueOf(path) };
 }

@@ -3,8 +3,8 @@
   grid-template-columns: var(--gds-nav-sidebar-width) minmax(0, 1fr);
   grid-template-rows: var(--gds-nav-topbar-height) minmax(0, 1fr);
   min-height: 100%;
-  background: var(--gds-color-surface-page);
-  color: var(--gds-color-text-primary);
+  background: var(--gds-color-surface-default-base);
+  color: var(--gds-color-content-default-primary);
 }
 .topBar {
   grid-column: 1 / -1;
@@ -13,14 +13,14 @@
   gap: var(--gds-space-gap-md);
   padding: 0 var(--gds-space-inset-lg);
   background: var(--gds-nav-bg);
-  border-bottom: var(--gds-border-default) solid var(--gds-nav-border);
+  border-bottom: var(--gds-border-width-default) solid var(--gds-nav-border);
 }
 .brand {
   display: flex;
   align-items: center;
   gap: var(--gds-space-gap-sm);
-  font: var(--gds-type-display-xs);
-  letter-spacing: var(--gds-type-display-xs-letter-spacing);
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
 }
 .switcher {
   display: flex;
@@ -39,16 +39,16 @@
   gap: var(--gds-space-gap-xs);
   padding: var(--gds-space-inset-md);
   background: var(--gds-nav-bg);
-  border-right: var(--gds-border-default) solid var(--gds-nav-border);
+  border-right: var(--gds-border-width-default) solid var(--gds-nav-border);
   overflow-y: auto;
 }
 .navGroup {
   margin: var(--gds-space-inset-md) 0 var(--gds-space-inset-xs);
   padding: 0 var(--gds-space-inset-sm);
-  font: var(--gds-type-label-overline);
-  letter-spacing: var(--gds-type-label-overline-letter-spacing);
+  font: var(--gds-type-label);
+  letter-spacing: var(--gds-type-label-letter-spacing);
   text-transform: uppercase;
-  color: var(--gds-color-text-tertiary);
+  color: var(--gds-color-content-default-secondary);
 }
 .navItem {
   display: flex;
@@ -89,9 +89,9 @@
   white-space: nowrap;
 }
 .navStep {
-  font: var(--gds-type-code-md);
-  font-size: var(--gds-type-text-xs-font-size);
-  color: var(--gds-color-text-tertiary);
+  font: var(--gds-type-label);
+  font-size: var(--gds-type-body-s-font-size);
+  color: var(--gds-color-content-default-secondary);
 }
 .main {
   display: grid;
@@ -103,8 +103,8 @@
   overflow: auto;
 }
 .breadcrumb {
-  font: var(--gds-type-text-sm);
-  color: var(--gds-color-text-secondary);
+  font: var(--gds-type-body-s);
+  color: var(--gds-color-content-default-secondary);
 }
 .breadcrumbList {
   display: flex;
@@ -116,10 +116,10 @@
 .breadcrumbItem + .breadcrumbItem::before {
   content: '/';
   margin-right: var(--gds-space-gap-xs);
-  color: var(--gds-color-text-tertiary);
+  color: var(--gds-color-content-default-secondary);
 }
 .breadcrumbItem[aria-current] {
-  color: var(--gds-color-text-primary);
+  color: var(--gds-color-content-default-primary);
 }
 .breadcrumbItem > :global(a) {
   color: inherit;
@@ -132,14 +132,14 @@
 }
 .pageTitle {
   margin: 0;
-  font: var(--gds-type-display-lg);
-  letter-spacing: var(--gds-type-display-lg-letter-spacing);
-  color: var(--gds-color-text-heading);
+  font: var(--gds-type-title);
+  letter-spacing: var(--gds-type-title-letter-spacing);
+  color: var(--gds-color-content-default-primary);
 }
 .pageSubtitle {
   margin: var(--gds-space-gap-xs) 0 0;
-  font: var(--gds-type-text-md);
-  color: var(--gds-color-text-secondary);
+  font: var(--gds-type-body-m);
+  color: var(--gds-color-content-default-secondary);
 }
 .pageActions {
   display: flex;
@@ -151,18 +151,18 @@
   justify-items: center;
   gap: var(--gds-space-gap-xs);
   padding: var(--gds-space-section) var(--gds-space-inset-xl);
-  border: var(--gds-border-default) dashed var(--gds-color-border-default);
+  border: var(--gds-border-width-default) dashed var(--gds-color-line-border-subtle);
   border-radius: var(--gds-radius-container);
   text-align: center;
-  color: var(--gds-color-text-secondary);
+  color: var(--gds-color-content-default-secondary);
 }
 .emptyTitle {
   margin: 0;
-  font: var(--gds-type-label-md);
-  color: var(--gds-color-text-primary);
+  font: var(--gds-type-body-m-strong);
+  color: var(--gds-color-content-default-primary);
 }
 .emptyText {
-  max-width: var(--gds-size-reading-width);
+  max-width: var(--gds-size-measure-text);
 }
 .emptyText > :global(p) {
   margin: 0;

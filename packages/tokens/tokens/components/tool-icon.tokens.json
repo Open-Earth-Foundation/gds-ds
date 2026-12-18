@@ -1,0 +1,89 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of tool-icon: the Figma component has no variables of its own. References tier 2 only.",
+  "tool-icon": {
+    "size": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.icon.xl}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.icon.lg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "dark": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}",
+        "$description": "On light grounds.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "stroke": {
+        "$type": "dimension",
+        "$value": "{border.width.icon.default}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "light": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.on-tool.primary}",
+        "$description": "On the tool ground and the inverse layer.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "stroke": {
+        "$type": "dimension",
+        "$value": "{border.width.icon.on-tool}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "accent": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.on-tool-accent.primary}",
+        "$description": "On a tile filled with the tool accent.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "stroke": {
+        "$type": "dimension",
+        "$value": "{border.width.icon.default}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

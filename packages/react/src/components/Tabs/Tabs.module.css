@@ -33,13 +33,13 @@
   color: var(--gds-tabs-fg-active);
 }
 .tab[data-disabled] {
-  background: var(--gds-color-interactive-disabled);
-  color: var(--gds-color-text-disabled);
+  background: var(--gds-color-interactive-disabled-bg);
+  color: var(--gds-color-interactive-disabled-fg);
   cursor: not-allowed;
 }
 .count {
-  font: var(--gds-type-code-md);
-  font-size: var(--gds-type-text-xs-font-size);
+  font: var(--gds-type-label);
+  font-size: var(--gds-type-body-s-font-size);
   color: currentColor;
 }
 .panel {

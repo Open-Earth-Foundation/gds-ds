@@ -15,7 +15,7 @@
   left: 50%;
   z-index: var(--gds-z-overlay);
   width: calc(100% - var(--gds-space-inset-lg) * 2);
-  max-width: var(--gds-size-reading-width);
+  max-width: var(--gds-size-measure-text);
   max-height: calc(100% - var(--gds-space-inset-lg) * 2);
   overflow: auto;
   display: grid;
@@ -23,7 +23,7 @@
   padding: var(--gds-dialog-padding);
   border-radius: var(--gds-dialog-radius);
   background: var(--gds-dialog-bg);
-  color: var(--gds-color-text-primary);
+  color: var(--gds-color-content-default-primary);
   box-shadow: var(--gds-dialog-elevation);
   translate: -50% -50%;
   transition:
@@ -45,7 +45,7 @@
   margin: 0;
   font: var(--gds-dialog-title-type);
   letter-spacing: var(--gds-dialog-title-type-letter-spacing);
-  color: var(--gds-color-text-heading);
+  color: var(--gds-color-content-default-primary);
 }
 .close {
   display: inline-grid;
@@ -57,12 +57,12 @@
   border: 0;
   border-radius: var(--gds-radius-pill);
   background: transparent;
-  color: var(--gds-color-icon-secondary);
+  color: var(--gds-color-content-default-secondary);
   cursor: pointer;
 }
 .close:hover {
-  background: var(--gds-color-interactive-subtle-hover);
-  color: var(--gds-color-text-primary);
+  background: var(--gds-color-interactive-subtle-bg-hover);
+  color: var(--gds-color-content-default-primary);
 }
 .close > :global(svg) {
   width: var(--gds-size-icon-sm);
@@ -70,8 +70,8 @@
 }
 .description {
   margin: 0;
-  font: var(--gds-type-text-md);
-  color: var(--gds-color-text-secondary);
+  font: var(--gds-type-body-m);
+  color: var(--gds-color-content-default-secondary);
 }
 .body {
   min-width: 0;

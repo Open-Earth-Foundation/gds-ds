@@ -2,12 +2,12 @@
    and @open-earth-foundation/gds-tokens/fonts.css. */
 
 :where(:root) {
-  font: var(--gds-type-text-md);
-  letter-spacing: var(--gds-type-text-md-letter-spacing);
-  /* The brand sets figures tabular in display and text alike, so numbers line up wherever they appear. */
+  font: var(--gds-type-body-m);
+  letter-spacing: var(--gds-type-body-m-letter-spacing);
+  /* Figures are tabular in every style, so numbers line up wherever they appear. */
   font-variant-numeric: tabular-nums;
-  color: var(--gds-color-text-primary);
-  background: var(--gds-color-surface-page);
+  color: var(--gds-color-content-default-primary);
+  background: var(--gds-color-surface-default-base);
   -webkit-font-smoothing: antialiased;
 }
 

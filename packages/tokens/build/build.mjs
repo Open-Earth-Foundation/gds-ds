@@ -547,7 +547,11 @@ function metaFile(tokens, deprecated, removeIn) {
   const replaced = {};
   for (const old of deprecated) {
     const to = names(byPath.get(old.use));
-    names(old).forEach((k, i) => (replaced[k] = to[i]));
+    // An old path can write the very name its replacement writes (button.padding-x-sm, button.padding-x.sm):
+    // there is nothing to replace in a stylesheet then.
+    names(old).forEach((k, i) => {
+      if (k !== to[i]) replaced[k] = to[i];
+    });
   }
   return JSON.stringify(
     {
@@ -556,9 +560,23 @@ function metaFile(tokens, deprecated, removeIn) {
       tools: TOOLS,
       // Old CSS name -> the name to write instead.
       deprecated: replaced,
+      // Every CSS name the build writes, deprecated ones included.
+      names: [...new Set([...tokens.flatMap(names), ...deprecated.flatMap(names)])],
       primitives: tokens.filter((t) => t.tier === 1).flatMap(names),
       // Tokens the 1508 Figma file does not have, by path.
       gdsOnly: tokens.filter((t) => t.gds.figma === false).map((t) => t.dotted),
+      // What each alias points at, one tier down (with the default tool). Composite tokens are not listed.
+      references: Object.fromEntries(
+        tokens
+          .map((t) => [
+            t.dotted,
+            typeof t.original === 'string' ? t.original.match(/^\{(.+)\}$/)?.[1] : null,
+          ])
+          .filter(([, to]) => to),
+      ),
+      descriptions: Object.fromEntries(
+        tokens.filter((t) => t.description).map((t) => [t.dotted, t.description]),
+      ),
       tiers: Object.fromEntries(
         [1, 2, 3].map((n) => [n, tokens.filter((t) => t.tier === n).map((t) => t.dotted)]),
       ),

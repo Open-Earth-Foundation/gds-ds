@@ -3,19 +3,19 @@
   gap: var(--gds-space-gap-sm);
 }
 .legend {
-  font: var(--gds-type-label-md);
-  color: var(--gds-color-text-primary);
+  font: var(--gds-type-body-m-strong);
+  color: var(--gds-color-content-default-primary);
 }
 .item {
   display: inline-flex;
   align-items: center;
   gap: var(--gds-space-gap-sm);
   min-height: var(--gds-size-icon-lg);
-  font: var(--gds-type-text-md);
+  font: var(--gds-type-body-m);
   cursor: pointer;
 }
 .item:has(.control[data-disabled]) {
-  color: var(--gds-color-text-disabled);
+  color: var(--gds-color-interactive-disabled-fg);
   cursor: not-allowed;
 }
 .control {
@@ -24,9 +24,9 @@
   width: var(--gds-size-icon-md);
   height: var(--gds-size-icon-md);
   flex: none;
-  border: var(--gds-border-default) solid var(--gds-color-border-strong);
+  border: var(--gds-border-width-default) solid var(--gds-color-line-border-strong);
   border-radius: var(--gds-radius-pill);
-  background: var(--gds-color-surface-base);
+  background: var(--gds-color-surface-default-base);
   transition: border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 .control:hover {
@@ -36,8 +36,8 @@
   border-color: var(--gds-color-interactive-selected-bg);
 }
 .control[data-disabled] {
-  background: var(--gds-color-surface-muted);
-  border-color: var(--gds-color-border-subtle);
+  background: var(--gds-color-surface-default-emphasized);
+  border-color: var(--gds-color-line-border-subtle);
 }
 .indicator {
   width: calc(var(--gds-size-icon-md) / 2);
@@ -46,7 +46,7 @@
   background: var(--gds-color-interactive-selected-bg);
 }
 .control[data-disabled] .indicator {
-  background: var(--gds-color-text-disabled);
+  background: var(--gds-color-interactive-disabled-fg);
 }
 .text {
   user-select: none;

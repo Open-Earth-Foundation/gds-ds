@@ -455,6 +455,16 @@
         "$type": "dimension",
         "$value": "{size.px.28}",
         "$description": "Tool symbol in the compact header."
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{size.px.48}",
+        "$description": "Tool symbol and M logo as drawn.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
       }
     },
     "tab": {
