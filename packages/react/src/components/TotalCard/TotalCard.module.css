@@ -1,0 +1,51 @@
+/* Small corners at the top and the corners of the pane at the bottom: the card closes the stack of section
+   cards above it. */
+.root {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-md);
+  padding: var(--gds-total-card-padding);
+  border-radius: var(--gds-total-card-radius-top) var(--gds-total-card-radius-top)
+    var(--gds-total-card-radius-bottom) var(--gds-total-card-radius-bottom);
+  background: var(--gds-total-card-bg);
+  color: var(--gds-color-content-on-inverse-primary);
+}
+.text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  font: var(--gds-type-title);
+  letter-spacing: var(--gds-type-title-letter-spacing);
+  text-transform: var(--gds-type-title-text-transform);
+}
+.meta {
+  margin: 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-on-inverse-secondary);
+}
+.figure {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: var(--gds-space-gap-sm);
+  margin: 0;
+  white-space: nowrap;
+}
+.value {
+  font: var(--gds-total-card-value-type);
+  letter-spacing: var(--gds-total-card-value-type-letter-spacing);
+  text-transform: var(--gds-total-card-value-type-text-transform);
+}
+.unit {
+  font: var(--gds-type-label);
+  letter-spacing: var(--gds-type-label-letter-spacing);
+  text-transform: var(--gds-type-label-text-transform);
+  color: var(--gds-color-content-on-inverse-secondary);
+}

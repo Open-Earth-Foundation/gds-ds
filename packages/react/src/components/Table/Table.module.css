@@ -2,52 +2,172 @@
   width: 100%;
   overflow-x: auto;
 }
+
+/* Borders and fills are on the cells: a rounded corner needs the separate border model. */
 .root {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font: var(--gds-table-cell-type);
   letter-spacing: var(--gds-table-cell-type-letter-spacing);
-  color: var(--gds-color-content-default-primary);
+  text-transform: var(--gds-table-cell-type-text-transform);
+  color: var(--gds-table-cell-fg);
 }
-.head {
-  background: var(--gds-table-header-bg);
+
+/* Cells. Half the column gap on each side; the row's inset at its two ends. */
+.headerCell,
+.cell {
+  padding: var(--gds-table-cell-padding-y) calc(var(--gds-table-cell-gap) / 2);
+  text-align: start;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
 }
+.headerCell:first-child,
+.cell:first-child {
+  padding-inline-start: var(--gds-table-cell-padding-x);
+}
+.headerCell:last-child,
+.cell:last-child {
+  padding-inline-end: var(--gds-table-cell-padding-x);
+}
+
+/* Header */
 .headerCell {
-  padding: var(--gds-table-cell-padding-y) var(--gds-table-cell-padding-x);
-  text-align: left;
+  padding-block: var(--gds-table-header-padding-top) var(--gds-table-header-padding-bottom);
+  vertical-align: bottom;
+  background: var(--gds-table-header-bg);
+  border-bottom: var(--gds-border-width-default) solid var(--gds-table-header-border);
   font: var(--gds-table-header-type);
   letter-spacing: var(--gds-table-header-type-letter-spacing);
+  text-transform: var(--gds-table-header-type-text-transform);
   color: var(--gds-table-header-fg);
-  border-bottom: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
-  white-space: nowrap;
 }
-.row {
+
+/* Rows */
+.cell {
+  vertical-align: middle;
+}
+.body .cell,
+.empty {
   background: var(--gds-table-row-bg);
   border-bottom: var(--gds-border-width-default) solid var(--gds-table-row-border);
-  transition: background var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
-}
-.root[data-striped] .body .row:nth-child(even) {
-  background: var(--gds-table-row-striped-bg);
-}
-.body .row:hover {
-  background: var(--gds-table-row-hover-bg);
-}
-.body .row[data-selected] {
-  background: var(--gds-table-row-selected-bg);
-}
-.cell {
-  padding: var(--gds-table-cell-padding-y) var(--gds-table-cell-padding-x);
-  vertical-align: top;
+  transition: background-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 .cell[data-numeric],
 .headerCell[data-numeric] {
-  text-align: right;
-  font: var(--gds-table-cell-numeric-type);
+  text-align: end;
   font-variant-numeric: tabular-nums;
 }
-.headerCell[data-numeric] {
-  font: var(--gds-table-header-type);
+.cell[data-numeric] {
+  font: var(--gds-table-cell-numeric-type);
+  letter-spacing: var(--gds-table-cell-numeric-type-letter-spacing);
+  text-transform: var(--gds-table-cell-numeric-type-text-transform);
 }
+
+/* The note under the first line, and a secondary cell: the same quieter text. */
+.primary,
+.note {
+  display: block;
+}
+.note {
+  margin-top: var(--gds-table-note-gap);
+}
+.note,
+.cell[data-secondary] {
+  font: var(--gds-table-note-type);
+  letter-spacing: var(--gds-table-note-type-letter-spacing);
+  text-transform: var(--gds-table-note-type-text-transform);
+  color: var(--gds-table-note-fg);
+}
+
+/* Row fills. Later rules win: striped, hover, selected, then the states the application sets. */
+.root[data-striped] .body .row:nth-child(even) > .cell {
+  background: var(--gds-table-row-striped-bg);
+}
+.body .row[data-editable]:hover > .cell {
+  background: var(--gds-table-row-hover-bg);
+}
+.body .row[data-selected] > .cell {
+  background: var(--gds-table-row-selected-bg);
+}
+.body .row[data-state='active'] > .cell,
+.row[data-state='active'] + .detail > .detailCell {
+  background: var(--gds-table-row-active-bg);
+}
+.body .row[data-state='expanded'] > .cell,
+.row[data-state='expanded'] + .detail > .detailCell {
+  background: var(--gds-table-row-expanded-bg);
+}
+
+/* The detail under a row: the line that closes the row sits under the detail. */
+.detailCell {
+  padding: var(--gds-table-detail-padding);
+  background: var(--gds-table-row-bg);
+  border-bottom: var(--gds-border-width-default) solid var(--gds-table-row-border);
+  text-align: start;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.detailCell[data-flush] {
+  padding: 0;
+}
+.body .row:has(+ .detail) > .cell {
+  border-bottom: 0;
+}
+
+/* Expanded: a rounded block with no line, its cells aligned at the top. */
+.body .row[data-state='expanded'] > .cell {
+  vertical-align: top;
+  border-bottom: 0;
+}
+.row[data-state='expanded'] > .cell:first-child {
+  border-start-start-radius: var(--gds-table-row-expanded-radius);
+}
+.row[data-state='expanded'] > .cell:last-child {
+  border-start-end-radius: var(--gds-table-row-expanded-radius);
+}
+.row[data-state='expanded']:not(:has(+ .detail)) > .cell:first-child {
+  border-end-start-radius: var(--gds-table-row-expanded-radius);
+}
+.row[data-state='expanded']:not(:has(+ .detail)) > .cell:last-child {
+  border-end-end-radius: var(--gds-table-row-expanded-radius);
+}
+.row[data-state='expanded'] + .detail > .detailCell {
+  padding-top: var(--gds-table-detail-expanded-padding-top);
+  border-bottom: 0;
+  border-end-start-radius: var(--gds-table-row-expanded-radius);
+  border-end-end-radius: var(--gds-table-row-expanded-radius);
+}
+.row[data-state='expanded'] + .detail > .detailCell[data-flush] {
+  padding-top: 0;
+}
+
+/* Total row: the strong line over it replaces the line under the last row. */
+.totalRow > .cell {
+  background: var(--gds-table-total-bg);
+  border-top: var(--gds-border-width-default) solid var(--gds-table-total-border);
+  font: var(--gds-table-total-type);
+  letter-spacing: var(--gds-table-total-type-letter-spacing);
+  text-transform: var(--gds-table-total-type-text-transform);
+}
+.totalRow > .cell[data-secondary] {
+  font: var(--gds-table-note-type);
+  letter-spacing: var(--gds-table-note-type-letter-spacing);
+  text-transform: var(--gds-table-note-type-text-transform);
+}
+.totalRow > .cell:first-child {
+  border-end-start-radius: var(--gds-table-total-radius);
+}
+.totalRow > .cell:last-child {
+  border-end-end-radius: var(--gds-table-total-radius);
+}
+.body:has(+ .foot) > :last-child > .cell,
+.body:has(+ .foot) > :last-child > .detailCell {
+  border-bottom: 0;
+}
+
+/* "No rows". */
 .empty {
   padding: var(--gds-space-inset-xl) var(--gds-table-cell-padding-x);
   text-align: center;

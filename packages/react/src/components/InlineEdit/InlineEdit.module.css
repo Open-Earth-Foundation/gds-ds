@@ -1,0 +1,206 @@
+/* A value in a row: label, the value on its underline, helper. The same look as InlineSelect. */
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-md);
+  min-width: 0;
+}
+.root[data-width='hug']:not([data-editing]) {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  max-width: 100%;
+}
+/* Off the screen, still read: the label stays the name of the value. */
+.labelRow[data-hidden] {
+  position: absolute;
+  width: var(--gds-border-width-default);
+  height: var(--gds-border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.label {
+  font: var(--gds-inline-edit-label-type);
+  letter-spacing: var(--gds-inline-edit-label-type-letter-spacing);
+  text-transform: var(--gds-inline-edit-label-type-text-transform);
+  color: var(--gds-inline-edit-label-fg);
+  white-space: nowrap;
+}
+
+/* The value and its underline: a button that opens the field, or plain text when read-only. */
+.display {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 0 var(--gds-space-gap-xs);
+  border: 0 solid var(--gds-inline-edit-underline);
+  border-bottom-width: var(--gds-border-width-default);
+  border-radius: 0;
+  background: transparent;
+  color: var(--gds-inline-edit-value-fg);
+  text-align: start;
+  transition: border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+button.display {
+  cursor: pointer;
+}
+.root[data-width='hug'] .display {
+  width: auto;
+}
+.display,
+.content {
+  align-items: baseline;
+  gap: var(--gds-space-gap-control);
+  min-width: 0;
+}
+.content {
+  display: flex;
+}
+.root[data-empty] .content {
+  align-items: center;
+}
+.value {
+  min-width: 0;
+  overflow: hidden;
+  font: var(--gds-inline-edit-value-type);
+  letter-spacing: var(--gds-inline-edit-value-type-letter-spacing);
+  text-transform: var(--gds-inline-edit-value-type-text-transform);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A value that is empty and has no placeholder keeps the height of one line. */
+.value:empty::before {
+  content: '\200b';
+}
+.root[data-empty] .value {
+  color: var(--gds-inline-edit-placeholder-fg);
+}
+.editIcon {
+  color: var(--gds-inline-edit-value-fg);
+}
+.suffix {
+  flex: none;
+  font: var(--gds-inline-edit-suffix-type);
+  letter-spacing: var(--gds-inline-edit-suffix-type-letter-spacing);
+  text-transform: var(--gds-inline-edit-suffix-type-text-transform);
+  color: var(--gds-inline-edit-suffix-fg);
+  white-space: nowrap;
+}
+
+.help {
+  margin: 0;
+  font: var(--gds-inline-edit-label-type);
+  letter-spacing: var(--gds-inline-edit-label-type-letter-spacing);
+  text-transform: var(--gds-inline-edit-label-type-text-transform);
+  color: var(--gds-inline-edit-help-fg);
+}
+
+/* States of the value. Later rules win: hover and empty, then read-only, then disabled. */
+button.display:hover,
+.root[data-empty] .display {
+  border-color: var(--gds-inline-edit-underline-hover);
+}
+.root[data-readonly] .display {
+  padding: 0;
+  border-width: 0;
+}
+.root[data-disabled] .display {
+  border-color: var(--gds-inline-edit-underline);
+  cursor: default;
+}
+.root[data-disabled] :is(.label, .value, .suffix, .editIcon, .help) {
+  color: var(--gds-inline-edit-fg-disabled);
+}
+
+/* Editing: the value becomes a field with Save and Cancel. */
+.editor {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  width: 100%;
+}
+/* Figma draws the border inside the box, so the padding gives the border's width back. */
+.field {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--gds-space-gap-control);
+  min-width: 0;
+  padding: calc(var(--gds-inline-edit-field-padding-y) - var(--gds-border-width-default))
+    calc(var(--gds-inline-edit-field-padding-x) - var(--gds-border-width-default));
+  border: var(--gds-border-width-default) solid var(--gds-inline-edit-field-border);
+  border-radius: var(--gds-inline-edit-field-radius);
+  background: var(--gds-inline-edit-field-bg);
+  color: var(--gds-inline-edit-field-fg);
+}
+/* Focus is the border at the focus width, drawn inward so the box does not move. */
+.field:focus-within {
+  outline: var(--gds-border-width-focus) solid var(--gds-inline-edit-field-border-focus);
+  outline-offset: calc(-1 * var(--gds-border-width-focus));
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: var(--gds-inline-edit-value-type);
+  letter-spacing: var(--gds-inline-edit-value-type-letter-spacing);
+  text-transform: var(--gds-inline-edit-value-type-text-transform);
+  /* The box shows the focus, not the input inside it. */
+  outline: none;
+}
+
+/* Save and Cancel are `Button` at size sm, primary and secondary. They keep their width in the row. */
+.save,
+.cancel {
+  flex: none;
+}
+
+/* On the inverse layer. Same rules, the inverse aliases. */
+.root[data-on='inverse'] .label {
+  color: var(--gds-inline-edit-inverse-label-fg);
+}
+.root[data-on='inverse'] .help {
+  color: var(--gds-inline-edit-inverse-help-fg);
+}
+.root[data-on='inverse'] .suffix {
+  color: var(--gds-inline-edit-inverse-suffix-fg);
+}
+.root[data-on='inverse'] .display {
+  border-color: var(--gds-inline-edit-inverse-underline);
+  color: var(--gds-inline-edit-inverse-value-fg);
+}
+.root[data-on='inverse'] .editIcon {
+  color: var(--gds-inline-edit-inverse-value-fg);
+}
+.root[data-on='inverse'][data-empty] .value {
+  color: var(--gds-inline-edit-inverse-placeholder-fg);
+}
+.root[data-on='inverse'] button.display:hover,
+.root[data-on='inverse'][data-empty] .display {
+  border-color: var(--gds-inline-edit-inverse-underline-hover);
+}
+.root[data-on='inverse'][data-disabled] .display {
+  border-color: var(--gds-inline-edit-inverse-underline);
+}
+.root[data-on='inverse'][data-disabled] :is(.label, .value, .suffix, .editIcon, .help) {
+  color: var(--gds-inline-edit-inverse-fg-disabled);
+}
+.root[data-on='inverse'] .field {
+  border-color: var(--gds-inline-edit-inverse-field-border);
+  background: var(--gds-inline-edit-inverse-field-bg);
+  color: var(--gds-inline-edit-inverse-field-fg);
+}
+.root[data-on='inverse'] .field:focus-within {
+  outline-color: var(--gds-inline-edit-inverse-field-border-focus);
+}

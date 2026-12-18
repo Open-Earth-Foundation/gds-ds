@@ -13,12 +13,12 @@ button.gds-convert-trigger[aria-label][data-disabled][data-popup-open]
 
 ## Props
 
-| Prop         | Values                                       | Default  |
-| ------------ | -------------------------------------------- | -------- |
-| `aria-label` | string. What the button does                 | required |
-| `disabled`   | boolean                                      | `false`  |
-| `render`     | Base UI render prop                          |          |
-| `onClick`    | and every other attribute of a `<button>`    |          |
+| Prop         | Values                                    | Default  |
+| ------------ | ----------------------------------------- | -------- |
+| `aria-label` | string. What the button does              | required |
+| `disabled`   | boolean                                   | `false`  |
+| `render`     | Base UI render prop                       |          |
+| `onClick`    | and every other attribute of a `<button>` |          |
 
 The icon is fixed: `convert`.
 

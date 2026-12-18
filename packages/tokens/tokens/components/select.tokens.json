@@ -1,0 +1,240 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of select (the Figma component Dropdown): the trigger reads the input aliases; these are the list it opens (Figma Menu, Type=Listbox, and Menu item, Size=Compact), which bind tier 2 variables directly. References tier 2 only.",
+  "select": {
+    "popup": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.default.base}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.subtle}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.container}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "elevation": {
+        "$type": "shadow",
+        "$value": "{elevation.float}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.inset.xs}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{space.gap.sm}",
+        "$description": "The gap between the field and the list.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.reveal}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "option": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.gap.control}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.inset.control}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding-y": {
+        "$type": "dimension",
+        "$value": "{space.inset.sm}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.body-s}",
+        "$description": "The label and the second line.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "meta-type": {
+        "$type": "typography",
+        "$value": "{type.label}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "description-fg": {
+        "$type": "color",
+        "$value": "{color.content.default.secondary}",
+        "$description": "The second line and the meta.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{size.icon.md}",
+        "$description": "The check.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "group-label": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.secondary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.label-s}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.inset.control}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding-top": {
+        "$type": "dimension",
+        "$value": "{space.inset.control}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding-bottom": {
+        "$type": "dimension",
+        "$value": "{space.inset.xs}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "inverse": {
+      "popup": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.surface.inverse.subtle}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.line.border.on-inverse-subtle}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
+      },
+      "option": {
+        "description-fg": {
+          "$type": "color",
+          "$value": "{color.content.on-inverse.secondary}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
+      },
+      "group-label": {
+        "fg": {
+          "$type": "color",
+          "$value": "{color.content.on-inverse.secondary}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+/* The card. Closed: a thin quiet border. The look is the one of the section cards. */
+.root {
+  position: relative;
+  overflow: hidden;
+  border: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
+  border-radius: var(--gds-radius-container);
+  background: var(--gds-color-surface-default-base);
+  color: var(--gds-color-content-default-primary);
+  transition: border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+
+/* Hover: the head takes the tint and the border goes strong. */
+.root:has(.trigger:hover) {
+  border-color: var(--gds-color-line-border-strong);
+}
+
+/* Open: the border is the active line at the active width.
+   The second half of the width is drawn over the card, so the content does not move. */
+.root[data-open] {
+  border-color: var(--gds-color-line-border-active);
+}
+.root[data-open]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: calc(var(--gds-border-width-active) - var(--gds-border-width-default)) solid
+    var(--gds-color-line-border-active);
+  border-radius: calc(var(--gds-radius-container) - var(--gds-border-width-default));
+  pointer-events: none;
+}
+
+/* Focus: the card shows it, not the button inside. Closed, the border becomes the focus line,
+   drawn inward. Open, the border already has that colour, so the ring sits outside the card. */
+.root:has(.trigger:focus-visible) {
+  outline: var(--gds-border-width-focus) solid var(--gds-color-line-focus);
+  outline-offset: calc(-1 * var(--gds-border-width-focus));
+}
+.root[data-open]:has(.trigger:focus-visible) {
+  outline-offset: var(--gds-focus-ring-offset);
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* The head is one button. */
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-md);
+  width: 100%;
+  padding: var(--gds-space-inset-lg);
+  border: 0;
+  background: var(--gds-color-interactive-item-bg);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+.trigger:hover {
+  background: var(--gds-color-interactive-item-bg-hover);
+}
+.trigger:focus-visible {
+  outline: none;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gds-space-gap-sm) var(--gds-space-gap-control);
+  min-width: 0;
+}
+.title {
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+  overflow-wrap: anywhere;
+}
+.tag,
+.sectorTag {
+  display: inline-flex;
+  flex: none;
+}
+.linkedTarget {
+  flex: none;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+  text-align: end;
+}
+
+/* The chevron points down when closed and up when open. */
+.chevron {
+  transition: transform var(--gds-motion-duration-reveal) var(--gds-motion-easing-standard);
+}
+.trigger[data-panel-open] .chevron {
+  transform: rotate(180deg);
+}
+
+/* The panel opens by growing its one grid row, so no height is measured or written. */
+.panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--gds-motion-duration-reveal) var(--gds-motion-easing-enter);
+}
+.panel[hidden] {
+  display: none;
+}
+.panel[data-starting-style],
+.panel[data-ending-style] {
+  grid-template-rows: 0fr;
+}
+.panel[data-ending-style] {
+  transition-timing-function: var(--gds-motion-easing-exit);
+}
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.body {
+  padding: var(--gds-space-inset-lg);
+  border-top: var(--gds-border-width-default) solid var(--gds-color-line-divider-default);
+}
