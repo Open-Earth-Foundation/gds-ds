@@ -4,7 +4,8 @@
     "key": "9GqW7XCrmBZMiABaC4AHJd",
     "name": "Digital Service Prototype _ Shared",
     "page": "878:20880",
-    "exported": "2026-12-18"
+    "exported": "2026-12-18",
+    "codeNames": "On 2026-12-18 the 49 variables without a WEB code name got one in the Figma file, following the file's pattern var(--gds-<path>). Read back from Figma: 450 of 450 follow the pattern."
   },
   "collections": [
     {
@@ -1952,7 +1953,7 @@
           "values": {
             "Value": 520
           },
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-size-px-520)",
           "scopes": []
         },
         {
@@ -1961,7 +1962,7 @@
           "values": {
             "Value": 1040
           },
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-size-px-1040)",
           "scopes": []
         },
         {
@@ -1970,7 +1971,7 @@
           "values": {
             "Value": 2.5
           },
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-border-width-2-5)",
           "scopes": []
         },
         {
@@ -1979,7 +1980,7 @@
           "values": {
             "Value": 320
           },
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-size-px-320)",
           "scopes": []
         },
         {
@@ -1988,7 +1989,7 @@
           "values": {
             "Value": 400
           },
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-size-px-400)",
           "scopes": []
         },
         {
@@ -1997,7 +1998,7 @@
           "values": {
             "Value": "#f7f5f214"
           },
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-alpha-neutral-1-8)",
           "scopes": []
         },
         {
@@ -2006,7 +2007,7 @@
           "values": {
             "Value": 312
           },
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-size-px-312)",
           "scopes": []
         }
       ]
@@ -2502,7 +2503,7 @@
             "Value": "@size/px/520"
           },
           "description": "Small modal width — focused tasks: log in, app menu, confirmations",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-size-modal-sm)",
           "scopes": ["WIDTH_HEIGHT"]
         },
         {
@@ -2512,7 +2513,7 @@
             "Value": "@size/px/1040"
           },
           "description": "Large modal width — two-column or data-heavy dialogs: import, review",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-size-modal-lg)",
           "scopes": ["WIDTH_HEIGHT"]
         },
         {
@@ -2522,7 +2523,7 @@
             "Value": "@border/width/2"
           },
           "description": "Data lines and point markers in charts (reported values).",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-border-width-chart-line)",
           "scopes": ["STROKE_FLOAT"]
         },
         {
@@ -2532,7 +2533,7 @@
             "Value": "@border/width/2-5"
           },
           "description": "Dotted projection / target lines in charts.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-border-width-chart-projection)",
           "scopes": ["STROKE_FLOAT"]
         },
         {
@@ -2542,7 +2543,7 @@
             "Value": "@size/px/320"
           },
           "description": "Small dialog / popover anchored to a control (confirmations, short pickers).",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-size-dialog-sm)",
           "scopes": ["WIDTH_HEIGHT"]
         },
         {
@@ -2552,7 +2553,7 @@
             "Value": "@size/px/400"
           },
           "description": "Medium dialog / popover anchored to a control (e.g. unit converter on an inline value).",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-size-dialog-md)",
           "scopes": ["WIDTH_HEIGHT"]
         },
         {
@@ -2562,7 +2563,7 @@
             "Value": "@size/px/312"
           },
           "description": "Width of a tooltip (312).",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-size-tooltip-max)",
           "scopes": ["WIDTH_HEIGHT"]
         },
         {
@@ -2572,7 +2573,7 @@
             "Value": "@border/width/2"
           },
           "description": "Border of a selected element (e.g. a selected card or option), 2 px.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-border-width-selected)",
           "scopes": ["STROKE_FLOAT"]
         },
         {
@@ -2582,7 +2583,7 @@
             "Value": "@border/width/2"
           },
           "description": "Border width of an active (open / expanded) container, 2 px.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-border-width-active)",
           "scopes": ["STROKE_FLOAT"]
         }
       ]
@@ -3168,7 +3169,7 @@
             "Light": "@color/neutral/10"
           },
           "description": "Strong rule: table header and table end",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-line-divider-strong)",
           "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
         },
         {
@@ -3178,7 +3179,7 @@
             "Light": "@color/alpha/neutral-0/0"
           },
           "description": "Clickable non-button surface (menu item, row, card header): resting background.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-item-bg)",
           "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
@@ -3188,7 +3189,7 @@
             "Light": "@color/neutral/1"
           },
           "description": "Hover on a clickable non-button surface. Lighter than the subtle-button hover.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-item-bg-hover)",
           "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
@@ -3198,7 +3199,7 @@
             "Light": "@color/neutral/2"
           },
           "description": "Pressed state of a clickable non-button surface.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-item-bg-active)",
           "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
@@ -3208,7 +3209,7 @@
             "Light": "@color/neutral/2"
           },
           "description": "Selected item (menu option with check, selected card with its selected border). Stronger than bg-hover so the two never look alike.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-item-bg-selected)",
           "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
@@ -3218,7 +3219,7 @@
             "Light": "@color/neutral/10"
           },
           "description": "Text and icons on a clickable non-button surface.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-item-fg)",
           "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
@@ -3228,7 +3229,7 @@
             "Light": "@color/neutral/4"
           },
           "description": "Text and icons of a disabled item.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-item-fg-disabled)",
           "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
@@ -3238,7 +3239,7 @@
             "Light": "@color/alpha/neutral-0/0"
           },
           "description": "Clickable non-button surface on an inverse background: resting.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-item-on-inverse-bg)",
           "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
@@ -3248,7 +3249,7 @@
             "Light": "@color/alpha/neutral-1/8"
           },
           "description": "Hover on inverse.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-item-on-inverse-bg-hover)",
           "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
@@ -3258,7 +3259,7 @@
             "Light": "@color/alpha/neutral-1/16"
           },
           "description": "Pressed on inverse.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-item-on-inverse-bg-active)",
           "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
@@ -3268,7 +3269,7 @@
             "Light": "@color/alpha/neutral-1/16"
           },
           "description": "Selected on inverse, together with a check.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-item-on-inverse-bg-selected)",
           "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
@@ -3278,7 +3279,7 @@
             "Light": "@color/neutral/1"
           },
           "description": "Text and icons on inverse.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-item-on-inverse-fg)",
           "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
@@ -3288,7 +3289,7 @@
             "Light": "@color/neutral/4"
           },
           "description": "Disabled text and icons on inverse.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-item-on-inverse-fg-disabled)",
           "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
         },
         {
@@ -3298,7 +3299,7 @@
             "Light": "@color/neutral/0"
           },
           "description": "Background of an editable field (Input, Dropdown, inline fields in focus).",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-bg)",
           "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
@@ -3308,7 +3309,7 @@
             "Light": "@color/neutral/2"
           },
           "description": "Background of a disabled field.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-bg-disabled)",
           "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
@@ -3318,7 +3319,7 @@
             "Light": "@color/neutral/2"
           },
           "description": "Border of a field at rest (empty or filled).",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-border)",
           "scopes": ["STROKE_COLOR"]
         },
         {
@@ -3328,7 +3329,7 @@
             "Light": "@color/neutral/10"
           },
           "description": "Border of a field on hover.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-border-hover)",
           "scopes": ["STROKE_COLOR"]
         },
         {
@@ -3338,7 +3339,7 @@
             "Light": "@color/azure/7"
           },
           "description": "Border of a field in focus or open (Dropdown).",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-border-focus)",
           "scopes": ["STROKE_COLOR"]
         },
         {
@@ -3348,7 +3349,7 @@
             "Light": "@color/neutral/10"
           },
           "description": "Value typed or chosen in a field.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-fg)",
           "scopes": ["TEXT_FILL"]
         },
         {
@@ -3358,7 +3359,7 @@
             "Light": "@color/neutral/7"
           },
           "description": "Placeholder text in an empty field.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-fg-placeholder)",
           "scopes": ["TEXT_FILL"]
         },
         {
@@ -3368,7 +3369,7 @@
             "Light": "@color/neutral/4"
           },
           "description": "Text in a disabled field.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-fg-disabled)",
           "scopes": ["TEXT_FILL"]
         },
         {
@@ -3378,7 +3379,7 @@
             "Light": "@color/neutral/9"
           },
           "description": "Field background on an inverse surface.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-on-inverse-bg)",
           "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
@@ -3388,7 +3389,7 @@
             "Light": "@color/neutral/10"
           },
           "description": "Disabled field on inverse: sinks into the surface.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-on-inverse-bg-disabled)",
           "scopes": ["FRAME_FILL", "SHAPE_FILL"]
         },
         {
@@ -3398,7 +3399,7 @@
             "Light": "@color/alpha/neutral-1/16"
           },
           "description": "Field border on inverse at rest.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-on-inverse-border)",
           "scopes": ["STROKE_COLOR"]
         },
         {
@@ -3408,7 +3409,7 @@
             "Light": "@color/alpha/neutral-0/40"
           },
           "description": "Field border on inverse on hover.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-on-inverse-border-hover)",
           "scopes": ["STROKE_COLOR"]
         },
         {
@@ -3418,7 +3419,7 @@
             "Light": "@color/azure/7"
           },
           "description": "Field border on inverse in focus or open.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-on-inverse-border-focus)",
           "scopes": ["STROKE_COLOR"]
         },
         {
@@ -3428,7 +3429,7 @@
             "Light": "@color/neutral/1"
           },
           "description": "Value in a field on inverse.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-on-inverse-fg)",
           "scopes": ["TEXT_FILL"]
         },
         {
@@ -3438,7 +3439,7 @@
             "Light": "@color/neutral/4"
           },
           "description": "Placeholder in a field on inverse.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-on-inverse-fg-placeholder)",
           "scopes": ["TEXT_FILL"]
         },
         {
@@ -3448,7 +3449,7 @@
             "Light": "@color/neutral/6"
           },
           "description": "Text in a disabled field on inverse (dimmer than the placeholder).",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-interactive-field-on-inverse-fg-disabled)",
           "scopes": ["TEXT_FILL"]
         },
         {
@@ -3458,7 +3459,7 @@
             "Light": "@color/neutral/10"
           },
           "description": "Border of a selected element on a default surface (e.g. selected card or option). Use with border/width/selected.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-line-border-selected)",
           "scopes": ["STROKE_COLOR"]
         },
         {
@@ -3468,7 +3469,7 @@
             "Light": "@color/neutral/1"
           },
           "description": "Border of a selected element on an inverse surface. Use with border/width/selected.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-line-border-selected-on-inverse)",
           "scopes": ["STROKE_COLOR"]
         },
         {
@@ -3478,7 +3479,7 @@
             "Light": "@color/azure/7"
           },
           "description": "Border of an active (open / expanded) container. Same colour as focus. Use with border/width/active.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-line-border-active)",
           "scopes": ["STROKE_COLOR"]
         },
         {
@@ -3488,7 +3489,7 @@
             "Light": "@color/azure/7"
           },
           "description": "Border of an active (open / expanded) container on an inverse surface. Same colour as focus.",
-          "codeSyntax": null,
+          "codeSyntax": "var(--gds-color-line-border-active-on-inverse)",
           "scopes": ["STROKE_COLOR"]
         }
       ]
