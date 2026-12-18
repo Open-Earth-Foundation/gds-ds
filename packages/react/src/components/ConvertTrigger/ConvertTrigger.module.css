@@ -1,0 +1,42 @@
+/* A quiet square button the size of a checkbox, for the inside of an inline value. */
+.root {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--gds-size-control-check);
+  height: var(--gds-size-control-check);
+  padding: 0;
+  border: 0;
+  border-radius: var(--gds-radius-small);
+  cursor: pointer;
+  background: var(--gds-color-interactive-item-bg);
+  color: var(--gds-color-content-default-secondary);
+  vertical-align: middle;
+  transition:
+    background-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+/* The pointer target reaches a hairline past each edge, so it is easier to hit than it looks. */
+.root::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--gds-space-gap-hairline));
+}
+
+/* Hover, and open while its dialog is open. */
+.root:hover,
+.root[data-popup-open] {
+  background: var(--gds-color-interactive-item-bg-hover);
+  color: var(--gds-color-content-default-primary);
+}
+.root:active {
+  background: var(--gds-color-interactive-item-bg-active);
+  color: var(--gds-color-content-default-primary);
+}
+.root[data-disabled] {
+  cursor: not-allowed;
+  background: var(--gds-color-interactive-item-bg);
+  color: var(--gds-color-interactive-item-fg-disabled);
+}

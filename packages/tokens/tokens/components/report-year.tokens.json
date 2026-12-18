@@ -1,0 +1,163 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of report-year: the Figma component has no variables of its own. References tier 2 only.",
+  "report-year": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.xs}",
+      "$description": "Between the year and the label.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "carried-in": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.default.base}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.subtle}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border.width.focus}",
+        "$description": "2: Figma binds the ring of Carried in to border/width/focus.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "no-report": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.default.base}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.subtle}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border.width.control}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.interactive.disabled.fg}",
+        "$description": "Muted: there is nothing to open for this year.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "approved": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.tool.base}",
+        "$description": "Follows the tool of the region.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.on-tool.primary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "draft": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.default.base}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.strong}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border.width.default}",
+        "$description": "The ring of Draft is dashed.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

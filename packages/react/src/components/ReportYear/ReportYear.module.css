@@ -1,0 +1,52 @@
+/* A disc. 168 in Figma is a bare number with no size role: three large controls (56) is the same length. */
+.root {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gds-report-year-gap);
+  width: calc(var(--gds-size-control-lg) * 3);
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-style: solid;
+  border-radius: var(--gds-report-year-radius);
+  text-align: center;
+}
+.root[data-state='carried-in'] {
+  border-width: var(--gds-report-year-carried-in-border-width);
+  border-color: var(--gds-report-year-carried-in-border);
+  background: var(--gds-report-year-carried-in-bg);
+  color: var(--gds-report-year-carried-in-fg);
+}
+.root[data-state='no-report'] {
+  border-width: var(--gds-report-year-no-report-border-width);
+  border-color: var(--gds-report-year-no-report-border);
+  background: var(--gds-report-year-no-report-bg);
+  color: var(--gds-report-year-no-report-fg);
+}
+.root[data-state='approved'] {
+  border-style: none;
+  background: var(--gds-report-year-approved-bg);
+  color: var(--gds-report-year-approved-fg);
+}
+.root[data-state='draft'] {
+  border-style: dashed;
+  border-width: var(--gds-report-year-draft-border-width);
+  border-color: var(--gds-report-year-draft-border);
+  background: var(--gds-report-year-draft-bg);
+  color: var(--gds-report-year-draft-fg);
+}
+
+.year {
+  margin: 0;
+  font: var(--gds-type-number-s);
+  letter-spacing: var(--gds-type-number-s-letter-spacing);
+  text-transform: var(--gds-type-number-s-text-transform);
+}
+.label {
+  margin: 0;
+  font: var(--gds-type-label-s);
+  letter-spacing: var(--gds-type-label-s-letter-spacing);
+  text-transform: var(--gds-type-label-s-text-transform);
+}

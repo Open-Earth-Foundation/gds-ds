@@ -1,0 +1,38 @@
+.root {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-md);
+  color: var(--gds-color-content-default-primary);
+}
+
+/* The icon is 20 and the first line 24: it sits a hair down, on the middle of that line. */
+.icon {
+  margin-block-start: var(--gds-space-gap-hairline);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+}
+.meta {
+  margin: 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.link,
+.tag {
+  display: flex;
+  max-width: 100%;
+}
