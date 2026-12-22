@@ -80,10 +80,10 @@ The report says which of the three starting points that prototype is at and how 
 
 ## What has not happened
 
-- Nothing is pushed. No pull request. `main`, the published packages and the public Storybook are as they were.
 - The Prototype Lab is not touched.
 - In Figma, only the 49 code names were filled. Nothing visual.
+- No application has been moved to 1.0.
 
 ## After the review
 
-Say what to change; it is done on the branch. Then the next step is stage 2 of the rollout: push the branch as a draft pull request, which publishes nothing.
+The development team approved the release on 22 December 2026. What a review finds from here goes into a 1.0.x patch through the usual pull request and changeset.

@@ -15,7 +15,7 @@ The published site, https://open-earth-foundation.github.io/gds-ds/, is this rep
 In the repository, next to the code:
 
 - [`handoff-1.0.md`](./handoff-1.0.md): for developers. What 1.0 is, how to install and import it, how to move from 0.1.2.
-- [`rollout-1.0.md`](./rollout-1.0.md): how 1.0 goes out next to 0.1.2: the stages, the prerelease, who decides.
+- [`rollout-1.0.md`](./rollout-1.0.md): how 1.0 went out and how applications move to it: the stages, what is left, who decides.
 - [`review-1.0.md`](./review-1.0.md): the guide for reviewing the 1.0 branch in Storybook before it is pushed.
 - [`figma-parity.md`](./figma-parity.md): the 1508 Figma file against the code, component by component, what is not in Figma, and the open points for 1508.
 - [`figma-parity-tokens.md`](./figma-parity-tokens.md): the same for tokens, generated from the build: matches, old names, changed values, contrast as delivered.

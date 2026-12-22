@@ -2,18 +2,18 @@
 
 1.0 changes how every screen looks. Some prototypes already carry the 1508 brand, some carry the interim one, some are on 0.1.2. So 1.0 does not replace 0.1.2 in one step: it is published next to it, and each application moves when it is ready.
 
-This page is the plan. Stage 0 is done. Everything after it waits for Carlos's review and go-ahead; the workflow changes named below are proposals and are not made.
+**Decision, 22 December 2026.** The development team approved releasing 1.0.0 directly, so the prerelease in stage 2 was not used: 1.0.0 is the default version, and an application moves by asking for it. Stages 0, 1 and 5 are what happened; stage 3 (moving applications) and stage 4 (the Prototype Lab) are what is left. Stage 2 is kept below as the route that was considered.
 
 ## Where things are
 
-| Thing                         | State                                                                                  |
-| ----------------------------- | -------------------------------------------------------------------------------------- |
-| Branch `feature/gds-1.0-1508` | Local only. Not pushed. Holds all of 1.0: tokens, components, docs, the migration tool |
-| `main`                        | 0.1.x. The team keeps shipping from it. Already merged into the branch (18 Dec 2026)   |
-| Published packages            | 0.1.2. `pnpm add` gives 0.1.2                                                          |
-| Public Storybook              | Built from `main`: shows 0.1.x                                                         |
-| Figma (1508 file)             | One change made: the 49 missing code names. Nothing visual                             |
-| Prototype Lab                 | Not touched                                                                            |
+| Thing                         | State                                                                               |
+| ----------------------------- | ----------------------------------------------------------------------------------- |
+| Branch `feature/gds-1.0-1508` | Merged into `main` with pull request 20                                             |
+| `main`                        | 1.0. New work lands here                                                            |
+| Published packages            | 1.0.0 is `latest`. 0.1.2 stays installable; `^0.1.2` does not move to 1.0 by itself |
+| Public Storybook              | Built from `main`: shows 1.0                                                        |
+| Figma (1508 file)             | One change made: the 49 missing code names. Nothing visual                          |
+| Prototype Lab                 | Not touched                                                                         |
 
 ## Stages
 
@@ -25,7 +25,7 @@ All work on `feature/gds-1.0-1508`, committed locally. `main` merged in, so the 
 
 Carlos reviews before anything leaves the machine: [review-1.0.md](./review-1.0.md) lists what to open in Storybook and what to look for. Changes from the review are made on the branch.
 
-### Stage 2. Push the branch as a draft pull request, and publish a prerelease
+### Stage 2. A draft pull request, and a prerelease (the prerelease was not used)
 
 Pushing the branch and opening a **draft** pull request publishes nothing: CI runs the checks and attaches the built Storybook to the run (artifact `storybook`, kept 14 days). The release and site workflows run on `main` only.
 
@@ -94,23 +94,21 @@ The other way is changesets' prerelease mode (`changeset pre enter next`). It ne
 
 Each application starts from one of three points. `pnpm exec gds-migrate src` says which, and lists what to change ([handoff-1.0.md, section 6](./handoff-1.0.md#6-moving-an-application)).
 
-| Starting point                   | What it has                                                      | What the move is                                                                                                          |
-| -------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| On 0.1.2                         | Placeholder colours, 0.1 components                              | Install `@next`. It builds at once (old names still resolve). Run `gds-migrate --write`, then check sizes by eye          |
-| On the interim brand preview     | Navy text, yellow primary, 6px corners; about 50 names 1.0 lacks | Install `@next`, run `gds-migrate --write`, then decide the listed names one by one; replace the three removed components |
-| Already on the 1508 look by hand | Its own CSS that copies the Figma values                         | Replace hand-made parts with GDS components as they are touched; set `data-gds-tool`                                      |
+| Starting point                   | What it has                                                      | What the move is                                                                                                        |
+| -------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| On 0.1.2                         | Placeholder colours, 0.1 components                              | Install 1.0.0. It builds at once (old names still resolve). Run `gds-migrate --write`, then check sizes by eye          |
+| On the interim brand preview     | Navy text, yellow primary, 6px corners; about 50 names 1.0 lacks | Install 1.0.0, run `gds-migrate --write`, then decide the listed names one by one; replace the three removed components |
+| Already on the 1508 look by hand | Its own CSS that copies the Figma values                         | Replace hand-made parts with GDS components as they are touched; set `data-gds-tool`                                    |
 
-Suggested order: one application of each kind first, the smallest of each. What they find goes back into the branch and into the next `@next`.
-
-An application that has moved pins the `@next` version it tested (`1.0.0-next.20270112…`), not the tag, so a later prerelease cannot change it unasked.
+Suggested order: one application of each kind first, the smallest of each. What they find goes into a 1.0.x patch.
 
 ### Stage 4. Prototype Lab
 
 The lab mirrors GDS, so it follows GDS: 1.0 comes in as its own look next to the current one, not as the default, and the new components are added there after they are reviewed here. Two things to fix in the lab when that starts: `tools/sync-gds.py` keeps only the first `:root` block, so the tool colours would be dropped; and the current preview mapping reads about 50 interim names that 1.0 does not have.
 
-### Stage 5. 1.0.0 becomes the default
+### Stage 5. 1.0.0 becomes the default (22 December 2026)
 
-When the applications that matter have moved:
+Done ahead of stage 3, with the development team's approval:
 
 1. Merge `main` into the branch one last time, then the pull request into `main`.
 2. The release workflow opens "Version packages" with 1.0.0 for the three packages. Merging it publishes 1.0.0 as `latest`, tags `v1.0.0`, and the public Storybook shows 1.0.
@@ -125,8 +123,7 @@ When the applications that matter have moved:
 
 ## Decisions that are Carlos's
 
-1. Go-ahead to push the branch and open the draft pull request.
-2. The prerelease route (the snapshot workflow above, or another).
-3. Which application moves first.
-4. When 1.0.0 becomes the default.
-5. When the lab takes 1.0.
+1. Which application moves first, and who owns each move.
+2. Whether a `release/0.1` line is kept for applications that cannot move yet (stage 5, point 3).
+3. When the lab takes 1.0.
+4. What goes to 1508 from the open points in [figma-parity.md](./figma-parity.md#open-points-for-1508).

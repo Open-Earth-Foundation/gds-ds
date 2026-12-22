@@ -13,10 +13,10 @@ GDS 1.0 is the design system 1508 delivered in Figma, in code: the same tokens u
 The packages are on GitHub Packages, private to the OEF organisation. The `.npmrc` lines and the Actions access each repository needs are in [releasing.md](./releasing.md#where-consumers-get-the-packages).
 
 ```bash
-pnpm add @open-earth-foundation/gds-tokens@next @open-earth-foundation/gds-react@next
+pnpm add @open-earth-foundation/gds-tokens@1 @open-earth-foundation/gds-react@1
 ```
 
-`@next` is the 1.0 prerelease; it exists once the first one is published ([rollout-1.0.md](./rollout-1.0.md), stage 2). When 1.0.0 becomes the default, drop the tag. Charts: add `@open-earth-foundation/gds-charts@next` and `highcharts`.
+1.0.0 is the default version. An application on `^0.1.2` stays on 0.1 until it asks for 1.0: nothing upgrades by itself. Charts: add `@open-earth-foundation/gds-charts@1` and `highcharts`.
 
 ## 2. Import
 
