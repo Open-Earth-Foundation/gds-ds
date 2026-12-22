@@ -185,7 +185,7 @@ These are as 1508 delivered them. GDS has not changed a Figma value; where code 
 - No error state on inputs and no status colours in Figma: `error` on fields, `Alert`, `Badge` and the `destructive` button are GDS's own.
 - The field border is fainter than the 3:1 a control outline needs. Do not rely on the border alone to show a field; keep the label.
 - White text on the selected item of the tool ground is below 4.5:1 in six tools.
-- Most Figma components show no hover, focus, pressed or disabled state. Code has them, built from the state tokens the file does have.
+- Figma draws hover, focus and disabled for fields, rows and cards. For Button (beyond its open dropdown), Button icon, Link, Checkbox, Step and Period switch it draws none. Code has them, built from the state tokens the file does have.
 - Stories of the 1508 components are in English. The six components the team wrote for 0.1 follow the Language switch.
 
 ## 11. Questions

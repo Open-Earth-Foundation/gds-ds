@@ -147,7 +147,7 @@ Nothing below was fixed by changing a Figma value. Each line says what the file 
 
 ### The file as a whole
 
-1. **States are mostly not drawn.** Button, Button icon, Checkbox, Step, Period switch, Link and Input show no hover, focus, pressed or disabled variant (some have the tokens). Code builds them from the state tokens that exist.
+1. **Interaction states are drawn for fields, rows and cards, not for the basic controls.** 15 components have state variants: Input and Dropdown (hover, focus, filled, disabled), the inline fields, Field row, Table row, Inline value, Menu item, the section and action cards, Tool switcher and Convert trigger. Button has one, `Dropdown open` with its ring, and no hover, pressed, focus or disabled. Button icon, Link, Checkbox, Step and Period switch have none of the four (some have the tokens). Code builds the missing ones from the state tokens that exist.
 2. **No error or invalid state** on Input, Dropdown and the inline fields; no required marker. Code: `error` on fields, from the gds-only critical status colour.
 3. **No status colours** (critical, warning, success, info) beyond `status/ready`. Code keeps its own, and `Alert`, `Badge` and the `destructive` button use them. Their hues overlap tool hues: green is Plan, orange is Risk Assessment, purple is Knowledge.
 4. **No Radio, Switch, Tabs, plain Card or modal body.** Code keeps its own, as siblings of Checkbox, Steps and Popover.
