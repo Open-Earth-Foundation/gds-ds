@@ -111,7 +111,7 @@ Figma has no description for `Top bar` or `Top bar / Context`. These rules are o
 - The city is a paragraph, not a heading. The page's `h1` is in `PageHeader`.
 - The initials in the avatar are hidden from assistive technology when the name is written beside it. `TopBar.Avatar` with `label` is an image with that name.
 - With `homeHref` the lockup is one link named by the tool name and the tagline; the logo is a link named "GCoM Digital Service".
-- The focus ring takes the text colour of the tool ground, because the default ring colour can equal the ground.
+- The focus ring takes the text colour of the tool ground, because the default ring colour can equal the ground. This holds for everything the bar holds, also a control passed as `start`, `toolSwitcher`, `account` or `signIn`.
 - `tagline`, `navLabel` and every text you pass are in the language of the page. The component holds English defaults only.
 
 ## Differences from Figma
@@ -127,4 +127,4 @@ Figma has no description for `Top bar` or `Top bar / Context`. These rules are o
 - `status` on `TopBar.Context`. Figma has a text property `Status` ("WORKING") and no layer that shows it. It is a third line in `type.label`.
 - `homeHref`, `account.href`, and the underline of a link under the pointer.
 - `TopBar.Avatar` as a part of its own, for an account control you build (a menu trigger). Figma draws no account menu.
-- Narrow screens. Figma draws the bar at 1408 only. Under 64rem the name beside the avatar and the words of the lockup leave the screen and stay for assistive technology.
+- Narrow screens. Figma draws the bar at 1408 only. Under 64rem the name beside the avatar and the words of the lockup leave the screen and stay for assistive technology. Under 48rem the lines beside the city leave the screen in the same way, the tool switcher cuts its name with an ellipsis, and links that do not fit move to a second line. The bar never makes the page scroll sideways, down to 320 wide.

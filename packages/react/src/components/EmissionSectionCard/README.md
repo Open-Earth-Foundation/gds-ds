@@ -32,7 +32,8 @@ div.gds-emission-section-card[data-figure][data-empty][data-open | data-closed]
       span.gds-emission-section-card__value + span.gds-emission-section-card__unit?   (number)
       span.gds-emission-section-card__status                                          (muted)
     svg.gds-icon.gds-emission-section-card__chevron
-  div.gds-emission-section-card__body                  (only when open)
+  div.gds-emission-section-card__panel                 (only when open)
+    div.gds-emission-section-card__clip > div.gds-emission-section-card__body
     children
     p.gds-emission-section-card__empty + div.gds-emission-section-card__empty-action?   (when empty)
 ```
@@ -113,12 +114,12 @@ The focus ring is drawn around the whole card, with the global ring tokens.
 - **Border of State = Empty.** As Figma draws it: `color.line.border.strong`, where an open card with content has `color.line.border.active`. Figma binds its width to `border.width.focus`; code uses `border.width.active`, which has the same value, because this is not a focus ring.
 - **Chevron.** Figma swaps `chevron-down` for `chevron-up`. Code turns one `chevron-down` over.
 - **Body gap.** Figma sets `space.gap.md` between children of the body. Code sets it only between the empty message and its action. The body holds one slot, and content brings its own spacing.
-- **Meta and title wrap.** Figma keeps the meta line on one line. In code it wraps when the card is narrow.
+- **Meta and title wrap.** Figma keeps the meta line on one line. In code it wraps when the card is narrow. The text keeps a width of at least 200 (a quarter of `size.measure.text`): in a pane too narrow for the text and the figure side by side, the figure moves under the text and the chevron stays at the end of that line.
 - **Empty is not a state of its own.** An empty card can be closed. Figma draws Empty open only.
 
 ## Not in Figma
 
 - **Hover.** The header takes `color.interactive.item.bg-hover` and a closed card takes `color.line.border.strong`, as Selectable section card does.
 - **Focus.** The global focus ring around the card.
-- **Opening.** The body fades in over `motion.duration.reveal`.
+- **Opening.** The body opens over `motion.duration.reveal` by growing its grid row, as `ActionCard` does. Figma draws the two states only.
 - `headingLevel` and `disabled`.

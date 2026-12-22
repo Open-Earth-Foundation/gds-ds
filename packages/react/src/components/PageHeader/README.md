@@ -95,3 +95,5 @@ Other props go to the `header`.
 - Figma draws `section` with context, title and description only. Here the other parts also work in `section`, with the same styles as `page`.
 - The Figma description says 56 between the context row and the title. The drawing has `space.gap.lg` (24) after a 44 row. The component follows the drawing.
 - The links of the context row are plain Body M text in Figma. `Link` has no such variant, so the component leaves them to the caller.
+- Narrow screens. Figma draws nothing narrower than 1248, and the 128 title has no smaller step. Under 48rem the figure moves under the text, the utilities wrap under the context line, and the title takes the next smaller serif style: `type.serif-s` (72) for `page` and `hero`, `type.serif-xs` (40) for `section`.
+- Focus on the tool ground. Inside `hero` a focus ring takes `color.content.on-tool.primary`, because the default ring colour can equal the ground.

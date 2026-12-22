@@ -128,4 +128,52 @@ describe('Table', () => {
     );
     expect(screen.getByRole('cell', { name: 'No entries yet.' })).toHaveAttribute('colspan', '3');
   });
+
+  describe('when it scrolls sideways', () => {
+    const table = (
+      <Table.Root aria-label="Emissions by sub-sector">
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>Residential</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table.Root>
+    );
+    const sizes = (scrollWidth: number, clientWidth: number) => {
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          observe() {}
+          disconnect() {}
+        },
+      );
+      vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(scrollWidth);
+      vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(clientWidth);
+    };
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+    });
+
+    it('puts the wrapper in the tab order as a region named by the table', () => {
+      sizes(900, 320);
+      render(table);
+      const region = screen.getByRole('region', { name: 'Emissions by sub-sector' });
+      expect(region).toHaveAttribute('tabindex', '0');
+      expect(within(region).getByRole('table')).toBeInTheDocument();
+    });
+
+    it('adds no tab stop and no region while the table fits', () => {
+      sizes(320, 320);
+      render(table);
+      expect(screen.queryByRole('region')).not.toBeInTheDocument();
+      expect(screen.getByRole('table').parentElement).not.toHaveAttribute('tabindex');
+    });
+
+    it('leaves a visually hidden table alone', () => {
+      sizes(900, 1);
+      render(table);
+      expect(screen.getByRole('table').parentElement).not.toHaveAttribute('tabindex');
+    });
+  });
 });

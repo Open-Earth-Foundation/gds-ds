@@ -46,7 +46,7 @@ describe('EmissionSectionCard', () => {
     expect(container.firstElementChild).toHaveAttribute('data-open');
     const body = screen.getByText('Body');
     expect(body).toHaveClass(styles.body!);
-    expect(trigger).toHaveAttribute('aria-controls', body.id);
+    expect(trigger).toHaveAttribute('aria-controls', body.closest('[id]')!.id);
     await user.click(trigger);
     expect(onOpenChange).toHaveBeenLastCalledWith(false, expect.anything());
     expect(trigger).toHaveAttribute('aria-expanded', 'false');

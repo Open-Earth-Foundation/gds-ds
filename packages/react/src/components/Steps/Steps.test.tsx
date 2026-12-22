@@ -156,4 +156,27 @@ describe('Steps', () => {
     await userEvent.keyboard('{Enter}');
     expect(onClick).toHaveBeenCalledTimes(1);
   });
+
+  it('brings the current step to the middle of a row that scrolls', () => {
+    const rect = (left: number, width: number) => ({ left, width }) as DOMRect;
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(300);
+    vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(900);
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this.getAttribute('aria-current') === 'step' ? rect(600, 100) : rect(0, 300);
+    });
+    render(
+      <Steps aria-label="Steps">
+        <Steps.Step href="#a">Start</Steps.Step>
+        <Steps.Step href="#b">Data</Steps.Step>
+        <Steps.Step href="#c" current>
+          Review
+        </Steps.Step>
+      </Steps>,
+    );
+    // The step starts at 600 and is 100 wide; the row is 300 wide: 600 - (300 - 100) / 2.
+    expect(screen.getByRole('list').scrollLeft).toBe(500);
+    vi.restoreAllMocks();
+  });
 });

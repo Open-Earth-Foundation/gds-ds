@@ -70,6 +70,10 @@ Dark surfaces are layers of the same screen:
 
 A component that Figma draws on both layers takes `on="default"` or `on="inverse"`. Figma calls this property On, Layer or Surface depending on the component; in code it is always `on`. A component does not find out by itself what it sits on: when you place a `Button` on an inverse panel, pass `on="inverse"`.
 
+These components take `on`: `Banner`, `Button`, `Card`, `Checkbox`, `Dialog`, `Drawer`, `IconButton`, `InlineEdit`, `InlineSelect`, `KeyFigure`, `Menu`, `NumberedStep`, `Popover`, `RadioGroup`, `Select`, `SelectableSectionCard`, `Switch`, `Tabs`, `Tag`, `TextField`. The others are drawn for one layer only. `TopBar`, `CompactHeader`, `Steps`, `ToolSwitcher`, `Footer` and the hero `PageHeader` are made for the tool ground.
+
+The focus ring follows the layer. The default ring is blue (`color.line.focus`); against the inverse layer it is under 3:1 and on the Digital Service ground it is the ground's own colour. So a component with `on="inverse"` takes a light ring (`focus-ring.color-on-inverse`), and so does everything inside the parts made for the tool ground. You do not set this; passing the right `on` is enough.
+
 The page ground is `color.surface.default.subtle` (the off-white behind cards). Cards and fields are `color.surface.default.base` (white).
 
 ## 5. Rules that changed
@@ -161,7 +165,7 @@ To keep old names from coming back, run `gds-migrate src` in the application's C
 - `withGdsTheme(options, tool?)` and `highchartsTheme(tool?)`.
 - The React wrappers read the nearest `data-gds-tool` and follow it when it changes. A chart takes `tool` to override.
 - A series takes `accent` to use the tool's colour.
-- Put a chart in `ChartCard`; the text styles inside a chart are named in its README.
+- Put a chart in `ChartCard` and pass `figure={false}` to the chart: the card is the figure and names the chart once. The text styles inside a chart are named in the card's README.
 
 Sector colours are `color.data.sector.*`. Two of them, transportation and AFOLU, are hard to tell apart for people with red-green colour blindness: give sectors a second cue (a label, a pattern, an order).
 
@@ -178,16 +182,53 @@ Every component has a README next to its code (`packages/react/src/components/<N
 
 <!-- component-list:end -->
 
-## 10. Known open points
+## 10. Narrow screens
+
+Figma draws every screen at 1248 and wider. Code does not stop there: no component makes the page scroll sideways down to a width of 320, which is what WCAG 1.4.10 asks for.
+
+- Cards (`EmissionSectionCard`, `PlanSectionCard`, `TotalCard`, `ActionCard`): the figure, or the tag and the linked target, move under the title when the pane is too narrow for one line.
+- `TopBar`: under 64rem the words beside a symbol leave the screen; under 48rem the lines beside the city leave too, and links that do not fit move to a second line. What leaves the screen stays for assistive technology.
+- `Steps` and `CompactHeader`: under 48rem the row scrolls sideways and brings the current step to the middle.
+- `PageHeader`: under 48rem the figure moves under the text and the title takes the next smaller serif size.
+- `AppShell`: under 48rem the side navigation is not shown. Give the application another way to reach those pages on a phone.
+- `Table` scrolls sideways inside its own box. While it does, the box is in the tab order so the arrow keys scroll it.
+
+These rules are GDS's own until 1508 draws narrow layouts.
+
+## 11. Text built into components
+
+A component never needs a text from GDS to work, but a few carry an English default so they are usable without setup. Each has a prop that replaces it. An application in another language passes all of these:
+
+| Component                                 | Default text                                                     | Replace it with                                                           |
+| ----------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `Dialog`, `Drawer`, `Popover`             | "Close"                                                          | `closeLabel`                                                              |
+| `InlineEdit`                              | "Edit", "Save", "Cancel"                                         | `editLabel`, `saveLabel`, `cancelLabel`                                   |
+| `InlineValue`                             | "Add value"                                                      | `placeholder`                                                             |
+| `ConvertUnitDialog`                       | "Convert to …", "Value", "Unit", "Use …", "Cancel", the footnote | `title`, `valueLabel`, `unitLabel`, `useLabel`, `cancelLabel`, `footnote` |
+| `TopBar`                                  | "part of Digital Service", "Service" (name of the links)         | `tagline`, `navLabel`                                                     |
+| `TopBar`, `CompactHeader`, `ToolSwitcher` | The names of the seven tools                                     | `toolName`; `label` on a `ToolSwitcher` item                              |
+| `ToolSwitcher`                            | "Switch tool"                                                    | `aria-label`                                                              |
+| `CompactHeader`, `Footer`                 | "Steps", "Footer" (names of the navigation)                      | `navLabel`                                                                |
+| `AppShell.SideNav`, `AppShell.Breadcrumb` | "Main", "Breadcrumb"                                             | `aria-label`                                                              |
+| `Logo`                                    | "GCoM Digital Service"                                           | `label`                                                                   |
+| `StatusIcon`                              | "Complete", "In progress", "Not started"                         | `label`                                                                   |
+| `Question`, `RequirementItem`             | The name of the status                                           | `statusLabel`                                                             |
+| `Steps.Step`                              | "Needs attention" (name of the dot)                              | `signal="…"`                                                              |
+| `EvidenceBox`                             | "No evidence found"                                              | `noEvidence="…"`                                                          |
+| `MissingValue`                            | "not estimated", "not occurring" and the other reasons           | children                                                                  |
+
+## 12. Known open points
 
 These are as 1508 delivered them. GDS has not changed a Figma value; where code had to choose, the README of the component says what it chose. The full list is in [figma-parity.md](./figma-parity.md#open-points-for-1508).
 
 - No error state on inputs and no status colours in Figma: `error` on fields, `Alert`, `Badge` and the `destructive` button are GDS's own.
 - The field border is fainter than the 3:1 a control outline needs. Do not rely on the border alone to show a field; keep the label.
 - White text on the selected item of the tool ground is below 4.5:1 in six tools.
+- On the Digital Service ground the off-white text of the inverse `Button`, `Tag` and `Link` is 4.17:1. Secondary text on the tinted fills of the inverse layer (a subtle `Banner`, a selected card) is 4.25:1. The tagline of the top bar and the year without a report are small and below 4.5:1. Do not put the only copy of something a user must read in these.
+- The default focus ring is replaced by a light one on the inverse layer and on tool grounds. Figma has no role for it; the token is `focus-ring.color-on-inverse`.
 - Figma draws hover, focus and disabled for fields, rows and cards. For Button (beyond its open dropdown), Button icon, Link, Checkbox, Step and Period switch it draws none. Code has them, built from the state tokens the file does have.
 - Stories of the 1508 components are in English. The six components the team wrote for 0.1 follow the Language switch.
 
-## 11. Questions
+## 13. Questions
 
 Ask in the gds-ds repository (an issue), or Carlos. A rule that changes is recorded in the [decision log](https://app.notion.com/p/40ceb557728b8163be19fb3472bd19a0).

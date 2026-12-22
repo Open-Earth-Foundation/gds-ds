@@ -112,7 +112,8 @@
 /* Open, as a menu trigger: the ring of the focus state stays while the menu is open. The rule reads
    aria-expanded, which menus, selects and popovers set, and not data-popup-open, which a tooltip sets too. */
 .root[aria-expanded='true'] {
-  outline: var(--gds-button-focus-ring-width) solid var(--gds-button-focus-ring-color);
+  outline: var(--gds-button-focus-ring-width) solid
+    var(--focus-ring-on-layer, var(--gds-button-focus-ring-color));
   outline-offset: var(--gds-focus-ring-offset);
 }
 

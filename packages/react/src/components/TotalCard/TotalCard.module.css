@@ -2,6 +2,7 @@
    cards above it. */
 .root {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--gds-space-gap-md);
   padding: var(--gds-total-card-padding);
@@ -10,9 +11,10 @@
   background: var(--gds-total-card-bg);
   color: var(--gds-color-content-on-inverse-primary);
 }
+/* In a pane too narrow for the text and the figure side by side, the figure moves under the text. */
 .text {
   display: flex;
-  flex: 1 1 0;
+  flex: 1 1 calc(var(--gds-size-measure-text) / 4);
   flex-direction: column;
   gap: var(--gds-space-gap-xs);
   min-width: 0;
@@ -32,9 +34,11 @@
 }
 .figure {
   display: flex;
-  flex: none;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--gds-space-gap-sm);
+  gap: var(--gds-space-gap-xs) var(--gds-space-gap-sm);
+  min-width: 0;
   margin: 0;
   white-space: nowrap;
 }

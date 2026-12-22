@@ -18,6 +18,8 @@ export default {
           '--transform-origin',
           '--nested-dialogs',
           '--drawer-*',
+          // Set by whatever paints an inverse or tool ground, read by every focus ring (styles/base.css).
+          '--focus-ring-on-layer',
         ],
       },
     ],

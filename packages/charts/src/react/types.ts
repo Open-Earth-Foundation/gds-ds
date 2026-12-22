@@ -31,6 +31,13 @@ export interface ChartProps {
   reference?: { value: number; label: string };
   /** The tool the chart sits in. Defaults to the nearest `data-gds-tool`; it sets the colour of an `accent` series. */
   tool?: ChartTool;
+  /**
+   * Whether the chart is a `figure` with its own (hidden) caption. Set it to `false` inside a
+   * `ChartCard`, which is the figure and names it: the chart is then a plain block, and `title`
+   * still names the data table.
+   * @default true
+   */
+  figure?: boolean;
   /** Escape hatch: Highcharts options merged last, over the GDS defaults. */
   options?: Options;
   className?: string;

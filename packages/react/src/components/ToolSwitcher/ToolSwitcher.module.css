@@ -24,8 +24,8 @@
   border-color: var(--gds-tool-switcher-border-hover);
 }
 /* The default ring colour can equal the tool ground, so the ring takes the text colour of the ground. */
-.root:focus-visible {
-  outline-color: var(--gds-tool-switcher-focus-ring);
+.root {
+  --focus-ring-on-layer: var(--gds-tool-switcher-focus-ring);
 }
 .root[data-disabled] {
   opacity: var(--gds-opacity-disabled);

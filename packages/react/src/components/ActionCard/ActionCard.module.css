@@ -32,7 +32,8 @@
 /* Focus: the card shows it, not the button inside. Closed, the border becomes the focus line,
    drawn inward. Open, the border already has that colour, so the ring sits outside the card. */
 .root:has(.trigger:focus-visible) {
-  outline: var(--gds-border-width-focus) solid var(--gds-color-line-focus);
+  outline: var(--gds-border-width-focus) solid
+    var(--focus-ring-on-layer, var(--gds-color-line-focus));
   outline-offset: calc(-1 * var(--gds-border-width-focus));
 }
 .root[data-open]:has(.trigger:focus-visible) {
@@ -48,6 +49,7 @@
 /* The head is one button. */
 .trigger {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--gds-space-gap-md);
   width: 100%;
@@ -68,9 +70,11 @@
   outline: none;
 }
 
+/* The title keeps a readable width. In a narrow pane the sector tag and the linked target move
+   under it, and the chevron stays at the end of the last line. */
 .main {
   display: flex;
-  flex: 1;
+  flex: 1 1 calc(var(--gds-size-measure-text) / 4);
   flex-wrap: wrap;
   align-items: center;
   gap: var(--gds-space-gap-sm) var(--gds-space-gap-control);
@@ -88,7 +92,8 @@
   flex: none;
 }
 .linkedTarget {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
   font: var(--gds-type-body-s);
   letter-spacing: var(--gds-type-body-s-letter-spacing);
   text-transform: var(--gds-type-body-s-text-transform);
@@ -98,6 +103,8 @@
 
 /* The chevron points down when closed and up when open. */
 .chevron {
+  flex: none;
+  margin-inline-start: auto;
   transition: transform var(--gds-motion-duration-reveal) var(--gds-motion-easing-standard);
 }
 .trigger[data-panel-open] .chevron {

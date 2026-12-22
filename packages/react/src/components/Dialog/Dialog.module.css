@@ -192,11 +192,13 @@
 }
 
 /* Dialog.Header, the Figma "Dialog header": the top band of a full dialog. */
+/* In a narrow dialog the context keeps a readable width and the tools move to a second line. */
 .band {
   display: flex;
   flex: none;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--gds-space-gap-control);
+  gap: var(--gds-space-gap-sm) var(--gds-space-gap-control);
   padding-block: var(--gds-space-inset-md);
   padding-inline: var(--gds-space-inset-xl) var(--gds-space-inset-lg);
   border-bottom: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
@@ -213,7 +215,7 @@
 }
 .info {
   display: flex;
-  flex: 1;
+  flex: 1 1 calc(var(--gds-size-measure-text) / 4);
   align-items: center;
   gap: var(--gds-space-gap-control);
   min-width: 0;

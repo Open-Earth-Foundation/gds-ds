@@ -3,7 +3,7 @@ import { toolNames } from '@open-earth-foundation/gds-tokens';
 import type { Tool } from '@open-earth-foundation/gds-tokens';
 import { isValidElement } from 'react';
 import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from 'react';
-import { join } from '../../utils';
+import { join, useCurrentStepInView } from '../../utils';
 import { ToolIcon } from '../ToolIcon/ToolIcon';
 import styles from './CompactHeader.module.css';
 
@@ -59,6 +59,7 @@ function CompactHeaderRoot({
   className,
   ...rest
 }: CompactHeaderProps) {
+  const list = useCurrentStepInView<HTMLOListElement>();
   const brand = (
     <>
       <ToolIcon tool={tool} tone="light" size="sm" />
@@ -75,7 +76,9 @@ function CompactHeaderRoot({
         <div className={styles.brand}>{brand}</div>
       )}
       <nav className={styles.nav} aria-label={navLabel}>
-        <ol className={styles.list}>{children}</ol>
+        <ol ref={list} className={styles.list}>
+          {children}
+        </ol>
       </nav>
       {(toolSwitcher || account) && (
         <div className={styles.utils}>

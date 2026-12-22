@@ -63,3 +63,4 @@ The title is a heading, so the total is found the same way as the sections above
 ## Not in Figma
 
 - `headingLevel`.
+- Narrow panes. The text keeps a width of at least 200 (a quarter of `size.measure.text`). In a pane too narrow for the text and the figure side by side, the figure moves under the text, and the unit under the value if the two do not fit one line.

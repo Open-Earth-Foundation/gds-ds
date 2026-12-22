@@ -37,8 +37,8 @@
   border-color: var(--gds-steps-border-hover);
 }
 /* The default ring colour can equal the tool ground, so the ring takes the text colour of the ground. */
-.step:focus-visible {
-  outline-color: var(--gds-steps-focus-ring);
+.root {
+  --focus-ring-on-layer: var(--gds-steps-focus-ring);
 }
 
 /* The current step is taller and has the colour of the pane below, so the two read as one shape. */
@@ -76,6 +76,12 @@
     transparent calc(var(--gds-step-radius) - var(--gds-step-border-width) / 2),
     var(--gds-step-current-bg) var(--gds-step-radius)
   );
+}
+/* The first and the last step have no neighbour on their outer side: their edge runs straight down
+   into the edge of the pane, so there is no fillet there and nothing reaches outside the row. */
+.item:first-child > .step[data-current]::before,
+.item:last-child > .step[data-current]::after {
+  content: none;
 }
 
 .row,
@@ -135,4 +141,21 @@
 }
 .step[data-current] .rest {
   background: var(--gds-steps-current-rest);
+}
+
+/* Not in Figma, which draws the row at 1248 and wider. On a narrow screen a step keeps a readable
+   width and the row scrolls sideways. No scrollbar is drawn: it would sit between the row and the
+   pane. Steps keeps the current step in view. */
+@media (max-width: 48rem) {
+  /* The row never makes its parent wider than the screen, also inside a grid or a flex row. */
+  .root {
+    contain: inline-size;
+  }
+  .list {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .item {
+    flex: 1 0 calc(var(--gds-size-measure-text) / 5);
+  }
 }

@@ -18,8 +18,19 @@
 
 /* One focus ring for everything interactive. */
 :where(:focus-visible) {
-  outline: var(--gds-focus-ring-width) solid var(--gds-focus-ring-color);
+  outline: var(--gds-focus-ring-width) solid var(--focus-ring-on-layer, var(--gds-focus-ring-color));
   outline-offset: var(--gds-focus-ring-offset);
+}
+
+/* The ring across layers. The default ring colour (color.line.focus) is under 3:1 against the
+   inverse layer and equals the Digital Service tool ground. Every ring reads --focus-ring-on-layer
+   before its own colour. `on="inverse"` sets it for a component and what it holds. The parts that
+   paint a tool ground (TopBar, Steps, CompactHeader, Footer, the hero PageHeader, AppShell outside
+   its pane) set it in their own styles, so it also reaches a control with `on="default"` placed
+   there, such as the Action button. A light surface inside a dark one sets it back with
+   `--focus-ring-on-layer: initial` (Card, the light Banner, the pane of AppShell). */
+:where([data-on='inverse']) {
+  --focus-ring-on-layer: var(--gds-focus-ring-color-on-inverse);
 }
 
 @media (prefers-reduced-motion: reduce) {

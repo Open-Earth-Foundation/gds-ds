@@ -10,7 +10,6 @@
       calc((100% - var(--gds-size-layout-content-max)) / 2 + var(--gds-space-page-edge))
     )
     0;
-  overflow-x: clip;
   background: var(--gds-nav-bg);
   color: var(--gds-color-content-on-tool-primary);
 }
@@ -66,6 +65,7 @@
 }
 .actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--gds-space-gap-xs);
 }
@@ -77,8 +77,13 @@
   gap: var(--gds-space-gap-xs);
   padding: var(--gds-space-inset-md) var(--gds-space-inset-md) var(--gds-space-inset-md) 0;
 }
-.sideNav :focus-visible {
-  outline-color: var(--gds-nav-item-fg);
+/* The shell paints the tool ground, where the default ring colour can equal the ground: a ring
+   outside the pane takes the text colour of the ground. The pane is light and sets it back. */
+.root {
+  --focus-ring-on-layer: var(--gds-nav-item-fg);
+}
+.main {
+  --focus-ring-on-layer: initial;
 }
 .navGroup {
   margin: var(--gds-space-inset-md) 0 var(--gds-space-inset-xs);
@@ -154,23 +159,6 @@
 .main[data-joins='end'] {
   border-start-end-radius: 0;
 }
-/* Steps draws a fillet on both sides of the current tab. On the outer side of the first or the last
-   tab there is no pane for it to meet, so the shell paints the ground over it. */
-.main[data-joins]::before {
-  content: '';
-  position: absolute;
-  bottom: calc(100% - var(--gds-step-border-width));
-  width: calc(var(--gds-step-radius) + var(--gds-step-border-width));
-  height: calc(var(--gds-step-radius) + var(--gds-step-border-width));
-  background: var(--gds-nav-bg);
-  pointer-events: none;
-}
-.main[data-joins='start']::before {
-  right: 100%;
-}
-.main[data-joins='end']::before {
-  left: 100%;
-}
 
 .breadcrumb {
   font: var(--gds-type-body-s);
@@ -198,6 +186,7 @@
 }
 .pageHeader {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--gds-space-gap-md);
@@ -218,8 +207,9 @@
 }
 .pageActions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--gds-space-gap-sm);
-  flex: none;
+  flex: 0 1 auto;
 }
 .empty {
   display: grid;

@@ -8,8 +8,8 @@
   color: var(--gds-color-content-on-tool-primary);
 }
 /* The default ring colour can equal the tool ground, so the ring takes the text colour of the ground. */
-.root :focus-visible {
-  outline-color: var(--gds-top-bar-focus-ring);
+.root {
+  --focus-ring-on-layer: var(--gds-top-bar-focus-ring);
 }
 
 /* Start and end take equal shares, so the lockup stays in the centre. The start gives way first. */
@@ -129,6 +129,7 @@
 /* Not in Figma: a link shows its underline under the pointer. */
 .link:hover,
 .backLink:hover,
+a.home:hover .name,
 a.account:hover .accountName {
   text-decoration: underline;
   text-underline-offset: var(--gds-space-gap-xs);
@@ -168,6 +169,36 @@ a.account:hover .accountName {
 @media (max-width: 64rem) {
   .accountName,
   .words {
+    position: absolute;
+    width: var(--gds-border-width-default);
+    height: var(--gds-border-width-default);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* On a phone the bar has room for the symbols only: the lines beside the city leave the screen and
+   stay for assistive technology, the tool switcher cuts its name, and the links move to a second
+   line when they do not fit. */
+@media (max-width: 48rem) {
+  .root {
+    flex-wrap: wrap;
+    gap: var(--gds-space-gap-sm) var(--gds-space-gap-md);
+    padding: var(--gds-space-inset-sm) var(--gds-space-page-edge);
+  }
+  .end,
+  .centre + .end {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: var(--gds-space-gap-sm) var(--gds-space-gap-md);
+    min-width: 0;
+  }
+  .list {
+    flex-wrap: wrap;
+    gap: var(--gds-space-gap-sm) var(--gds-space-gap-md);
+  }
+  .meta {
     position: absolute;
     width: var(--gds-border-width-default);
     height: var(--gds-border-width-default);

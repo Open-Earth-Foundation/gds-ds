@@ -112,4 +112,5 @@ Not in Figma: `compact-header.focus-ring` (gds-only alias of `color.content.on-t
 ## Not in Figma
 
 - `homeHref` and `account.href`.
-- Narrow screens. Figma draws the bar at 1408 only. Under 64rem the tool's name leaves the screen and stays for assistive technology.
+- Narrow screens. Figma draws the bar at 1408 only. Under 64rem the tool's name leaves the screen and stays for assistive technology. Under 48rem a segment keeps its whole label, the row of segments scrolls sideways without a scrollbar, and the bar brings the current segment to the middle of the row.
+- Hover on the links of the bar. The tool's name gains an underline and the avatar a ring in `compact-header.segment.bg-hover`. Figma draws no hover for them.

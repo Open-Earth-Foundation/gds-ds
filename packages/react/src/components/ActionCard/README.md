@@ -76,3 +76,4 @@ Focus shows on the card. Closed, the border becomes the focus line. Open, the bo
 - **Title.** Figma keeps the title on one line. Here a long title wraps.
 - **Focus.** Figma draws no focus for this card. It follows Figma `Selectable section card` State=Focus. For an open card, which Figma draws for neither, the ring sits outside.
 - **Hover when open.** Figma draws hover for the closed card only. When the card is open the head takes the tint and the border stays active.
+- **Narrow panes.** The title keeps a width of at least 200 (a quarter of `size.measure.text`). In a pane too narrow for one line, the sector tag and the linked target move under the title and the chevron stays at the end of the last line.

@@ -52,6 +52,10 @@
 }
 
 /* A card on a dark panel. */
+/* The default card is a light surface wherever it sits: a ring inside it is the default one again. */
+.root:not([data-on='inverse']) {
+  --focus-ring-on-layer: initial;
+}
 .root[data-on='inverse'] {
   border-color: var(--gds-card-inverse-border);
   background: var(--gds-card-inverse-bg);

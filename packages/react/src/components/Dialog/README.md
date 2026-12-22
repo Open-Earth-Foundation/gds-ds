@@ -122,3 +122,4 @@ Motion: opacity and scale over `dialog.duration` (`motion.duration.reveal`), `mo
 - **`tool` on the header.** Figma exposes the nested Tool icon so the tool can be switched. In code that is the `tool` prop.
 - **Anchoring.** A small dialog here is centred like a modal. A dialog anchored to a control is the `Popover`, which a later release builds.
 - **Motion.** The Figma file has no motion. The roles are gds-only.
+- **Header band in a narrow dialog.** The context keeps a width of at least 200 and the tools move to a second line.

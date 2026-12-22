@@ -106,15 +106,19 @@ export function SectionCardFrame({
         )}
         <Icon name="chevron-down" className={styles.chevron} />
       </div>
-      <Collapsible.Panel className={styles.body}>
-        {isEmpty ? (
-          <>
-            <p className={styles.empty}>{empty}</p>
-            {emptyAction && <div className={styles.emptyAction}>{emptyAction}</div>}
-          </>
-        ) : (
-          children
-        )}
+      <Collapsible.Panel className={styles.panel}>
+        <div className={styles.clip}>
+          <div className={styles.body}>
+            {isEmpty ? (
+              <>
+                <p className={styles.empty}>{empty}</p>
+                {emptyAction && <div className={styles.emptyAction}>{emptyAction}</div>}
+              </>
+            ) : (
+              children
+            )}
+          </div>
+        </div>
       </Collapsible.Panel>
     </Collapsible.Root>
   );
@@ -122,7 +126,7 @@ export function SectionCardFrame({
 
 /**
  * Anatomy: root > header (text (title-row (heading > trigger) + meta? (the text + meta-link?)) + figure?
- * (value + unit? | status) + chevron) + body (children | empty + empty-action?).
+ * (value + unit? | status) + chevron) + panel > clip > body (children | empty + empty-action?).
  * Props as data attributes: data-figure, data-empty.
  * State from Base UI Collapsible: data-open and data-closed on the root, data-panel-open and aria-expanded
  * on the trigger. The open look is CSS on data-open.

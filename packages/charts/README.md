@@ -32,7 +32,7 @@ What every chart does for you:
 - **Colours follow series order.** Series n takes categorical colour n, so keep sector order stable and a sector keeps its colour across inventory, plan and report. `estimated: true` series take the estimated colour and an "(estimated)" suffix; lines are dashed.
 - **It redraws only when the data changes,** not on every render with fresh array literals.
 
-Props (`ChartProps`): `title` (required; figure and table caption), `categories`, `series` (`{ name, data: (number | null)[], estimated? }`), `unit`, `height` (default 360), `formatValue`, `reference` (`{ value, label }`: a target line), `description`, `options` (Highcharts options merged last), `className`.
+Props (`ChartProps`): `title` (required; figure and table caption), `figure` (default `true`; pass `false` inside a `ChartCard`, which is the figure), `categories`, `series` (`{ name, data: (number | null)[], estimated? }`), `unit`, `height` (default 360), `formatValue`, `reference` (`{ value, label }`: a target line), `description`, `options` (Highcharts options merged last), `className`.
 
 `ChartDataTable` is the same table on its own, for a chart/table switch.
 

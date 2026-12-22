@@ -164,7 +164,10 @@ Nothing below was fixed by changing a Figma value. Each line says what the file 
 12. **White text on the selected item of the tool ground** is below 4.5:1 in six of the seven tools.
 13. **`alpha/neutral-0/18` is 20%**, not 18%.
 14. **Sector colours:** transportation and AFOLU merge under red-green colour blindness; categorical 4 and 6 are close (ΔE 5).
-15. **Focus ring** (`#006dff`) is the colour of the Digital Service tool ground, so it is invisible there. Code recolours the ring to the on-tool text colour on Steps. There is no on-tool focus role.
+15. **Focus ring** (`#006dff`) is the colour of the Digital Service tool ground, so it is invisible there, and it is 2.4:1 against the inverse layer. There is no on-tool or on-inverse focus role. Code uses the text colour of the layer for the ring on a tool ground and on the inverse layer (gds-only `focus-ring.color-on-inverse`).
+16. **Off-white on the Digital Service ground.** The inverse Button, Tag and Link use `content/on-inverse/primary` (`#f7f5f2`). On the Digital Service ground that is 4.17:1; white (`content/on-tool/primary`) is 4.53:1. The other six grounds pass.
+17. **Secondary text on the tinted fills of the inverse layer** is 4.25:1: the meta line of a subtle Banner (`surface/on-inverse/subtle`) and of a selected card (`interactive/item-on-inverse/bg-selected`). On the plain inverse surfaces it passes.
+18. **Small text below 4.5:1 as drawn:** the tagline of the top bar (10px at 72% opacity, 2.9:1 to 3.9:1 depending on the tool) and the year without a report (`interactive/disabled/fg` on white, 2.5:1).
 
 The measured values are in [figma-parity-tokens.md, section 5](./figma-parity-tokens.md#5-contrast-and-colour-vision-as-delivered).
 
@@ -206,7 +209,7 @@ The measured values are in [figma-parity-tokens.md, section 5](./figma-parity-to
 - The Steps description says 5, 6 or 7 steps; the set has 8. It calls the part "Pane / Step".
 - The Steps examples hide the progress line of the current Saved step by override, against the Saved variant.
 - Nothing is drawn for a current step that is not started or in progress.
-- The left fillet of a first, current step sticks 16px outside the Steps frame. The same on the right for a last one. `AppShell` covers it.
+- The left fillet of a first, current step sticks 16px outside the Steps frame. The same on the right for a last one. In code a first or last current step has no fillet on its outer side: its edge runs into the edge of the pane, and `AppShell.Main joins` squares that corner of the pane.
 - Period switch has no description, no inverse, and three options only.
 
 **Tooltip, Icon object, Progress bar, Key figure, Numbered step**
@@ -319,7 +322,11 @@ The measured values are in [figma-parity-tokens.md, section 5](./figma-parity-to
 Each of these is in the README of its component. The ones a designer would notice:
 
 - Solid status badges use darker fills than the status border colours, so white labels pass 4.5:1.
-- The focus ring on the tool ground is the on-tool text colour.
+- The focus ring on the tool ground is the on-tool text colour, and on the inverse layer it is the on-inverse text colour (`focus-ring.color-on-inverse`). Measured in Storybook, `color.line.focus` is 2.4:1 against the inverse subtle surface and 1:1 on the Digital Service ground. The focus border of a field on the inverse layer stays as Figma draws it.
+- Narrow screens. Figma draws 1248 and wider. In code no component makes the page scroll sideways down to 320: cards move their figure under the title, the top bar drops what repeats a symbol, the steps and the compact header scroll sideways and keep the current step in view, and the page header stacks and steps its title down one serif size (128 to 72, 72 to 40).
+- The section cards open by growing, over `motion.duration.reveal`. Figma draws the two states only.
+- A chart inside `ChartCard` is named once, by the card.
+- The home link of the top bar and the links of the compact header answer the pointer (an underline on the name, a ring on the avatar). Figma draws no hover for them.
 - `Tooltip` sits above its trigger by default, as in 0.1.2. Figma's default draws it below.
 - `KeyFigure` keeps the prop name `value` for Figma's "Figure".
 - `TextField` draws focus as an inner outline so the content does not move.

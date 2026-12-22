@@ -39,6 +39,7 @@
 .header {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--gds-space-gap-md);
   padding: var(--gds-emission-section-card-padding);
@@ -52,9 +53,11 @@
   border-end-start-radius: 0;
   border-end-end-radius: 0;
 }
+/* The text keeps a readable width. In a pane too narrow for the text and the figure side by side,
+   the figure moves under the text and the chevron stays at the end of that line. */
 .text {
   display: flex;
-  flex: 1 1 0;
+  flex: 1 1 calc(var(--gds-size-measure-text) / 4);
   flex-direction: column;
   gap: var(--gds-space-gap-xs);
   min-width: 0;
@@ -111,9 +114,11 @@
 
 .figure {
   display: flex;
-  flex: none;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--gds-space-gap-sm);
+  gap: var(--gds-space-gap-xs) var(--gds-space-gap-sm);
+  min-width: 0;
   margin: 0;
   white-space: nowrap;
 }
@@ -129,6 +134,7 @@
   color: var(--gds-color-content-default-secondary);
 }
 .status {
+  min-width: 0;
   font: var(--gds-type-subtitle);
   letter-spacing: var(--gds-type-subtitle-letter-spacing);
   text-transform: var(--gds-type-subtitle-text-transform);
@@ -138,6 +144,7 @@
 /* One drawing: chevron-down, turned over when the card is open. */
 .chevron {
   flex: none;
+  margin-inline-start: auto;
   transition: transform var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 .root[data-open] .chevron {
@@ -156,18 +163,35 @@
   outline: 0;
 }
 .root:has(.trigger:focus-visible) {
-  outline: var(--gds-focus-ring-width) solid var(--gds-focus-ring-color);
+  outline: var(--gds-focus-ring-width) solid var(--focus-ring-on-layer, var(--gds-focus-ring-color));
   outline-offset: var(--gds-focus-ring-offset);
 }
 
+/* The panel opens by growing its one grid row, so no height is measured or written
+   (as ActionCard and SelectableSectionCard do). */
+.panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--gds-motion-duration-reveal) var(--gds-motion-easing-enter);
+}
+.panel[hidden] {
+  display: none;
+}
+.panel[data-starting-style],
+.panel[data-ending-style] {
+  grid-template-rows: 0fr;
+}
+.panel[data-ending-style] {
+  transition-timing-function: var(--gds-motion-easing-exit);
+}
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
 .body {
   padding: var(--gds-space-inset-lg) var(--gds-emission-section-card-padding)
     var(--gds-emission-section-card-padding);
   border-top: var(--gds-border-width-default) solid var(--gds-color-line-divider-default);
-  transition: opacity var(--gds-motion-duration-reveal) var(--gds-motion-easing-enter);
-}
-.body[data-starting-style] {
-  opacity: 0;
 }
 .empty {
   margin: 0;

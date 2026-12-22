@@ -242,6 +242,7 @@ TOOL_PAIRS = [
     ("data.accent", "surface.default.base", 3.0, None),
     ("data.accent", "surface.inverse.base", 3.0, None),
     ("interactive.highlight.bg", "surface.tool.base", 3.0, None),  # the yellow action and signal on the tool ground
+    ("content.on-inverse.primary", "surface.tool.base", 4.5, None),  # an inverse button, tag or link on the tool ground
 ]
 
 # Reported, not enforced. AS_DELIVERED are pairs the 1508 Figma file delivers below the minimum: its values are
@@ -251,10 +252,19 @@ TOOL_PAIRS = [
 AS_DELIVERED = [
     ("interactive.field.border", "interactive.field.bg", 3.0, None),
     ("interactive.field-on-inverse.border", "interactive.field-on-inverse.bg", 3.0, I),
+    # Secondary text on the tinted fills of the inverse layer: the meta line of a subtle Banner and of a
+    # selected card. It passes on the plain inverse surfaces.
+    ("content.on-inverse.secondary", "surface.on-inverse.subtle", 4.5, I),
+    ("content.on-inverse.secondary", "interactive.item-on-inverse.bg-selected", 4.5, I),
 ]
 # For every tool: white text on the 20% white fill of the selected tab and tool. Six of the seven grounds are too
-# light for it at 4.5; Report (navy 7) passes.
-AS_DELIVERED_TOOL = [("content.on-tool.primary", "surface.on-tool.selected")]
+# light for it at 4.5; Report (navy 7) passes. And the off-white text of the inverse layer on the tool ground
+# itself, where Figma places the inverse Button and Tag: white (content.on-tool.primary) passes there, off-white
+# does not on every ground.
+AS_DELIVERED_TOOL = [
+    ("content.on-tool.primary", "surface.on-tool.selected"),
+    ("content.on-inverse.primary", "surface.tool.base"),
+]
 WATCH = [
     ("line.border.subtle", "surface.default.base", 3.0, None),
     ("line.border.on-inverse-subtle", "surface.inverse.base", 3.0, I),

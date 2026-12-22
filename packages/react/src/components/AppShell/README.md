@@ -104,7 +104,8 @@ The `nav.*` aliases were published in 0.1.2 and keep their names. Since 1.0 they
 - `AppShell.Main` is the `main` landmark. Use one per page.
 - The shell adds no landmark of its own in the top region: `TopBar` is the `banner`, `Steps` a named `nav`, `Footer` the `contentinfo`.
 - `AppShell.SideNav` is a `nav` named "Main". The current item carries `aria-current="page"`.
-- On the tool ground the focus ring of a side navigation item takes the text colour of the ground.
+- On the tool ground a focus ring takes the text colour of the ground: in the side navigation, the breadcrumb and whatever else the shell holds outside the pane. The pane is light and takes the default ring again.
+- The page header and its actions wrap in a narrow pane.
 - The order in the DOM is the order on screen: top bar, steps, pane, footer.
 
 ## Not in Figma
@@ -116,6 +117,5 @@ What differs from those pages:
 - The ground is flat `color.surface.tool.base`. The pages have a soft sheen over it (a layer called "Ground sheen") that has no token.
 - 1508's pages have no sidebar. `AppShell.SideNav`, `NavGroup` and `NavItem` are kept from 0.1 and sit on the tool ground beside the pane.
 - With no steps, the pane sits `space.inset.lg` under the top bar. The tool pages always have steps.
-- `Steps` draws a fillet on both sides of the current tab. When that tab is the first or the last, the outer fillet has no pane to meet. With `joins` the shell paints the ground over it (`step.radius` and `step.border-width` give its size) and clips what would leave the page at the side.
 - Under 48rem the pane's padding is `space.inset.lg` and the side navigation is hidden. Figma draws 1440 only.
 - `AppShell.Empty` is kept from 0.1.

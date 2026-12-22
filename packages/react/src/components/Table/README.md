@@ -110,7 +110,7 @@ Roles read directly: `border.width.default`, `space.inset.xl` (the empty state),
 
 ## Accessibility
 
-Native table semantics: `th scope="col"` for headings, `th scope="row"` for the cell that names a row, `tfoot` for the total. A `Table.Detail` is a row with one cell across the columns; an `InlineToast` in it is a status. The states are also on the DOM as `data-state`, but a state is never shown by the tint alone: the field, the strip or the toast carries it. The table scrolls sideways in its wrapper when it does not fit.
+Native table semantics: `th scope="col"` for headings, `th scope="row"` for the cell that names a row, `tfoot` for the total. A `Table.Detail` is a row with one cell across the columns; an `InlineToast` in it is a status. The states are also on the DOM as `data-state`, but a state is never shown by the tint alone: the field, the strip or the toast carries it. The table scrolls sideways in its wrapper when it does not fit. While it does, the wrapper is in the tab order, so the arrow keys scroll it, and it is a region named by the table's `aria-label` or caption.
 
 ## Differences from Figma
 

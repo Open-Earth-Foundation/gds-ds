@@ -75,6 +75,7 @@ Both sizes: `radius.container`, `space.gap.md` between text and action, `type.bo
 - For a message that must interrupt, use `Alert kind="critical"`, or pass `role="alert"`.
 - The title is a paragraph, not a heading: a banner is a message, not a section of the page.
 - The action is the caller's button and keeps its own name and keyboard behavior.
+- A focus ring inside a banner takes the colour that shows on the banner's ground: the default banner is a dark panel on the default layer and a light panel on the inverse layer, so the ring is `focus-ring.color-on-inverse` in the first and the default ring in the second. A control with its own `on` decides for itself.
 - `<mark>` is not announced by most screen readers. Do not let the colour carry meaning the words do not.
 
 ## Differences from Figma

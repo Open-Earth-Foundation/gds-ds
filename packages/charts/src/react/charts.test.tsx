@@ -95,6 +95,24 @@ describe('StackedBarChart in the browser', () => {
   });
 });
 
+describe('figure={false}', () => {
+  it('renders no figure and no caption of its own, and keeps the named table', async () => {
+    const { container } = render(
+      <StackedBarChart
+        title="Emissions"
+        categories={['2024']}
+        series={series}
+        unit="tCO2e"
+        figure={false}
+      />,
+    );
+    await waitFor(() => expect(container.firstElementChild).toHaveAttribute('data-state', 'ready'));
+    expect(container.querySelector('figure')).toBeNull();
+    expect(container.querySelector('figcaption')).toBeNull();
+    expect(screen.getByRole('table', { name: 'Emissions' })).toBeInTheDocument();
+  });
+});
+
 describe('LineChart', () => {
   it('draws lines, dashes estimated series and adds the reference line', async () => {
     render(

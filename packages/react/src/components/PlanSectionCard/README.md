@@ -30,7 +30,8 @@ div.gds-emission-section-card.gds-plan-section-card[data-status][data-open | dat
     p.gds-emission-section-card__figure?
       span.gds-emission-section-card__value + span.gds-emission-section-card__unit?
     svg.gds-icon.gds-emission-section-card__chevron
-  div.gds-emission-section-card__body                  (only when open)
+  div.gds-emission-section-card__panel                 (only when open)
+    div.gds-emission-section-card__clip > div.gds-emission-section-card__body
     children
 ```
 
@@ -97,4 +98,4 @@ As `EmissionSectionCard`: the title is a native `<button>` inside a heading, wit
 
 - **The tag has no property in Figma.** It is drawn in the In progress and Not started variants. In code it is the slot `tag`.
 - `statusLabel`, `headingLevel` and `disabled`.
-- Hover, focus and the fade of the body: as `EmissionSectionCard`.
+- Hover, focus and the opening of the body: as `EmissionSectionCard`.

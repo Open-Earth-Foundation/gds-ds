@@ -1,6 +1,6 @@
 import { useRender } from '@base-ui/react/use-render';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-import { join } from '../../utils';
+import { join, useCurrentStepInView } from '../../utils';
 import styles from './Steps.module.css';
 
 export type StepProgress = 'not-started' | 'in-progress' | 'editing' | 'saved' | 'complete';
@@ -41,9 +41,12 @@ const clamp = (value: number) => Math.min(100, Math.max(0, value));
  * The steps of a workflow are pages, so this is navigation: links in a list, the current one with aria-current="step".
  */
 function StepsRoot({ className, children, ...rest }: StepsProps) {
+  const list = useCurrentStepInView<HTMLOListElement>();
   return (
     <nav {...rest} className={join(styles.root, className)}>
-      <ol className={styles.list}>{children}</ol>
+      <ol ref={list} className={styles.list}>
+        {children}
+      </ol>
     </nav>
   );
 }

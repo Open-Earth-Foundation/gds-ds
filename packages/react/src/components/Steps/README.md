@@ -22,7 +22,7 @@ nav.gds-steps[aria-label]
           .gds-steps__rest
 ```
 
-The fillets of the current step are its `::before` and `::after`.
+The fillets of the current step are its `::before` and `::after`. The first step has no `::before` and the last no `::after`.
 
 ## Usage
 
@@ -72,7 +72,7 @@ Not in Figma: `steps.border-hover`, `steps.focus-ring`, `steps.signal-size`, `st
 
 - Put the row on the tool ground (`color.surface.tool.base`), directly above the pane. The pane has the colour of the current step (`step.current.bg`, which is `color.surface.default.subtle`), and its top edge starts where the row ends.
 - Make exactly one step `current`. It is 6 px taller than the others (`step.height.current` against `step.height.default`), so it reaches the pane while the others stay clear of it.
-- Leave at least the tab radius (16 px) of ground on each side of the row. The fillets of the current step reach that far out.
+- Make the row as wide as the pane. A current step in the middle has a fillet on each side. The first and the last step have none on their outer side: their edge runs into the edge of the pane, so square that top corner of the pane (`AppShell.Main joins="start"` or `"end"`).
 - Use five to eight steps. They share the width. A label is one line and is cut with an ellipsis, so keep it to three words.
 - A default step shows its progress as a line: the done part is 2 px in the text colour, the rest 1 px in the outline colour. For a step in progress, set `value` to the share completed.
 - Say the progress in the status too ("Complete", "2 of 4 sections"). The line is decoration for assistive technology.
@@ -98,3 +98,4 @@ Not in Figma: `steps.border-hover`, `steps.focus-ring`, `steps.signal-size`, `st
 
 - Hover. A default step under the pointer takes a full outline (`steps.border-hover`, an alias of `color.content.on-tool.primary`).
 - Focus. The ring is the global one in the colour of `steps.focus-ring`.
+- Narrow screens. Figma draws the row at 1248 and wider. Under 48rem a step keeps a width of 160 (a fifth of `size.measure.text`) and the row scrolls sideways. No scrollbar is drawn, because it would sit between the row and the pane. `Steps` brings the current step to the middle of the row when the page opens and when another step becomes current. The row never makes its parent wider than the screen.

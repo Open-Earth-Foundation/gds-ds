@@ -69,7 +69,7 @@ A part shows when its content is given. Figma's Show head, Show subtitle and Sho
 
 The card is a `figure` and its head is the `figcaption`. A chart with its caption and legend is what a figure is. A figure is not a landmark, so a page with many charts does not fill the list of regions, which a `section` with a name would do. The head names the figure without the caller wiring an id. The card also sets `aria-labelledby` to the head, because not every screen reader takes the name from the `figcaption`.
 
-The charts of `@open-earth-foundation/gds-charts` render a `figure` of their own, with a hidden caption from their `title`. Inside a chart card that is a figure in a figure. It is valid. Give the chart a `title` that says what the chart shows, so the two names do not repeat each other.
+The charts of `@open-earth-foundation/gds-charts` are a `figure` of their own by default, with a hidden caption from their `title`. Inside a chart card pass `figure={false}` to the chart: the card is the figure and names it once, and the chart's `title` still names its data table.
 
 ## Tokens
 

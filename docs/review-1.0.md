@@ -78,6 +78,22 @@ node packages/tokens/tools/migrate.mjs /path/to/a/prototype/src
 
 The report says which of the three starting points that prototype is at and how much there is to do.
 
+## What was checked before the release
+
+Run on 22 December 2026 against Storybook, every one of the 453 stories:
+
+| Check                   | How                                                                        | Result                                                                                                                                                                                                                                                                               |
+| ----------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Renders                 | Each story loaded at 1280, 375 and 320 wide                                | No render error                                                                                                                                                                                                                                                                      |
+| No sideways page scroll | Page width against the viewport at 375 and 320                             | Every component fits. What still overflows is a story that sets a fixed width on purpose                                                                                                                                                                                             |
+| Keyboard focus          | Real keyboard focus on 661 controls; ring colour against what is behind it | Every control shows focus. 15 rings were under 3:1 on the inverse layer and on tool grounds; all are now a light ring                                                                                                                                                                |
+| Accessibility rules     | axe-core 4.14, WCAG 2.0 to 2.2 A and AA and best practices                 | Fixed: the checkbox target in `SelectableSectionCard`, keyboard scrolling of a `Table` that overflows. Left: contrast pairs that Figma delivers below the minimum (listed in [figma-parity.md](./figma-parity.md#open-points-for-1508)) and disabled controls, which have no minimum |
+| Tokens                  | `pnpm verify`                                                              | 450 of 450 Figma variables match; contrast pairs the code owns pass on all seven tools                                                                                                                                                                                               |
+
+Findings that are about the stories, not the components: several stories show more than one shell, header or footer on a page, so axe reports repeated landmarks and heading levels there. A real page has one of each.
+
+Two findings left as they are, on purpose: the avatar of `CompactHeader` shows initials and is named by the full name; the data table of a chart is visually hidden while the chart is drawn, so it does not take keyboard focus.
+
 ## What has not happened
 
 - The Prototype Lab is not touched.

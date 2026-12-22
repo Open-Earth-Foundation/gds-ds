@@ -69,7 +69,8 @@
    Open, the border already has that colour, so the ring sits outside the card.
    The checkbox keeps its own ring on the box. */
 .root:has(.trigger:focus-visible) {
-  outline: var(--gds-border-width-focus) solid var(--gds-color-line-focus);
+  outline: var(--gds-border-width-focus) solid
+    var(--focus-ring-on-layer, var(--gds-color-line-focus));
   outline-offset: calc(-1 * var(--gds-border-width-focus));
 }
 .root[data-open]:has(.trigger:focus-visible) {
@@ -82,11 +83,12 @@
   align-items: stretch;
 }
 
-/* The checkbox takes the start of the head as its hit area. */
+/* The checkbox takes the start of the head as its hit area, up to the text: the 20px box then has
+   the room around it that a pointer target needs (WCAG 2.5.8). */
 .checkbox {
   flex: none;
   padding-block: var(--gds-space-inset-md);
-  padding-inline-start: var(--gds-space-inset-lg);
+  padding-inline: var(--gds-space-inset-lg) var(--gds-space-gap-md);
 }
 
 .trigger,
@@ -97,7 +99,7 @@
   gap: var(--gds-space-gap-md);
   min-width: 0;
   padding-block: var(--gds-space-inset-md);
-  padding-inline: var(--gds-space-gap-md) var(--gds-space-inset-lg);
+  padding-inline: 0 var(--gds-space-inset-lg);
 }
 .trigger {
   border: 0;

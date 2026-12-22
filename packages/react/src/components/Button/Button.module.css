@@ -158,7 +158,8 @@
 /* Open, as a menu trigger: the ring of the focus state stays while the menu is open. The rule reads
    aria-expanded, which menus, selects and popovers set, and not data-popup-open, which a tooltip sets too. */
 .root[aria-expanded='true'] {
-  outline: var(--gds-button-focus-ring-width) solid var(--gds-button-focus-ring-color);
+  outline: var(--gds-button-focus-ring-width) solid
+    var(--focus-ring-on-layer, var(--gds-button-focus-ring-color));
   outline-offset: var(--gds-focus-ring-offset);
 }
 .root[aria-expanded='true'] .chevron {
@@ -177,7 +178,8 @@
   position: absolute;
   inset-block: var(--gds-space-inset-xs);
   inset-inline: calc(-1 * (var(--gds-space-inset-control) + var(--gds-button-focus-ring-width)));
-  border: var(--gds-button-focus-ring-width) solid var(--gds-button-focus-ring-color);
+  border: var(--gds-button-focus-ring-width) solid
+    var(--focus-ring-on-layer, var(--gds-button-focus-ring-color));
   border-radius: var(--gds-button-radius);
   pointer-events: none;
 }

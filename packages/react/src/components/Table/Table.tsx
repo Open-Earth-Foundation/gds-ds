@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from 'react';
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { join } from '../../utils';
 import styles from './Table.module.css';
 
@@ -45,9 +45,44 @@ type DetailProps = Omit<ComponentProps<'td'>, 'className'> & {
   flush?: boolean;
 };
 
+/**
+ * A wrapper that scrolls sideways takes a place in the tab order, so the arrow keys scroll it, and is a
+ * region named by the table's caption or label (WCAG 2.1.1). A table that fits gets neither, and a
+ * visually hidden one (a box of one pixel) is left alone.
+ */
+function useScrollRegion() {
+  const box = useRef<HTMLDivElement>(null);
+  const [region, setRegion] = useState<{ name?: string } | null>(null);
+  useEffect(() => {
+    const el = box.current;
+    const table = el?.querySelector('table');
+    if (!el || !table || typeof ResizeObserver === 'undefined') return;
+    const measure = () => {
+      const scrolls = el.clientWidth > 1 && el.scrollWidth > el.clientWidth;
+      const name =
+        table.getAttribute('aria-label') ?? table.caption?.textContent?.trim() ?? undefined;
+      setRegion((was) =>
+        !scrolls ? null : was && was.name === name ? was : { name: name || undefined },
+      );
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    observer.observe(table);
+    measure();
+    return () => observer.disconnect();
+  }, []);
+  return {
+    ref: box,
+    tabIndex: region ? 0 : undefined,
+    role: region?.name ? ('region' as const) : undefined,
+    'aria-label': region?.name,
+  };
+}
+
 function Root({ className, striped, ...rest }: RootProps) {
+  const scroll = useScrollRegion();
   return (
-    <div className={styles.scroll}>
+    <div className={styles.scroll} {...scroll}>
       <table
         className={join(styles.root, className)}
         data-striped={striped || undefined}

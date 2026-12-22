@@ -88,7 +88,7 @@ Native button semantics: Tab reaches it, Enter and Space press it. The arrow, th
 
 With `render={<a href />}` the element keeps the button role. For a link that should be announced as a link, use `Link`.
 
-The focus ring is the global `:focus-visible` rule. The tertiary button has no box, so its ring is drawn around the label with room at the sides.
+The focus ring is the global `:focus-visible` rule. With `on="inverse"` the ring takes `focus-ring.color-on-inverse` (gds-only, `color.content.on-inverse.primary`): `button.focus-ring.color` is under 3:1 against the inverse layer and equals the Digital Service tool ground. The tertiary button has no box, so its ring is drawn around the label with room at the sides.
 
 ## Differences from Figma
 

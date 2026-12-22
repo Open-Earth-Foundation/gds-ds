@@ -9,8 +9,8 @@
   color: var(--gds-color-content-on-tool-primary);
 }
 /* The default ring colour can equal the tool ground, so the ring takes the text colour of the ground. */
-.root :focus-visible {
-  outline-color: var(--gds-compact-header-focus-ring);
+.root {
+  --focus-ring-on-layer: var(--gds-compact-header-focus-ring);
 }
 
 .brand {
@@ -62,6 +62,14 @@
   transition: background-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
 /* Not in Figma: a segment takes the selected fill of the tool ground under the pointer. */
+/* Not in Figma: the links of the bar answer the pointer. The name gains an underline, the avatar a ring. */
+a.brand:hover .name {
+  text-decoration: underline;
+  text-underline-offset: var(--gds-space-gap-xs);
+}
+a.avatar:hover {
+  outline: var(--gds-border-width-focus) solid var(--gds-compact-header-segment-bg-hover);
+}
 .segment:hover {
   background: var(--gds-compact-header-segment-bg-hover);
 }
@@ -112,5 +120,22 @@
     height: var(--gds-border-width-default);
     overflow: hidden;
     clip-path: inset(50%);
+  }
+}
+
+/* On a phone a segment keeps its whole label and the row of segments scrolls sideways. The bar
+   keeps the current segment in view. */
+@media (max-width: 48rem) {
+  /* The row never makes the bar wider than the screen. */
+  .nav {
+    contain: inline-size;
+  }
+  .list {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .item,
+  .segment {
+    flex: 1 0 auto;
   }
 }

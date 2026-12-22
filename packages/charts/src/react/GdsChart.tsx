@@ -90,6 +90,8 @@ export function GdsChart({ kind, ...props }: ChartProps & { kind: ChartKind }) {
   const tool = props.tool ?? nearest;
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const height = props.height ?? 360;
+  const asFigure = props.figure ?? true;
+  const Root = asFigure ? 'figure' : 'div';
 
   // Rebuild only when what is drawn changes, not on every render with fresh array literals.
   const latest = useRef(props);
@@ -125,8 +127,8 @@ export function GdsChart({ kind, ...props }: ChartProps & { kind: ChartKind }) {
   }, [drawKey, kind, tool]);
 
   return (
-    <figure className={props.className} data-state={state} style={{ margin: 0 }}>
-      <figcaption style={visuallyHidden}>{props.title}</figcaption>
+    <Root className={props.className} data-state={state} style={{ margin: 0 }}>
+      {asFigure && <figcaption style={visuallyHidden}>{props.title}</figcaption>}
       <div style={{ position: 'relative', height: state === 'failed' ? 0 : height }}>
         <div ref={container} aria-hidden={state !== 'ready' || undefined} />
         {state === 'loading' && (
@@ -150,6 +152,6 @@ export function GdsChart({ kind, ...props }: ChartProps & { kind: ChartKind }) {
           formatValue={props.formatValue}
         />
       </div>
-    </figure>
+    </Root>
   );
 }

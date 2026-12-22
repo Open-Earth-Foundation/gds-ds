@@ -11,6 +11,16 @@
         }
       }
     },
+    "color-on-inverse": {
+      "$type": "color",
+      "$value": "{color.content.on-inverse.primary}",
+      "$description": "Focus ring on the inverse layer and on a tool ground, where the default ring is under 3:1 against the ground or equals it.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
     "width": {
       "$type": "dimension",
       "$value": "{border.width.focus}",

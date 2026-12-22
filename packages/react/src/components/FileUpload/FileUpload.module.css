@@ -27,7 +27,7 @@
 }
 /* The input is hidden, so the zone shows its focus ring. */
 .zone:has(.input:focus-visible) {
-  outline: var(--gds-focus-ring-width) solid var(--gds-focus-ring-color);
+  outline: var(--gds-focus-ring-width) solid var(--focus-ring-on-layer, var(--gds-focus-ring-color));
   outline-offset: var(--gds-focus-ring-offset);
 }
 /* Files are over the zone: the outline closes and takes the colour of a field in focus. */
