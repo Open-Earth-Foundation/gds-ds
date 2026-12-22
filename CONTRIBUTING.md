@@ -21,10 +21,12 @@ pnpm storybook
 
 Read [`packages/tokens/TOKENS.md`](./packages/tokens/TOKENS.md). Short version:
 
-1. Find the tier. Brand value: primitives. New job or emphasis: semantic, with a reason. Component need: an alias into semantic.
-2. Edit the source file, never `dist/`. Light and dark together.
-3. `pnpm check` (rules), `pnpm build`, `pnpm test`.
-4. A rename or removal is a deprecation first (`$deprecated` with the replacement), a removal one minor version later.
+1. The Figma file is the source for what it holds. A value or a name that Figma has changes in Figma first; then `packages/tokens/figma/variables.snapshot.json` is exported again and the token files follow. `pnpm parity` fails when the two differ.
+2. Find the tier. Raw value: primitives. New job or emphasis: semantic, with a reason. Component need: an alias into semantic, in `tokens/components/<component>.tokens.json`.
+3. A token Figma does not have carries `"$extensions": { "gds": { "figma": false } }`.
+4. Edit the source file, never `dist/`. A tool role changes in all seven tool files together.
+5. `pnpm check` (rules), `pnpm build`, `pnpm parity`, `pnpm test`.
+6. A rename or removal is a deprecation first: the old path moves to `tokens/deprecated.json` and leaves two minor versions later ([`docs/releasing.md`](./docs/releasing.md)).
 
 ## Adding a component
 

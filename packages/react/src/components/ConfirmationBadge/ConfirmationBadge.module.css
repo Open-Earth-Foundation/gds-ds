@@ -1,0 +1,15 @@
+/* A tag's shape on the tool accent. Figma binds its padding, gap and radius to the tag's tokens. */
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gds-tag-gap);
+  padding: var(--gds-tag-padding-y) var(--gds-tag-padding-x);
+  border-radius: var(--gds-tag-radius);
+  background: var(--gds-color-surface-tool-accent);
+  color: var(--gds-color-content-on-tool-accent-primary);
+  font: var(--gds-type-label-s);
+  letter-spacing: var(--gds-type-label-s-letter-spacing);
+  text-transform: var(--gds-type-label-s-text-transform);
+  white-space: nowrap;
+  vertical-align: middle;
+}

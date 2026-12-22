@@ -1,0 +1,89 @@
+/* A card for one chart: head, chart, footer with the legend. */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-gap-lg);
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: var(--gds-space-inset-xl);
+  border: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
+  border-radius: var(--gds-radius-container);
+  background: var(--gds-color-surface-default-base);
+  color: var(--gds-color-content-default-primary);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-gap-xs);
+}
+.eyebrow {
+  margin: 0;
+  font: var(--gds-type-label-s);
+  letter-spacing: var(--gds-type-label-s-letter-spacing);
+  text-transform: var(--gds-type-label-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.subtitle {
+  margin: 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+}
+
+/* The chart takes the room that is left, so a card stretched to the height of its row keeps the footer
+   at the bottom. It may shrink: a chart library needs that to redraw narrower. */
+.chart {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.footer[data-divider] {
+  padding-block-start: var(--gds-space-gap-md);
+  border-block-start: var(--gds-border-width-default) solid var(--gds-color-line-divider-default);
+}
+
+/* The legend: keys with their labels, in a row that wraps. */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gds-space-gap-sm) var(--gds-space-gap-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+}
+/* The key is drawn in its own text colour, so the `color` prop of the item sets it. */
+.legendKey {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--gds-chart-card-legend-key-size);
+  height: var(--gds-chart-card-legend-key-size);
+  border-radius: var(--gds-radius-small);
+  background: currentColor;
+  color: var(--gds-color-data-accent);
+}
+.legendKey[data-variant='stipple'] {
+  border: var(--gds-border-width-control) dashed currentColor;
+  background: none;
+  color: var(--gds-color-data-stipple);
+}

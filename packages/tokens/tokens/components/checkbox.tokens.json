@@ -1,0 +1,120 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of checkbox: the states and the label the Figma component does not draw (hover, disabled, label). The Figma aliases are in components.tokens.json. References tier 2 only.",
+  "checkbox": {
+    "default": {
+      "on-bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.default.bg-hover}",
+        "$description": "Checked, pointer over it.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "off-bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.subtle.bg-hover}",
+        "$description": "Unchecked, pointer over it.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "disabled-bg": {
+        "$type": "color",
+        "$value": "{color.interactive.disabled.bg}",
+        "$description": "Disabled fill, checked or not.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "disabled-fg": {
+        "$type": "color",
+        "$value": "{color.interactive.disabled.fg}",
+        "$description": "Disabled mark and label.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "label-fg": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}",
+        "$description": "Label text.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "inverse": {
+      "on-bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse.bg-hover}",
+        "$description": "Checked, pointer over it.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "off-bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse-subtle.bg-hover}",
+        "$description": "Unchecked, pointer over it.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "disabled-bg": {
+        "$type": "color",
+        "$value": "{color.surface.on-inverse.subtle}",
+        "$description": "Disabled fill, checked or not.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "disabled-fg": {
+        "$type": "color",
+        "$value": "{color.interactive.field-on-inverse.fg-disabled}",
+        "$description": "Disabled mark and label. The only disabled text role for the inverse layer.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "label-fg": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.primary}",
+        "$description": "Label text.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.sm}",
+      "$description": "Between the box and its label.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

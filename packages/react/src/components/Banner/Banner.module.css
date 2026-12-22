@@ -1,0 +1,122 @@
+/* Default: the strong banner. It floats, in the colours of the layer opposite to the one it sits on. */
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gds-space-gap-md);
+  padding-block: var(--gds-space-inset-lg);
+  padding-inline: var(--gds-space-inset-xl) var(--gds-space-inset-lg);
+  border-radius: var(--gds-radius-container);
+  background: var(--gds-color-surface-inverse-base);
+  color: var(--gds-color-content-on-inverse-primary);
+  box-shadow: var(--gds-elevation-float);
+}
+/* What a banner holds sits on the banner's ground, not the page's. The default banner is a dark
+   panel on the default layer and a light panel on the inverse layer, so a ring inside it takes the
+   opposite colour of the banner's own `on`. A subtle banner keeps the layer it sits on. */
+.root[data-variant='default'][data-on='default'] {
+  --focus-ring-on-layer: var(--gds-focus-ring-color-on-inverse);
+}
+.root[data-variant='default'][data-on='inverse'] {
+  --focus-ring-on-layer: initial;
+}
+.root[data-on='inverse'] {
+  background: var(--gds-color-surface-default-base);
+  color: var(--gds-color-content-default-primary);
+}
+
+/* Subtle: sits in the content. A quiet surface, a thin border, no shadow. */
+.root[data-variant='subtle'] {
+  border: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
+  background: var(--gds-color-surface-default-subtle);
+  color: var(--gds-color-content-default-primary);
+  box-shadow: none;
+}
+.root[data-variant='subtle'][data-on='inverse'] {
+  border-color: var(--gds-color-line-border-on-inverse-subtle);
+  background: var(--gds-color-surface-on-inverse-subtle);
+  color: var(--gds-color-content-on-inverse-primary);
+}
+
+.root[data-size='small'] {
+  padding-block: var(--gds-space-inset-md);
+  padding-inline: var(--gds-space-inset-lg);
+}
+
+/* The text keeps at least half the width. An action that does not fit beside it goes under it. */
+.text {
+  display: flex;
+  flex: 1 1 50%;
+  flex-direction: column;
+  gap: var(--gds-space-gap-sm);
+  min-width: 0;
+}
+.root[data-size='small'] .text {
+  gap: var(--gds-space-gap-xs);
+}
+
+.title {
+  margin: 0;
+  font: var(--gds-type-title);
+  letter-spacing: var(--gds-type-title-letter-spacing);
+  text-transform: var(--gds-type-title-text-transform);
+}
+.root[data-size='small'] .title {
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+}
+/* Key words in the title. Yellow reads on the dark grounds only; on the light ones they keep the title colour. */
+.title mark {
+  background: none;
+  color: var(--gds-color-content-highlight);
+}
+.root[data-variant='default'][data-on='inverse'] .title mark,
+.root[data-variant='subtle'][data-on='default'] .title mark {
+  color: inherit;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-xs) var(--gds-space-gap-md);
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-md);
+  min-width: 0;
+}
+.root[data-size='small'] .row {
+  column-gap: var(--gds-space-gap-sm);
+}
+.root[data-size='small'] .meta {
+  gap: var(--gds-space-gap-sm);
+}
+
+.metaText {
+  min-width: 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-on-inverse-secondary);
+}
+.root[data-variant='default'][data-on='inverse'] .metaText,
+.root[data-variant='subtle'][data-on='default'] .metaText {
+  color: var(--gds-color-content-default-secondary);
+}
+
+.description {
+  min-width: 0;
+  font: var(--gds-type-body-s-strong);
+  letter-spacing: var(--gds-type-body-s-strong-letter-spacing);
+  text-transform: var(--gds-type-body-s-strong-text-transform);
+}
+.description p {
+  margin: 0;
+}
+
+.action {
+  flex: none;
+}

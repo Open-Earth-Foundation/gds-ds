@@ -1,0 +1,314 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of badge: not in the 1508 Figma file. The shape reads the same tier 2 roles as the Figma tag tokens. References tier 2 only.",
+  "badge": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.small}",
+      "$description": "Same role as tag.radius.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inset.sm}",
+      "$description": "Same role as tag.padding-x.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.inset.xs}",
+      "$description": "Same role as tag.padding-y.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.xs}",
+      "$description": "Same role as tag.gap.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border.width.default}",
+      "$description": "Same role as tag.border-width.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "dot-size": {
+      "$type": "dimension",
+      "$value": "{space.inset.sm}",
+      "$description": "The leading dot, 8 as in the Figma Tag. No size role has this value.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.label-s}",
+      "$description": "The text style of the Figma Tag.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "solid-fg": {
+      "$type": "color",
+      "$value": "{color.content.on-inverse.primary}",
+      "$description": "Text and dot on a solid badge.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "good": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.good.bg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.status.good.fg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.status.good.border}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "solid": {
+        "$type": "color",
+        "$value": "{color.status.good.solid}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "warning": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.warning.bg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.status.warning.fg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.status.warning.border}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "solid": {
+        "$type": "color",
+        "$value": "{color.status.warning.solid}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "critical": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.critical.bg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.status.critical.fg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.status.critical.border}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "solid": {
+        "$type": "color",
+        "$value": "{color.status.critical.solid}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "info": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.info.bg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.status.info.fg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.status.info.border}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "solid": {
+        "$type": "color",
+        "$value": "{color.status.info.solid}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "neutral": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.neutral.bg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.status.neutral.fg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.status.neutral.border}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "solid": {
+        "$type": "color",
+        "$value": "{color.status.neutral.solid}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "ai": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.ai.bg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.ai.fg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.ai.border}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "solid": {
+        "$type": "color",
+        "$value": "{color.ai.fg}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

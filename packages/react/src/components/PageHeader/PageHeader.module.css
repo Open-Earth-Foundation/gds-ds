@@ -1,0 +1,180 @@
+/* Page: a column of the context row and the body, with the space that follows the header inside it. */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-gap-lg);
+  padding-bottom: var(--gds-space-inset-xl);
+  color: var(--gds-color-content-default-primary);
+}
+
+/* The context row: the context at the start, the utilities at the end. It is as tall as a medium
+   button with or without utilities, so the title does not move when a utility comes or goes. */
+.contextRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--gds-space-gap-lg);
+  min-height: var(--gds-size-control-md);
+}
+.context {
+  flex: 1 0 0;
+  min-width: 0;
+  margin: 0;
+  font: var(--gds-type-label-s);
+  letter-spacing: var(--gds-type-label-s-letter-spacing);
+  text-transform: var(--gds-type-label-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.utilities {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gds-space-gap-lg);
+}
+
+/* The body: the text column, and the figure on its bottom line. */
+.body {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gds-space-gap-nav);
+}
+.text {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-lg);
+  min-width: 0;
+}
+.title {
+  align-self: stretch;
+  margin: 0;
+  font: var(--gds-type-serif-l);
+  letter-spacing: var(--gds-type-serif-l-letter-spacing);
+  text-transform: var(--gds-type-serif-l-text-transform);
+  overflow-wrap: break-word;
+}
+.description {
+  width: 100%;
+  max-width: var(--gds-size-measure-text);
+  margin: 0;
+  font: var(--gds-type-title);
+  letter-spacing: var(--gds-type-title-letter-spacing);
+  text-transform: var(--gds-type-title-text-transform);
+  overflow-wrap: break-word;
+}
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+}
+
+.figure {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--gds-space-gap-sm);
+  white-space: nowrap;
+}
+.number {
+  display: flex;
+  align-items: baseline;
+  gap: var(--gds-space-gap-sm);
+  margin: 0;
+}
+.value {
+  font: var(--gds-type-number-m);
+  letter-spacing: var(--gds-type-number-m-letter-spacing);
+  text-transform: var(--gds-type-number-m-text-transform);
+}
+.unit {
+  font: var(--gds-type-label);
+  letter-spacing: var(--gds-type-label-letter-spacing);
+  text-transform: var(--gds-type-label-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.figureCaption {
+  margin: 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+
+/* Hero: the same header on the tool ground. Every text takes the text colour of the ground. */
+/* The hero sits on the tool ground: a ring inside it takes the colour of the text there. */
+.root[data-size='hero'] {
+  --focus-ring-on-layer: var(--gds-color-content-on-tool-primary);
+}
+.root[data-size='hero'],
+.root[data-size='hero'] :is(.context, .status, .unit, .figureCaption) {
+  color: var(--gds-color-content-on-tool-primary);
+}
+
+/* Section: a smaller title, the parts close together, and no space after it. */
+.root[data-size='section'] {
+  gap: var(--gds-space-gap-sm);
+  padding-bottom: 0;
+}
+.root[data-size='section'] .contextRow {
+  min-height: 0;
+}
+.root[data-size='section'] .text {
+  gap: var(--gds-space-gap-sm);
+}
+.root[data-size='section'] .title {
+  font: var(--gds-type-serif-s);
+  letter-spacing: var(--gds-type-serif-s-letter-spacing);
+  text-transform: var(--gds-type-serif-s-text-transform);
+}
+.root[data-size='section'] .description {
+  font: var(--gds-type-subtitle);
+  letter-spacing: var(--gds-type-subtitle-letter-spacing);
+  text-transform: var(--gds-type-subtitle-text-transform);
+}
+
+/* Not in Figma, which draws the header at 1248 and wider. On a narrow screen the figure moves under
+   the text and the title takes the next smaller serif size, so a word of the title fits the line. */
+@media (max-width: 48rem) {
+  .contextRow,
+  .utilities {
+    flex-wrap: wrap;
+  }
+  .context {
+    flex-basis: 100%;
+  }
+  .body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--gds-space-gap-lg);
+  }
+  .figure {
+    align-items: flex-start;
+    white-space: normal;
+  }
+  .number {
+    flex-wrap: wrap;
+  }
+  .title {
+    font: var(--gds-type-serif-s);
+    letter-spacing: var(--gds-type-serif-s-letter-spacing);
+    text-transform: var(--gds-type-serif-s-text-transform);
+  }
+  .root[data-size='section'] .title {
+    font: var(--gds-type-serif-xs);
+    letter-spacing: var(--gds-type-serif-xs-letter-spacing);
+    text-transform: var(--gds-type-serif-xs-text-transform);
+  }
+}

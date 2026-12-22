@@ -1,0 +1,93 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of card: the Figma file has specific cards and no generic one. References tier 2 only.",
+  "card": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.default.base}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.border.subtle}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.container}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.xl}",
+      "$description": "As the Figma cards (Total card, Chart card, section cards).",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.lg}",
+      "$description": "Between header, body and footer, as the Figma Chart card.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.raised}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "title-type": {
+      "$type": "typography",
+      "$value": "{type.title}",
+      "$description": "The title style of the Figma cards.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "inverse": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.inverse.subtle}",
+        "$description": "A card on a dark panel.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.on-inverse-subtle}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

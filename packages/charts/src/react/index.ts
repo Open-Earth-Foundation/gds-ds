@@ -4,5 +4,5 @@ export { StackedBarChart } from './StackedBarChart';
 export { LineChart } from './LineChart';
 export { ChartDataTable } from './ChartDataTable';
 export type { ChartDataTableProps } from './ChartDataTable';
-export { useColorScheme } from './useColorScheme';
+export { useChartTool } from './useChartTool';
 export type { ChartProps, ChartSeries } from './types';

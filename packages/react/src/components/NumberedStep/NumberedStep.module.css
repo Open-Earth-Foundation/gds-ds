@@ -1,0 +1,95 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  color: var(--gds-color-content-default-primary);
+}
+.root[data-divider] {
+  border-block-start: var(--gds-border-width-default) solid var(--gds-color-line-divider-default);
+}
+.root[data-on='inverse'] {
+  border-color: var(--gds-color-line-divider-on-inverse);
+  color: var(--gds-color-content-on-inverse-primary);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-lg);
+  padding: var(--gds-space-inset-lg) var(--gds-space-inset-xl);
+}
+.root[data-highlighted] .row {
+  border-radius: var(--gds-radius-tab);
+  background: var(--gds-color-surface-highlight-base);
+  color: var(--gds-color-content-on-highlight-primary);
+}
+.root[data-on='inverse'][data-highlighted] .row {
+  border: var(--gds-border-width-default) solid var(--gds-color-content-highlight);
+  background: var(--gds-color-surface-inverse-subtle);
+  color: var(--gds-color-content-on-inverse-primary);
+}
+
+/* The number sits in a square as wide as its own type size, so titles line up from step to step. */
+.number {
+  flex: none;
+  width: var(--gds-type-serif-s-font-size);
+  margin: 0;
+  font: var(--gds-type-serif-s);
+  letter-spacing: var(--gds-type-serif-s-letter-spacing);
+  text-transform: var(--gds-type-serif-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.root[data-highlighted] .number {
+  color: var(--gds-color-content-on-highlight-primary);
+}
+.root[data-on='inverse'] .number {
+  color: var(--gds-color-content-on-inverse-secondary);
+}
+.root[data-on='inverse'][data-highlighted] .number {
+  color: var(--gds-color-content-highlight);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
+.note {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  margin: 0;
+  font: var(--gds-type-label);
+  letter-spacing: var(--gds-type-label-letter-spacing);
+  text-transform: var(--gds-type-label-text-transform);
+}
+.root[data-on='inverse'] .note {
+  color: var(--gds-color-content-highlight);
+}
+.dot {
+  flex: none;
+  width: var(--gds-space-gap-sm);
+  height: var(--gds-space-gap-sm);
+  border-radius: var(--gds-radius-pill);
+  background: currentColor;
+}
+.title {
+  margin: 0;
+  font: var(--gds-type-subtitle);
+  letter-spacing: var(--gds-type-subtitle-letter-spacing);
+  text-transform: var(--gds-type-subtitle-text-transform);
+}
+.description {
+  margin: 0;
+  font: var(--gds-type-body-m);
+  letter-spacing: var(--gds-type-body-m-letter-spacing);
+  text-transform: var(--gds-type-body-m-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.root[data-highlighted] .description {
+  color: var(--gds-color-content-on-highlight-primary);
+}
+.root[data-on='inverse'] .description {
+  color: var(--gds-color-content-on-inverse-secondary);
+}

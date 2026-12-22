@@ -1,0 +1,51 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of ai-marker: not in the 1508 Figma file. References tier 2 only.",
+  "ai-marker": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.ai.bg}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.ai.border}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.ai.fg}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "icon": {
+      "$type": "color",
+      "$value": "{color.ai.marker}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

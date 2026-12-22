@@ -1,246 +1,512 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
-  "$description": "GDS tier 3: component aliases. References tier 2 only; never a value. A representative set for the v0.1 kit. Add aliases freely; add roles in semantic/ with a reason.",
+  "$description": "GDS tier 3: the Component collection of the 1508 Figma file, one alias per variable. References tier 2 only. Aliases Figma does not have live in components/<component>.tokens.json.",
   "button": {
     "primary": {
-      "bg": { "$type": "color", "$value": "{color.interactive.default}" },
-      "bg-hover": { "$type": "color", "$value": "{color.interactive.hover}" },
-      "bg-active": { "$type": "color", "$value": "{color.interactive.active}" },
-      "bg-disabled": { "$type": "color", "$value": "{color.interactive.disabled}" },
-      "fg": { "$type": "color", "$value": "{color.interactive.fg}" }
+      "bg": {
+        "$type": "color",
+        "$value": "{color.interactive.default.bg}",
+        "$description": "Primary button fill"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.default.bg-hover}",
+        "$description": "Primary button fill, hover"
+      },
+      "bg-active": {
+        "$type": "color",
+        "$value": "{color.interactive.default.bg-active}",
+        "$description": "Primary button fill, pressed"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.interactive.default.fg}",
+        "$description": "Primary button label and icon"
+      }
     },
     "secondary": {
-      "bg": { "$type": "color", "$value": "{color.interactive.subtle.default}" },
-      "bg-hover": { "$type": "color", "$value": "{color.interactive.subtle.hover}" },
-      "bg-active": { "$type": "color", "$value": "{color.interactive.subtle.active}" },
-      "fg": { "$type": "color", "$value": "{color.interactive.subtle.fg}" },
-      "border": { "$type": "color", "$value": "{color.border.default}" }
+      "bg": {
+        "$type": "color",
+        "$value": "{color.interactive.subtle.bg}",
+        "$description": "Secondary button fill (transparent)"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.subtle.bg-hover}",
+        "$description": "Secondary button fill, hover"
+      },
+      "bg-active": {
+        "$type": "color",
+        "$value": "{color.interactive.subtle.bg-active}",
+        "$description": "Secondary button fill, pressed"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.interactive.subtle.fg}",
+        "$description": "Secondary button label and icon"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.strong}",
+        "$description": "Secondary button outline"
+      }
     },
-    "destructive": {
-      "bg": { "$type": "color", "$value": "{color.status.critical.solid}" },
-      "fg": { "$type": "color", "$value": "{color.text.inverse}" }
+    "action": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.interactive.highlight.bg}",
+        "$description": "Action button fill"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.highlight.bg-hover}",
+        "$description": "Action button fill, hover"
+      },
+      "bg-active": {
+        "$type": "color",
+        "$value": "{color.interactive.highlight.bg-active}",
+        "$description": "Action button fill, pressed"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.interactive.highlight.fg}",
+        "$description": "Action button label and icon"
+      }
+    },
+    "tertiary": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}",
+        "$description": "Tertiary (text) button label and icon"
+      }
+    },
+    "inverse-primary": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse.bg}",
+        "$description": "Inverse primary button fill"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse.bg-hover}",
+        "$description": "Inverse primary button fill, hover"
+      },
+      "bg-active": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse.bg-active}",
+        "$description": "Inverse primary button fill, pressed"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse.fg}",
+        "$description": "Inverse primary button label and icon"
+      }
+    },
+    "inverse-secondary": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse-subtle.bg}",
+        "$description": "Inverse secondary button fill (transparent)"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse-subtle.bg-hover}",
+        "$description": "Inverse secondary button fill, hover"
+      },
+      "bg-active": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse-subtle.bg-active}",
+        "$description": "Inverse secondary button fill, pressed"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse-subtle.fg}",
+        "$description": "Inverse secondary button label and icon"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.on-inverse-subtle}",
+        "$description": "Inverse secondary button outline"
+      }
+    },
+    "disabled": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.interactive.disabled.bg}",
+        "$description": "Any disabled button fill"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.interactive.disabled.fg}",
+        "$description": "Any disabled button label and icon"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.subtle}",
+        "$description": "Disabled outlined button"
+      }
+    },
+    "focus-ring": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.line.focus}",
+        "$description": "Focus ring and open dropdown ring"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{border.width.focus}",
+        "$description": "Focus ring width"
+      }
     },
     "radius": {
       "$type": "dimension",
       "$value": "{radius.pill}",
-      "$description": "Buttons are pills; inputs keep radius.control"
+      "$description": "Button corner (pill)"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border.width.default}",
+      "$description": "Button outline width"
     },
     "height": {
-      "sm": { "$type": "dimension", "$value": "{size.control.sm}" },
-      "md": { "$type": "dimension", "$value": "{size.control.md}" },
-      "lg": { "$type": "dimension", "$value": "{size.control.lg}" }
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.control.lg}",
+        "$description": "Height L 56"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.control.md}",
+        "$description": "Height M 44"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.control.sm}",
+        "$description": "Height S 36"
+      }
     },
     "padding-x": {
-      "$type": "dimension",
-      "$value": "{space.inset.lg}",
-      "$description": "The md size. One step per size, like height, and never less than half the height, so the label clears the pill's curve"
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.inset.xl}",
+        "$description": "Side padding L 32"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.inset.lg}",
+        "$description": "Side padding M 24"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.inset.md}",
+        "$description": "Side padding S 16"
+      }
     },
-    "padding-x-sm": { "$type": "dimension", "$value": "{space.inset.md}" },
-    "padding-x-lg": { "$type": "dimension", "$value": "{space.inset.xl}" },
-    "type": { "$type": "typography", "$value": "{type.label.md}" }
+    "gap": {
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.gap.control}",
+        "$description": "Icon–label gap L 12"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.gap.control}",
+        "$description": "Icon–label gap M 12"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.gap.sm}",
+        "$description": "Icon–label gap S 8"
+      }
+    },
+    "icon": {
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.icon.md}",
+        "$description": "Icon size L 16"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.icon.md}",
+        "$description": "Icon size M 16"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.icon.sm}",
+        "$description": "Icon size S 14"
+      }
+    }
   },
-  "input": {
-    "bg": { "$type": "color", "$value": "{color.surface.base}" },
-    "bg-disabled": { "$type": "color", "$value": "{color.surface.muted}" },
-    "fg": { "$type": "color", "$value": "{color.text.primary}" },
-    "placeholder": { "$type": "color", "$value": "{color.text.tertiary}" },
-    "border": { "$type": "color", "$value": "{color.border.default}" },
-    "border-hover": { "$type": "color", "$value": "{color.border.strong}" },
-    "border-focus": { "$type": "color", "$value": "{color.border.focus}" },
-    "border-invalid": { "$type": "color", "$value": "{color.status.critical.border}" },
-    "help-fg": { "$type": "color", "$value": "{color.text.secondary}" },
-    "error-fg": { "$type": "color", "$value": "{color.status.critical.fg}" },
+  "link": {
+    "default": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}",
+        "$description": "Link label and arrow on the default layer"
+      }
+    },
+    "inverse": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.primary}",
+        "$description": "Link label and arrow on the inverse layer"
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.interactive.highlight.bg}",
+      "$description": "Bright Sun accent for links: the action-link bar and (via the Link text style) the underline."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.sm}",
+      "$description": "Gap between label and arrow, 8"
+    },
+    "action": {
+      "bar-gap": {
+        "$type": "dimension",
+        "$value": "{space.gap.xs}",
+        "$description": "Gap between label row and bar, 4"
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": "{size.icon.md}",
+        "$description": "Action link arrow size 16"
+      }
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}",
+      "$description": "Arrow size 14"
+    }
+  },
+  "checkbox": {
+    "default": {
+      "on-bg": {
+        "$type": "color",
+        "$value": "{color.interactive.selected.bg}",
+        "$description": "Checked box fill, default layer"
+      },
+      "on-fg": {
+        "$type": "color",
+        "$value": "{color.interactive.selected.fg}",
+        "$description": "Check mark, default layer"
+      },
+      "off-border": {
+        "$type": "color",
+        "$value": "{color.line.border.strong}",
+        "$description": "Unchecked box outline, default layer"
+      }
+    },
+    "inverse": {
+      "on-bg": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse.bg}",
+        "$description": "Checked box fill, inverse layer"
+      },
+      "on-fg": {
+        "$type": "color",
+        "$value": "{color.interactive.on-inverse.fg}",
+        "$description": "Check mark, inverse layer"
+      },
+      "off-border": {
+        "$type": "color",
+        "$value": "{color.line.border.on-inverse}",
+        "$description": "Unchecked box outline, inverse layer"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{size.control.check}",
+      "$description": "Checkbox size 20"
+    },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.control}",
-      "$description": "Buttons are pills; inputs keep radius.control"
+      "$value": "{radius.small}",
+      "$description": "Checkbox corner 4"
     },
-    "height": { "$type": "dimension", "$value": "{size.control.md}" },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border.width.control}",
+      "$description": "Checkbox outline 1.5"
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.md}",
+      "$description": "Check mark size 16"
+    }
+  },
+  "step": {
+    "default": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.on-tool}",
+        "$description": "Step tab outline on the tool ground"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.on-tool.primary}",
+        "$description": "Step label and status on the tool ground"
+      }
+    },
+    "current": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.default.subtle}",
+        "$description": "Current step: same as the content pane, so the tab joins it"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}",
+        "$description": "Current step label and status"
+      }
+    },
+    "signal": {
+      "$type": "color",
+      "$value": "{color.surface.highlight.base}",
+      "$description": "Attention dot (yellow)"
+    },
+    "signal-border": {
+      "$type": "color",
+      "$value": "{color.content.default.primary}",
+      "$description": "Outline of the attention dot on the current step"
+    },
     "padding-x": {
       "$type": "dimension",
+      "$value": "{space.inset.control}",
+      "$description": "Side padding 12"
+    },
+    "padding-top": {
+      "$type": "dimension",
       "$value": "{space.inset.md}",
-      "$description": "Both sides of the box, so the text and a suffix sit the same distance from the border"
+      "$description": "Top padding 16"
     },
-    "type": { "$type": "typography", "$value": "{type.text.md}" }
-  },
-  "table": {
-    "header": {
-      "bg": { "$type": "color", "$value": "{color.surface.subtle}" },
-      "fg": { "$type": "color", "$value": "{color.text.secondary}" },
-      "type": { "$type": "typography", "$value": "{type.display.xs}" }
+    "padding-bottom": {
+      "$type": "dimension",
+      "$value": "{space.inset.control}",
+      "$description": "Bottom padding 12"
     },
-    "row": {
-      "bg": { "$type": "color", "$value": "{color.surface.base}" },
-      "striped": { "bg": { "$type": "color", "$value": "{color.surface.subtle}" } },
-      "hover": { "bg": { "$type": "color", "$value": "{color.surface.muted}" } },
-      "selected": { "bg": { "$type": "color", "$value": "{color.surface.emphasized}" } },
-      "border": { "$type": "color", "$value": "{color.border.subtle}" }
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.sm}",
+      "$description": "Gap between label, status and progress 8"
     },
-    "cell": {
-      "padding-x": { "$type": "dimension", "$value": "{space.inset.sm}" },
-      "padding-y": { "$type": "dimension", "$value": "{space.inset.sm}" },
-      "type": { "$type": "typography", "$value": "{type.text.sm}" },
-      "numeric-type": { "$type": "typography", "$value": "{type.numeric.sm}" }
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.tab}",
+      "$description": "Tab corner 16"
     },
-    "empty": {
-      "fg": { "$type": "color", "$value": "{color.text.tertiary}" },
-      "$description": "Principle 10: absence of data is data. Empty cells show a state, never a blank."
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border.width.default}",
+      "$description": "Tab outline 1"
+    },
+    "progress-width": {
+      "$type": "dimension",
+      "$value": "{border.width.progress}",
+      "$description": "Progress line 2"
+    },
+    "progress-gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.hairline}",
+      "$description": "Gap between done and rest, 2"
+    },
+    "height": {
+      "default": {
+        "$type": "dimension",
+        "$value": "{size.tab.default}",
+        "$description": "Default step: always 78."
+      },
+      "current": {
+        "$type": "dimension",
+        "$value": "{size.tab.current}",
+        "$description": "Current step: always 84."
+      }
     }
   },
-  "card": {
-    "bg": { "$type": "color", "$value": "{color.surface.base}" },
-    "border": { "$type": "color", "$value": "{color.border.subtle}" },
-    "radius": { "$type": "dimension", "$value": "{radius.container}" },
-    "padding": { "$type": "dimension", "$value": "{space.inset.lg}" },
-    "elevation": { "$type": "shadow", "$value": "{elevation.raised}" },
-    "title-type": { "$type": "typography", "$value": "{type.display.sm}" }
-  },
-  "badge": {
-    "radius": { "$type": "dimension", "$value": "{radius.pill}" },
-    "padding-x": { "$type": "dimension", "$value": "{space.inset.sm}" },
-    "type": { "$type": "typography", "$value": "{type.label.sm}" },
-    "good": {
-      "bg": { "$type": "color", "$value": "{color.status.good.bg}" },
-      "fg": { "$type": "color", "$value": "{color.status.good.fg}" }
-    },
-    "warning": {
-      "bg": { "$type": "color", "$value": "{color.status.warning.bg}" },
-      "fg": { "$type": "color", "$value": "{color.status.warning.fg}" }
-    },
-    "critical": {
-      "bg": { "$type": "color", "$value": "{color.status.critical.bg}" },
-      "fg": { "$type": "color", "$value": "{color.status.critical.fg}" }
-    },
-    "info": {
-      "bg": { "$type": "color", "$value": "{color.status.info.bg}" },
-      "fg": { "$type": "color", "$value": "{color.status.info.fg}" }
-    },
-    "neutral": {
-      "bg": { "$type": "color", "$value": "{color.status.neutral.bg}" },
-      "fg": { "$type": "color", "$value": "{color.status.neutral.fg}" }
+  "steps": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.xs}",
+      "$description": "Gap between steps 4"
     }
   },
-  "alert": {
-    "radius": { "$type": "dimension", "$value": "{radius.container}" },
-    "padding": { "$type": "dimension", "$value": "{space.inset.md}" },
-    "info": {
-      "bg": { "$type": "color", "$value": "{color.status.info.bg}" },
-      "border": { "$type": "color", "$value": "{color.status.info.border}" },
-      "fg": { "$type": "color", "$value": "{color.status.info.fg}" }
+  "tag": {
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inset.sm}"
     },
-    "good": {
-      "bg": { "$type": "color", "$value": "{color.status.good.bg}" },
-      "border": { "$type": "color", "$value": "{color.status.good.border}" },
-      "fg": { "$type": "color", "$value": "{color.status.good.fg}" }
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.inset.xs}"
     },
-    "warning": {
-      "bg": { "$type": "color", "$value": "{color.status.warning.bg}" },
-      "border": { "$type": "color", "$value": "{color.status.warning.border}" },
-      "fg": { "$type": "color", "$value": "{color.status.warning.fg}" }
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.gap.xs}"
     },
-    "critical": {
-      "bg": { "$type": "color", "$value": "{color.status.critical.bg}" },
-      "border": { "$type": "color", "$value": "{color.status.critical.border}" },
-      "fg": { "$type": "color", "$value": "{color.status.critical.fg}" }
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.small}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border.width.default}"
+    },
+    "default": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.strong}"
+      },
+      "subtle-bg": {
+        "$type": "color",
+        "$value": "{color.surface.default.emphasized}"
+      },
+      "solid-bg": {
+        "$type": "color",
+        "$value": "{color.surface.inverse.base}"
+      },
+      "solid-fg": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.primary}"
+      },
+      "dot": {
+        "$type": "color",
+        "$value": "{color.surface.highlight.base}"
+      },
+      "dot-border": {
+        "$type": "color",
+        "$value": "{color.line.border.strong}"
+      }
+    },
+    "inverse": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.primary}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.on-inverse}"
+      },
+      "subtle-bg": {
+        "$type": "color",
+        "$value": "{color.surface.on-inverse.subtle}"
+      },
+      "solid-bg": {
+        "$type": "color",
+        "$value": "{color.surface.default.subtle}"
+      },
+      "solid-fg": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}"
+      },
+      "dot": {
+        "$type": "color",
+        "$value": "{color.surface.highlight.base}"
+      }
     }
-  },
-  "tooltip": {
-    "bg": { "$type": "color", "$value": "{color.surface.inverse}" },
-    "fg": { "$type": "color", "$value": "{color.text.inverse}" },
-    "radius": { "$type": "dimension", "$value": "{radius.control}" },
-    "padding-x": { "$type": "dimension", "$value": "{space.inset.sm}" },
-    "padding-y": { "$type": "dimension", "$value": "{space.inset.xs}" },
-    "type": { "$type": "typography", "$value": "{type.text.sm}" }
-  },
-  "popover": {
-    "bg": { "$type": "color", "$value": "{color.surface.base}" },
-    "border": { "$type": "color", "$value": "{color.border.default}" },
-    "radius": { "$type": "dimension", "$value": "{radius.overlay}" },
-    "elevation": { "$type": "shadow", "$value": "{elevation.overlay}" },
-    "padding": { "$type": "dimension", "$value": "{space.inset.sm}" }
-  },
-  "dialog": {
-    "bg": { "$type": "color", "$value": "{color.surface.base}" },
-    "scrim": { "$type": "color", "$value": "{color.surface.overlay}" },
-    "radius": { "$type": "dimension", "$value": "{radius.container}" },
-    "elevation": { "$type": "shadow", "$value": "{elevation.modal}" },
-    "padding": { "$type": "dimension", "$value": "{space.inset.xl}" },
-    "title-type": { "$type": "typography", "$value": "{type.display.md}" },
-    "duration": { "$type": "duration", "$value": "{motion.duration.move}" }
-  },
-  "toast": {
-    "bg": { "$type": "color", "$value": "{color.surface.inverse}" },
-    "fg": { "$type": "color", "$value": "{color.text.inverse}" },
-    "radius": { "$type": "dimension", "$value": "{radius.overlay}" },
-    "elevation": { "$type": "shadow", "$value": "{elevation.overlay}" }
-  },
-  "tabs": {
-    "fg": { "$type": "color", "$value": "{color.text.secondary}" },
-    "fg-active": { "$type": "color", "$value": "{color.text.primary}" },
-    "indicator": { "$type": "color", "$value": "{color.interactive.default}" },
-    "border": { "$type": "color", "$value": "{color.border.subtle}" },
-    "type": { "$type": "typography", "$value": "{type.label.md}" }
-  },
-  "nav": {
-    "$description": "App shell: top bar, side nav, module switcher. Principle 6: owned by the system, not by modules.",
-    "bg": { "$type": "color", "$value": "{color.surface.subtle}" },
-    "border": { "$type": "color", "$value": "{color.border.subtle}" },
-    "item": {
-      "fg": { "$type": "color", "$value": "{color.text.secondary}" },
-      "fg-hover": { "$type": "color", "$value": "{color.text.primary}" },
-      "bg-hover": { "$type": "color", "$value": "{color.surface.muted}" },
-      "bg-current": { "$type": "color", "$value": "{color.surface.emphasized}" },
-      "fg-current": { "$type": "color", "$value": "{color.text.primary}" },
-      "type": { "$type": "typography", "$value": "{type.label.md}" }
-    },
-    "sidebar-width": { "$type": "dimension", "$value": "{size.layout.sidebar}" },
-    "topbar-height": { "$type": "dimension", "$value": "{size.layout.topbar}" }
-  },
-  "provenance": {
-    "$description": "Principle 3: every figure can show its source, who touched it and when.",
-    "fg": { "$type": "color", "$value": "{color.text.tertiary}" },
-    "icon": { "$type": "color", "$value": "{color.icon.secondary}" },
-    "type": { "$type": "typography", "$value": "{type.text.xs}" }
-  },
-  "ai-marker": {
-    "$description": "Principle 12: AI-produced or AI-revised content is marked with this and nothing else.",
-    "bg": { "$type": "color", "$value": "{color.ai.bg}" },
-    "border": { "$type": "color", "$value": "{color.ai.border}" },
-    "fg": { "$type": "color", "$value": "{color.ai.fg}" },
-    "icon": { "$type": "color", "$value": "{color.ai.marker}" },
-    "radius": { "$type": "dimension", "$value": "{radius.control}" }
-  },
-  "key-figure": {
-    "value-type": { "$type": "typography", "$value": "{type.numeric.xl}" },
-    "label-type": { "$type": "typography", "$value": "{type.label.overline}" },
-    "label-fg": { "$type": "color", "$value": "{color.text.secondary}" },
-    "delta-good": { "$type": "color", "$value": "{color.status.good.fg}" },
-    "delta-bad": { "$type": "color", "$value": "{color.status.critical.fg}" }
-  },
-  "chart": {
-    "$description": "Highcharts theme is generated from these.",
-    "axis": { "$type": "color", "$value": "{color.data.axis}" },
-    "grid": { "$type": "color", "$value": "{color.data.grid}" },
-    "label": { "$type": "color", "$value": "{color.data.label}" },
-    "label-type": { "$type": "typography", "$value": "{type.text.xs}" },
-    "reference": { "$type": "color", "$value": "{color.data.reference}" },
-    "estimated": { "$type": "color", "$value": "{color.data.estimated}" },
-    "tooltip-bg": { "$type": "color", "$value": "{color.surface.inverse}" },
-    "tooltip-fg": { "$type": "color", "$value": "{color.text.inverse}" },
-    "series": {
-      "1": { "$type": "color", "$value": "{color.data.categorical.1}" },
-      "2": { "$type": "color", "$value": "{color.data.categorical.2}" },
-      "3": { "$type": "color", "$value": "{color.data.categorical.3}" },
-      "4": { "$type": "color", "$value": "{color.data.categorical.4}" },
-      "5": { "$type": "color", "$value": "{color.data.categorical.5}" },
-      "6": { "$type": "color", "$value": "{color.data.categorical.6}" },
-      "7": { "$type": "color", "$value": "{color.data.categorical.7}" },
-      "8": { "$type": "color", "$value": "{color.data.categorical.8}" }
-    }
-  },
-  "focus-ring": {
-    "color": { "$type": "color", "$value": "{color.border.focus}" },
-    "width": { "$type": "dimension", "$value": "{border.focus}" },
-    "offset": { "$type": "dimension", "$value": "{border.focus}" }
   }
 }

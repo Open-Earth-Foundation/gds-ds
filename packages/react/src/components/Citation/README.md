@@ -8,7 +8,7 @@ Plain markup, no Base UI primitive. It renders a `<span>`, a link (`href`) or a 
 
 ```
 .gds-citation[data-interactive]       span, a or button
-  .gds-citation__icon                 file icon
+  svg.gds-icon.gds-citation__icon     the `file` icon, decoration
   .gds-citation__label                the document; one line, ellipsis
   .gds-citation__pages?               "p. 12" or "p. 12–14"
 ```
@@ -31,7 +31,12 @@ The props match the CRVA contract's `Citation`, so a citation from the API goes 
 
 ## Tokens
 
-`color.border.subtle` (`color.border.strong` on hover when it opens something), `radius.control`, `space.inset.sm`, `color.surface.base`, `type.text.sm`, `color.text.secondary` for the icon and pages, `size.icon.sm`. The label is capped at half of `size.reading-width`, like Badge labels.
+It has no aliases of its own. It reads roles, and the `link.accent` alias of `Link`:
+
+- Chip: `color.surface.default.base`, a `border.width.default` line in `color.line.border.subtle`, `radius.small`, `space.inset.xs` above and below and `space.inset.sm` at the sides (the outline sits inside the padding), `space.gap.xs`.
+- Text: `type.body-s` in `color.content.default.primary`. Icon and pages: `color.content.default.secondary`; the icon is `size.icon.sm`.
+- As a link or a button: the label is `type.link` with an underline in `link.accent`; under the pointer the underline takes the text colour and the outline is `color.line.border.strong`.
+- The label is capped at half of `size.measure.text`, like a Badge label.
 
 ## Do and don't
 
@@ -43,3 +48,24 @@ The props match the CRVA contract's `Citation`, so a citation from the API goes 
 ## Accessibility
 
 The accessible name is the label and the pages. The full label is in the `title` when it is cut. As a link or button it takes the global focus ring.
+
+## Not in Figma
+
+The 1508 Figma file has no citation, so this component is gds-only. It is the sibling of `Tag` (Figma `Tag`, [1180:567](https://www.figma.com/design/9GqW7XCrmBZMiABaC4AHJd/?node-id=1180-567)) and of `Link` (Figma `Link`, [957:43](https://www.figma.com/design/9GqW7XCrmBZMiABaC4AHJd/?node-id=957-43)).
+
+It is built from:
+
+- The shape of `Tag`: `radius.small`, a thin outline drawn inside the padding, one line.
+- The surface of `Card`: `color.surface.default.base` with `color.line.border.subtle`.
+- The look of `Link` when it opens something: the `Link` text style and the accent underline, which takes the text colour under the pointer.
+- The meta text of `Banner` for the pages: `type.body-s` in the secondary colour.
+- `Icon` `file` from the set.
+
+It does not take the Tag's text style. A Tag is a short label in capitals; a document name is read as written.
+
+## Changes in 1.0
+
+- The corners are `radius.small` (4). They were `radius.control` (8).
+- A citation that is a link or a button shows the Link underline at rest. It was underlined only under the pointer.
+- The icon is the `file` icon of the set.
+- The height is the same, 28.

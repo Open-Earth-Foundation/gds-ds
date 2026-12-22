@@ -1,0 +1,63 @@
+/* A question of a list: the status icon, then the tag, the question, the hint and the answer in one column. */
+.root {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-md);
+  padding-block: var(--gds-space-inset-lg);
+  border-bottom: var(--gds-border-width-default) solid var(--gds-color-line-divider-default);
+}
+
+.statusIcon {
+  flex: none;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-sm);
+  min-width: 0;
+}
+.tag {
+  display: flex;
+}
+.question {
+  align-self: stretch;
+  font: var(--gds-type-subtitle);
+  letter-spacing: var(--gds-type-subtitle-letter-spacing);
+  text-transform: var(--gds-type-subtitle-text-transform);
+  color: var(--gds-color-content-default-primary);
+  overflow-wrap: break-word;
+}
+.hint {
+  align-self: stretch;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+  overflow-wrap: break-word;
+}
+
+/* The answer is a row: fields with a label above stand on the same line. */
+.answer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gds-space-gap-lg);
+  max-width: 100%;
+  padding-top: var(--gds-space-inset-xs);
+}
+/* What is in the answer shares its width. A file answer keeps the width of its button or its file name. */
+.root:not([data-answer='file']) .answer > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* One control: the answer width, or the width that is there. */
+.root[data-answer='choice'] .answer,
+.root[data-answer='text'] .answer {
+  width: min(100%, var(--gds-question-answer-width));
+}
+/* Several fields: the whole row. */
+.root[data-answer='numbers'] .answer {
+  width: 100%;
+}

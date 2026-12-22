@@ -1,0 +1,142 @@
+/* A figure in a table cell. At rest it is text with a line under it; opened, it is a compact field. */
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gds-space-gap-xs);
+  max-width: 100%;
+  vertical-align: middle;
+  font: var(--gds-type-body-m);
+  letter-spacing: var(--gds-type-body-m-letter-spacing);
+  text-transform: var(--gds-type-body-m-text-transform);
+  color: var(--gds-color-content-default-primary);
+}
+
+/* The convert slot. */
+.convert {
+  display: inline-flex;
+  flex: none;
+}
+/* With a pointer that hovers, it takes no room at rest. It shows under the pointer, with focus
+   inside (Tab still reaches it), while its dialog is open and while the field is open. */
+@media (hover: hover) {
+  .root:not([data-editing], :hover, :focus-within, :has([data-popup-open])) > .convert {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* The value at rest: a button, or a span when it is read-only. */
+.value {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: start;
+}
+.text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--gds-space-gap-xs);
+  white-space: nowrap;
+}
+
+/* The line under an editable value. Its room is the thick line's, so nothing moves on hover. */
+button.value {
+  cursor: pointer;
+}
+button.value::after {
+  content: '';
+  height: var(--gds-border-width-default);
+  margin-top: var(--gds-space-gap-hairline);
+  margin-bottom: calc(var(--gds-border-width-selected) - var(--gds-border-width-default));
+  background: currentColor;
+  transition:
+    height var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    margin-bottom var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+button.value:hover::after {
+  height: var(--gds-border-width-selected);
+  margin-bottom: 0;
+}
+button.value:hover .text {
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+}
+
+/* Empty: the placeholder and the edit icon, quieter, over a strong line. */
+.root[data-empty] .text {
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  color: var(--gds-color-content-default-secondary);
+}
+.root[data-empty] button.value::after {
+  background: var(--gds-color-line-border-strong);
+}
+
+/* Disabled: locked right now. No line, no hover. */
+button.value[data-disabled] {
+  cursor: not-allowed;
+  color: var(--gds-color-interactive-disabled-fg);
+}
+button.value[data-disabled] .text {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+}
+button.value[data-disabled]::after {
+  content: none;
+}
+
+/* Open: a compact field that fills the cell. Figma draws the border inside the box, so the padding
+   gives the border's width back. */
+.root[data-editing] {
+  display: flex;
+  gap: var(--gds-space-gap-sm);
+  width: 100%;
+  padding: calc(var(--gds-space-inset-control) - var(--gds-border-width-default));
+  border: var(--gds-border-width-default) solid var(--gds-color-interactive-field-border);
+  border-radius: var(--gds-radius-control);
+  background: var(--gds-color-interactive-field-bg);
+  color: var(--gds-color-interactive-field-fg);
+}
+/* Focus is the border at the focus width, drawn inward so the box does not move. */
+.root[data-focused] {
+  outline: var(--gds-border-width-focus) solid var(--gds-color-interactive-field-border-focus);
+  outline-offset: calc(-1 * var(--gds-border-width-focus));
+}
+.input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  /* The box shows the focus, not the input inside it. */
+  outline: none;
+}
+.input::placeholder {
+  color: var(--gds-color-interactive-field-fg-placeholder);
+  opacity: 1;
+}
+.root[data-editing] .unit {
+  flex: none;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+  white-space: nowrap;
+}

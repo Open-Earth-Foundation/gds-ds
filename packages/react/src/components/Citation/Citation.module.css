@@ -1,51 +1,60 @@
+/* A chip in the shape of Tag: the same radius, and the outline sits inside the padding. The surface
+   and the outline are the Card's. The text is Body S, not the Tag's label style: a document name is
+   read, and it keeps its capitals. */
 .root {
   display: inline-flex;
   align-items: center;
   gap: var(--gds-space-gap-xs);
   max-width: 100%;
-  min-height: var(--gds-size-icon-lg);
-  padding: 0 var(--gds-space-inset-sm);
-  border: var(--gds-border-default) solid var(--gds-color-border-subtle);
-  border-radius: var(--gds-radius-control);
-  background: var(--gds-color-surface-base);
-  font: var(--gds-type-text-sm);
-  letter-spacing: var(--gds-type-text-sm-letter-spacing);
-  color: var(--gds-color-text-primary);
+  padding: calc(var(--gds-space-inset-xs) - var(--gds-border-width-default))
+    calc(var(--gds-space-inset-sm) - var(--gds-border-width-default));
+  border: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
+  border-radius: var(--gds-radius-small);
+  background: var(--gds-color-surface-default-base);
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-primary);
   text-decoration: none;
   white-space: nowrap;
+  vertical-align: middle;
 }
-/* As a link or button it looks the same, and shows it can be pressed. */
+/* As a link or a button the label is a Link: the Link text style with the accent underline. */
 .root[data-interactive] {
   cursor: pointer;
   transition: border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
 }
+.root[data-interactive] .label {
+  font: var(--gds-type-link);
+  letter-spacing: var(--gds-type-link-letter-spacing);
+  text-transform: var(--gds-type-link-text-transform);
+  text-decoration: underline;
+  text-decoration-color: var(--gds-link-accent);
+  text-decoration-thickness: 20%;
+  text-underline-offset: 25%;
+  transition: text-decoration-color var(--gds-motion-duration-state)
+    var(--gds-motion-easing-standard);
+}
+/* Hover, as Link: the accent line takes the text colour. The outline goes strong. */
 .root[data-interactive]:hover {
-  border-color: var(--gds-color-border-strong);
+  border-color: var(--gds-color-line-border-strong);
 }
 .root[data-interactive]:hover .label {
-  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 .icon {
-  display: inline-flex;
-  flex: none;
-  width: var(--gds-size-icon-sm);
-  height: var(--gds-size-icon-sm);
-  color: var(--gds-color-text-secondary);
-}
-.icon > :global(svg) {
-  width: 100%;
-  height: 100%;
+  color: var(--gds-color-content-default-secondary);
 }
 /* Half the reading width keeps a long document name on one line, ending in an ellipsis. */
 .label {
   min-width: 0;
-  max-width: calc(var(--gds-size-reading-width) / 2);
+  max-width: calc(var(--gds-size-measure-text) / 2);
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .pages {
   flex: none;
-  color: var(--gds-color-text-secondary);
+  color: var(--gds-color-content-default-secondary);
 }
 .pages::before {
   content: '· ';

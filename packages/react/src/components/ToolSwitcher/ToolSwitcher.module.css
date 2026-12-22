@@ -1,0 +1,147 @@
+/* The pill on the tool ground. Figma draws the outline inside the pill, so the padding gives the
+   outline's width back. */
+.root {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gds-space-gap-md);
+  max-width: 100%;
+  height: var(--gds-size-control-lg);
+  padding: 0 calc(var(--gds-space-inset-xl) - var(--gds-border-width-default));
+  border: var(--gds-border-width-default) solid var(--gds-tool-switcher-border);
+  border-radius: var(--gds-radius-pill);
+  background: var(--gds-tool-switcher-bg);
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+  white-space: nowrap;
+  color: var(--gds-tool-switcher-fg);
+  cursor: pointer;
+  transition: border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+/* Not in Figma: the outline takes the text colour under the pointer. */
+.root:hover {
+  border-color: var(--gds-tool-switcher-border-hover);
+}
+/* The default ring colour can equal the tool ground, so the ring takes the text colour of the ground. */
+.root {
+  --focus-ring-on-layer: var(--gds-tool-switcher-focus-ring);
+}
+.root[data-disabled] {
+  opacity: var(--gds-opacity-disabled);
+  cursor: not-allowed;
+}
+.root[data-disabled]:hover {
+  border-color: var(--gds-tool-switcher-border);
+}
+
+/* A long name is cut with an ellipsis when the top bar has no room. */
+/* Compact: the round button of the compact header. Icon only; the name stays on the button. */
+.root[data-compact] {
+  justify-content: center;
+  width: var(--gds-size-control-compact);
+  height: var(--gds-size-control-compact);
+  padding: 0;
+}
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.icon,
+.chevron {
+  display: inline-flex;
+  flex: none;
+}
+/* Figma State=Open: the chevron points up. */
+.chevron {
+  transition: transform var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+.root[data-popup-open] .chevron {
+  transform: scaleY(-1);
+}
+
+/* The list: a floating panel on the default layer. It is the Figma Menu with Regular items, so it reads
+   the aliases of Menu and stays the same as a menu of actions. The padding on the side of the pill is
+   the distance between the two. */
+.positioner {
+  z-index: var(--gds-z-popover);
+}
+.positioner[data-side='bottom'] {
+  padding-top: var(--gds-menu-offset);
+}
+.positioner[data-side='top'] {
+  padding-bottom: var(--gds-menu-offset);
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: var(--anchor-width);
+  max-width: min(var(--gds-size-dialog-sm), var(--available-width));
+  max-height: calc(var(--available-height) - var(--gds-menu-offset));
+  padding: var(--gds-menu-padding);
+  overflow-y: auto;
+  border: var(--gds-border-width-default) solid var(--gds-menu-border);
+  border-radius: var(--gds-menu-radius);
+  background: var(--gds-menu-bg);
+  box-shadow: var(--gds-menu-elevation);
+  color: var(--gds-color-interactive-item-fg);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--gds-menu-duration) var(--gds-motion-easing-enter),
+    scale var(--gds-menu-duration) var(--gds-motion-easing-enter);
+}
+.menu[data-starting-style],
+.menu[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+.menu[data-ending-style] {
+  transition-timing-function: var(--gds-motion-easing-exit);
+}
+
+.item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gds-menu-item-gap);
+  padding: var(--gds-menu-item-padding-y) var(--gds-menu-item-padding-x);
+  border-radius: var(--gds-menu-item-radius);
+  background: var(--gds-color-interactive-item-bg);
+  font: var(--gds-menu-item-type);
+  letter-spacing: var(--gds-menu-item-type-letter-spacing);
+  text-transform: var(--gds-menu-item-type-text-transform);
+  text-decoration: none;
+  color: var(--gds-color-interactive-item-fg);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+/* The list scrolls, so a ring outside the row would be cut off. It sits inside the row. */
+.item:focus-visible {
+  outline-offset: calc(var(--gds-focus-ring-width) * -1);
+}
+/* Hover and keyboard highlight are one state: Base UI sets data-highlighted for both. */
+.item[data-highlighted] {
+  background: var(--gds-color-interactive-item-bg-hover);
+}
+.item:active {
+  background: var(--gds-color-interactive-item-bg-active);
+}
+/* The tool you are in: the selected fill and a check, as Figma Menu item State=Selected. */
+.item[data-current] {
+  background: var(--gds-color-interactive-item-bg-selected);
+}
+.itemLabel {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.check {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--gds-menu-item-icon-size);
+  height: var(--gds-menu-item-icon-size);
+}

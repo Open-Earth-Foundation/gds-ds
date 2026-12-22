@@ -1,0 +1,49 @@
+/* A neutral band under a row. The mark is the large Icon object: the same tokens. */
+.root {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-control);
+  padding: var(--gds-space-inset-md);
+  background: var(--gds-color-surface-default-subtle);
+  color: var(--gds-color-content-default-primary);
+  text-align: start;
+}
+.mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--gds-icon-object-size-lg);
+  height: var(--gds-icon-object-size-lg);
+  border-radius: var(--gds-icon-object-radius);
+  background: var(--gds-icon-object-default-bg);
+  color: var(--gds-icon-object-default-fg);
+}
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
+.message {
+  font: var(--gds-type-body-s-strong);
+  letter-spacing: var(--gds-type-body-s-strong-letter-spacing);
+  text-transform: var(--gds-type-body-s-strong-text-transform);
+}
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--gds-space-gap-sm);
+}
+.meta {
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.action {
+  display: inline-flex;
+  flex: none;
+}

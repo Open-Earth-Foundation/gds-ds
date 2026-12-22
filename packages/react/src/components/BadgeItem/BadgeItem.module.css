@@ -1,0 +1,32 @@
+.root {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-md);
+  color: var(--gds-color-content-default-primary);
+}
+
+.icon {
+  display: flex;
+  flex: none;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+}
+.description {
+  margin: 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}

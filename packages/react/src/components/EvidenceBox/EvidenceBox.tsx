@@ -27,6 +27,8 @@ export interface EvidenceBoxProps extends Omit<ComponentProps<'div'>, 'className
  * Anatomy: root[data-no-evidence] > row(label?, sources | empty, actions?) + quote? + note | hint?
  * Shows where an answer comes from, or that nothing was found. Never leave it out silently: an
  * answer without a source shows the no-evidence state (principle 10, absence of data is data).
+ * Not in Figma. The quiet box of the subtle Banner, with the label style of Tag and the dashed
+ * outline of the dashed Tag when nothing was found.
  */
 export function EvidenceBox({
   label,

@@ -1,0 +1,141 @@
+/* The bar paints the tool ground itself: the page scrolls beneath it. */
+.root {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-md);
+  height: var(--gds-size-bar-top);
+  padding: 0 var(--gds-space-page-edge);
+  background: var(--gds-color-surface-tool-base);
+  color: var(--gds-color-content-on-tool-primary);
+}
+/* The default ring colour can equal the tool ground, so the ring takes the text colour of the ground. */
+.root {
+  --focus-ring-on-layer: var(--gds-compact-header-focus-ring);
+}
+
+.brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  text-decoration: none;
+  color: inherit;
+}
+.name {
+  font: var(--gds-type-wordmark);
+  letter-spacing: var(--gds-type-wordmark-letter-spacing);
+  text-transform: var(--gds-type-wordmark-text-transform);
+  white-space: nowrap;
+}
+
+.nav {
+  flex: 1 0 0;
+  min-width: 0;
+}
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-hairline);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: flex;
+  flex: 1 0 0;
+  min-width: 0;
+}
+.segment {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: var(--gds-size-control-compact);
+  padding: 0 var(--gds-space-inset-control);
+  border-radius: var(--gds-radius-control);
+  font: var(--gds-type-body-s-strong);
+  letter-spacing: var(--gds-type-body-s-strong-letter-spacing);
+  text-transform: var(--gds-type-body-s-strong-text-transform);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+/* Not in Figma: a segment takes the selected fill of the tool ground under the pointer. */
+/* Not in Figma: the links of the bar answer the pointer. The name gains an underline, the avatar a ring. */
+a.brand:hover .name {
+  text-decoration: underline;
+  text-underline-offset: var(--gds-space-gap-xs);
+}
+a.avatar:hover {
+  outline: var(--gds-border-width-focus) solid var(--gds-compact-header-segment-bg-hover);
+}
+.segment:hover {
+  background: var(--gds-compact-header-segment-bg-hover);
+}
+/* The current step has the colour of the pane, as the current tab of Steps has. */
+.segment[data-current] {
+  background: var(--gds-color-surface-default-subtle);
+  color: var(--gds-color-content-default-primary);
+}
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.utils {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gds-space-gap-control);
+}
+.switcher {
+  display: flex;
+}
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--gds-size-avatar);
+  height: var(--gds-size-avatar);
+  overflow: hidden;
+  border-radius: var(--gds-radius-pill);
+  background: var(--gds-color-surface-default-subtle);
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  text-decoration: none;
+  color: var(--gds-color-content-default-primary);
+}
+
+/* Not in Figma, which draws the bar at one width. On a narrow screen the tool's name leaves the
+   screen and stays for assistive technology; the symbol stays. */
+@media (max-width: 64rem) {
+  .name {
+    position: absolute;
+    width: var(--gds-border-width-default);
+    height: var(--gds-border-width-default);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* On a phone a segment keeps its whole label and the row of segments scrolls sideways. The bar
+   keeps the current segment in view. */
+@media (max-width: 48rem) {
+  /* The row never makes the bar wider than the screen. */
+  .nav {
+    contain: inline-size;
+  }
+  .list {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .item,
+  .segment {
+    flex: 1 0 auto;
+  }
+}

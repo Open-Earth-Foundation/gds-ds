@@ -1,0 +1,176 @@
+/* The base look is Primary, size M, on the default layer: the colours, heights and icon sizes of Button.
+   Variant, size and layer selectors sit inside :where() so they weigh the same as the base: a state
+   (hover, pressed, open, disabled) always wins, and among states the later rule wins. */
+.root {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--gds-button-height-md);
+  height: var(--gds-button-height-md);
+  padding: 0;
+  border: var(--gds-button-border-width) solid transparent;
+  border-radius: var(--gds-button-radius);
+  cursor: pointer;
+  background: var(--gds-button-primary-bg);
+  color: var(--gds-button-primary-fg);
+  transition:
+    background var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+
+/* Sizes */
+.root:where([data-size='sm']) {
+  width: var(--gds-button-height-sm);
+  height: var(--gds-button-height-sm);
+}
+.root:where([data-size='lg']) {
+  width: var(--gds-button-height-lg);
+  height: var(--gds-button-height-lg);
+}
+
+/* Variants on the default layer */
+.root:where([data-variant='action']) {
+  background: var(--gds-button-action-bg);
+  color: var(--gds-button-action-fg);
+}
+.root:where([data-variant='secondary']) {
+  background: var(--gds-button-secondary-bg);
+  color: var(--gds-button-secondary-fg);
+  border-color: var(--gds-button-secondary-border);
+}
+.root:where([data-variant='tertiary']) {
+  background: transparent;
+  color: var(--gds-button-tertiary-fg);
+}
+.root:where([data-variant='destructive']) {
+  background: var(--gds-button-destructive-bg);
+  color: var(--gds-button-destructive-fg);
+}
+
+/* Variants on the inverse layer. Action and destructive keep their colours. */
+.root:where([data-variant='primary'][data-on='inverse']) {
+  background: var(--gds-button-inverse-primary-bg);
+  color: var(--gds-button-inverse-primary-fg);
+}
+.root:where([data-variant='secondary'][data-on='inverse']) {
+  background: var(--gds-button-inverse-secondary-bg);
+  color: var(--gds-button-inverse-secondary-fg);
+  border-color: var(--gds-button-inverse-secondary-border);
+}
+.root:where([data-variant='tertiary'][data-on='inverse']) {
+  color: var(--gds-button-inverse-tertiary-fg);
+}
+
+/* Hover. Tertiary takes the fill of the secondary button, so the round shape shows. */
+.root:hover {
+  background: var(--gds-button-primary-bg-hover);
+}
+.root:where([data-variant='action']):hover {
+  background: var(--gds-button-action-bg-hover);
+}
+.root:where([data-variant='secondary'], [data-variant='tertiary']):hover {
+  background: var(--gds-button-secondary-bg-hover);
+}
+.root:where([data-variant='destructive']):hover {
+  background: var(--gds-button-destructive-bg-hover);
+}
+.root:where([data-variant='primary'][data-on='inverse']):hover {
+  background: var(--gds-button-inverse-primary-bg-hover);
+}
+.root:where(
+    [data-variant='secondary'][data-on='inverse'],
+    [data-variant='tertiary'][data-on='inverse']
+  ):hover {
+  background: var(--gds-button-inverse-secondary-bg-hover);
+}
+
+/* Pressed */
+.root:active {
+  background: var(--gds-button-primary-bg-active);
+}
+.root:where([data-variant='action']):active {
+  background: var(--gds-button-action-bg-active);
+}
+.root:where([data-variant='secondary'], [data-variant='tertiary']):active {
+  background: var(--gds-button-secondary-bg-active);
+}
+.root:where([data-variant='destructive']):active {
+  background: var(--gds-button-destructive-bg-active);
+}
+.root:where([data-variant='primary'][data-on='inverse']):active {
+  background: var(--gds-button-inverse-primary-bg-active);
+}
+.root:where(
+    [data-variant='secondary'][data-on='inverse'],
+    [data-variant='tertiary'][data-on='inverse']
+  ):active {
+  background: var(--gds-button-inverse-secondary-bg-active);
+}
+
+/* Open, as a menu trigger: the ring of the focus state stays while the menu is open. The rule reads
+   aria-expanded, which menus, selects and popovers set, and not data-popup-open, which a tooltip sets too. */
+.root[aria-expanded='true'] {
+  outline: var(--gds-button-focus-ring-width) solid
+    var(--focus-ring-on-layer, var(--gds-button-focus-ring-color));
+  outline-offset: var(--gds-focus-ring-offset);
+}
+
+/* Disabled. On the default layer every variant takes the disabled colours. */
+.root[data-disabled] {
+  background: var(--gds-button-disabled-bg);
+  color: var(--gds-button-disabled-fg);
+  cursor: not-allowed;
+}
+.root:where([data-variant='secondary'])[data-disabled] {
+  background: var(--gds-button-secondary-bg);
+  border-color: var(--gds-button-disabled-border);
+}
+.root:where([data-variant='tertiary'])[data-disabled] {
+  background: transparent;
+}
+/* On the inverse layer Figma has no disabled colours: the variant keeps its own, dimmed. */
+.root:where([data-on='inverse'])[data-disabled] {
+  opacity: var(--gds-opacity-disabled);
+}
+.root:where([data-variant='action'][data-on='inverse'])[data-disabled] {
+  background: var(--gds-button-action-bg);
+  color: var(--gds-button-action-fg);
+}
+.root:where([data-variant='primary'][data-on='inverse'])[data-disabled] {
+  background: var(--gds-button-inverse-primary-bg);
+  color: var(--gds-button-inverse-primary-fg);
+}
+.root:where([data-variant='secondary'][data-on='inverse'])[data-disabled] {
+  background: var(--gds-button-inverse-secondary-bg);
+  color: var(--gds-button-inverse-secondary-fg);
+  border-color: var(--gds-button-inverse-secondary-border);
+}
+.root:where([data-variant='tertiary'][data-on='inverse'])[data-disabled] {
+  color: var(--gds-button-inverse-tertiary-fg);
+}
+.root:where([data-variant='destructive'][data-on='inverse'])[data-disabled] {
+  background: var(--gds-button-destructive-bg);
+  color: var(--gds-button-destructive-fg);
+}
+
+/* The icon: 16 at L and M, 14 at S. */
+.icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--gds-button-icon-md);
+  height: var(--gds-button-icon-md);
+}
+.root:where([data-size='sm']) .icon {
+  width: var(--gds-button-icon-sm);
+  height: var(--gds-button-icon-sm);
+}
+.root:where([data-size='lg']) .icon {
+  width: var(--gds-button-icon-lg);
+  height: var(--gds-button-icon-lg);
+}
+.icon > :global(svg) {
+  width: 100%;
+  height: 100%;
+}

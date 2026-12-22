@@ -1,15 +1,18 @@
+/* The quiet box of the subtle Banner: the subtle surface, a thin outline, the container radius,
+   no shadow. Tighter padding than a Card, so it sits inside one without competing with it. */
 .root {
   display: grid;
   gap: var(--gds-space-gap-xs);
   padding: var(--gds-space-inset-sm) var(--gds-space-inset-md);
-  border: var(--gds-border-default) solid var(--gds-color-border-subtle);
-  border-radius: var(--gds-card-radius);
-  background: var(--gds-color-surface-subtle);
+  border: var(--gds-border-width-default) solid var(--gds-color-line-border-subtle);
+  border-radius: var(--gds-radius-container);
+  background: var(--gds-color-surface-default-subtle);
+  color: var(--gds-color-content-default-primary);
 }
-/* Absence is shown, not hidden: same box, dashed edge. */
+/* Absence is shown, not hidden: the same box with the dashed outline of the dashed Tag. */
 .root[data-no-evidence] {
   border-style: dashed;
-  border-color: var(--gds-color-border-default);
+  border-color: var(--gds-color-line-border-strong);
 }
 .row {
   display: flex;
@@ -18,10 +21,12 @@
   gap: var(--gds-space-gap-xs) var(--gds-space-gap-sm);
   min-width: 0;
 }
+/* The lead is a label, as the eyebrow of a Card and the text of a Tag. */
 .label {
-  font: var(--gds-type-text-sm);
-  letter-spacing: var(--gds-type-text-sm-letter-spacing);
-  color: var(--gds-color-text-secondary);
+  font: var(--gds-type-label-s);
+  letter-spacing: var(--gds-type-label-s-letter-spacing);
+  text-transform: var(--gds-type-label-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
 }
 .sources {
   display: flex;
@@ -30,19 +35,20 @@
   gap: var(--gds-space-gap-xs);
   min-width: 0;
 }
+/* The same words in the same style as MissingValue. */
 .empty {
   display: inline-flex;
   flex: 1;
   align-items: baseline;
   gap: var(--gds-space-gap-xs);
-  font: var(--gds-type-text-sm);
-  letter-spacing: var(--gds-type-text-sm-letter-spacing);
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
   font-style: italic;
-  color: var(--gds-color-text-secondary);
+  color: var(--gds-color-content-default-secondary);
 }
 .dash {
   font-style: normal;
-  color: var(--gds-color-text-tertiary);
 }
 .actions {
   display: inline-flex;
@@ -51,17 +57,19 @@
   gap: var(--gds-space-gap-xs);
   margin-inline-start: auto;
 }
+/* The passage cited, set off by a strong rule at its start edge. */
 .quote {
   margin: 0;
   padding-inline-start: var(--gds-space-inset-sm);
-  border-inline-start: var(--gds-border-default) solid var(--gds-color-border-strong);
-  font: var(--gds-type-text-sm);
-  letter-spacing: var(--gds-type-text-sm-letter-spacing);
-  color: var(--gds-color-text-primary);
+  border-inline-start: var(--gds-border-width-default) solid var(--gds-color-line-divider-strong);
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
 }
 .note {
   margin: 0;
-  font: var(--gds-type-text-sm);
-  letter-spacing: var(--gds-type-text-sm-letter-spacing);
-  color: var(--gds-color-text-secondary);
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
 }

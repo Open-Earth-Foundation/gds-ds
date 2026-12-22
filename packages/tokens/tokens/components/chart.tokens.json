@@ -1,0 +1,152 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of chart: not in the 1508 Figma file. References tier 2 only.",
+  "chart": {
+    "axis": {
+      "$type": "color",
+      "$value": "{color.data.axis}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "grid": {
+      "$type": "color",
+      "$value": "{color.data.grid}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{color.data.label}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "label-type": {
+      "$type": "typography",
+      "$value": "{type.body-s}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "reference": {
+      "$type": "color",
+      "$value": "{color.data.reference}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "estimated": {
+      "$type": "color",
+      "$value": "{color.data.estimated}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "tooltip-bg": {
+      "$type": "color",
+      "$value": "{color.surface.inverse.base}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "tooltip-fg": {
+      "$type": "color",
+      "$value": "{color.content.on-inverse.primary}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "series": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.data.categorical.1}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.data.categorical.2}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.data.categorical.3}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.data.categorical.4}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.data.categorical.5}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{color.data.categorical.6}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{color.data.categorical.7}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{color.data.categorical.8}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

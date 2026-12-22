@@ -1,0 +1,71 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 2, Tool Theme, mode Inventory. The same eight paths in every file of this folder; the build writes this tool's values under [data-gds-tool=\"inventory\"].",
+  "$extensions": {
+    "gds": {
+      "tool": "inventory",
+      "figmaMode": "Inventory"
+    }
+  },
+  "color": {
+    "$type": "color",
+    "surface": {
+      "tool": {
+        "base": {
+          "$type": "color",
+          "$value": "{color.blue.8}",
+          "$description": "Tool layer. The tool ground: top bar, tabs band, footer. DS azure · Report navy/7 · Inventory blue/8 · Plan green/7 · Risk orange/10 · Monitor lime/8 · Knowledge purple/7."
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "{color.blue.8}",
+          "$description": "Tool accent. Only as a fill behind content/on-tool-accent (badge circle, button on a dark band, selected pill). Never as text or thin lines on the default layer. Monitor uses lime/6 with black on top."
+        },
+        "tint": {
+          "$type": "color",
+          "$value": "{color.blue.3}",
+          "$description": "Soft tool fill, chart highlights. Step 3 of the tool ramp."
+        }
+      },
+      "on-tool": {
+        "selected": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-0.18}",
+          "$description": "Selected item on the tool ground: tool switcher, current tab."
+        }
+      }
+    },
+    "content": {
+      "on-tool": {
+        "primary": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Text and icons on the tool ground, including meta lines."
+        }
+      },
+      "on-tool-accent": {
+        "primary": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Text and icons on surface/tool/accent. White, except Monitor (black on lime/6)."
+        }
+      }
+    },
+    "line": {
+      "border": {
+        "on-tool": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-0.40}",
+          "$description": "Outline on the app’s tool ground (white 40%)."
+        }
+      }
+    },
+    "data": {
+      "accent": {
+        "$type": "color",
+        "$value": "{color.blue.8}",
+        "$description": "The app’s colour in charts: focus mark, line, current bar. Picked per app to read at 3:1+ on white and on inverse surfaces."
+      }
+    }
+  }
+}

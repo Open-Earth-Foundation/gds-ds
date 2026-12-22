@@ -1,0 +1,102 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of button: what the 1508 Figma file does not have (the destructive variant, tertiary on the inverse layer, the label style per size). References tier 2 only.",
+  "button": {
+    "destructive": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.critical.solid}",
+        "$description": "Destructive button fill",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.status.critical.fg}",
+        "$description": "Destructive button fill, hover",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "bg-active": {
+        "$type": "color",
+        "$value": "{color.status.critical.fg}",
+        "$description": "Destructive button fill, pressed. The critical status has no darker step, so it stays at the hover fill.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.primary}",
+        "$description": "Destructive button label and icon",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "inverse-tertiary": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.on-inverse.primary}",
+        "$description": "Tertiary (text) button label and icon on the inverse layer",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "label": {
+      "lg": {
+        "$type": "typography",
+        "$value": "{type.body-m-strong}",
+        "$description": "Label L: Body M strong",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "md": {
+        "$type": "typography",
+        "$value": "{type.body-m-strong}",
+        "$description": "Label M: Body M strong",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "sm": {
+        "$type": "typography",
+        "$value": "{type.body-s-strong}",
+        "$description": "Label S: Body S strong",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.body-m-strong}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      },
+      "$description": "Label style before 1.0. Use button.label.lg, button.label.md or button.label.sm."
+    }
+  }
+}

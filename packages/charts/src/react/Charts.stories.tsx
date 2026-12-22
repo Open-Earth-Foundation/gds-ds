@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ChartCard } from '@open-earth-foundation/gds-react';
 import '@open-earth-foundation/gds-react/styles.css';
 import { ChartDataTable } from './ChartDataTable';
 import { LineChart } from './LineChart';
@@ -56,5 +57,14 @@ export const DataTable: Story = {
       unit={args.unit}
       seriesLabel="Sector"
     />
+  ),
+};
+
+/** Inside a `ChartCard` the card is the figure and names the chart, so the chart is not a figure of its own. */
+export const InAChartCard: Story = {
+  render: (args) => (
+    <ChartCard eyebrow="Emissions by sector" subtitle="Thousand tonnes CO₂e a year">
+      <StackedBarChart {...args} figure={false} />
+    </ChartCard>
   ),
 };

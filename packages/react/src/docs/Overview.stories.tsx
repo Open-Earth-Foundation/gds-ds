@@ -52,7 +52,7 @@ const PACKAGES = [
   {
     eyebrow: 'Components',
     title: 'gds-react',
-    text: 'Button, TextField, Checkbox, RadioGroup, Switch, Tabs, Card, Badge, Alert, Dialog, Table, Tooltip, KeyFigure and AppShell. Behavior from Base UI, every visual value from a token.',
+    text: 'The components of the 1508 Figma file, under the same names, and the ones the service needs that Figma does not have yet. Behavior from Base UI, every visual value from a token.',
   },
   {
     eyebrow: 'Charts',
@@ -74,7 +74,7 @@ export const Welcome: Story = {
         </p>
         <div className={styles.badges}>
           <Badge kind="info">Version {pkg.version}</Badge>
-          <Badge kind="warning">Placeholder brand</Badge>
+          <Badge kind="good">GCoM brand</Badge>
           <Badge kind="neutral">MIT</Badge>
         </div>
       </header>
@@ -90,7 +90,8 @@ export const Welcome: Story = {
         </div>
         <p className={styles.text}>
           Every component, with each variant and state, is in the sidebar under Core, Data and
-          Shell. The Theme switch in the toolbar shows any page in light or dark.
+          Shell. The Tool switch in the toolbar shows any page in the colours of one of the seven
+          tools; the Ground switch puts a story on the light, dark or tool ground.
         </p>
       </section>
 
@@ -98,24 +99,27 @@ export const Welcome: Story = {
         <h2 className={styles.heading}>Use it in an app</h2>
         <pre className={styles.pre}>
           {[
-            "import '@open-earth-foundation/gds-tokens/css'; // --gds-* variables, light and dark",
+            "import '@open-earth-foundation/gds-tokens/css'; // --gds-* variables, every tool",
+            "import '@open-earth-foundation/gds-tokens/fonts.css'; // the three typefaces, self-hosted",
             "import '@open-earth-foundation/gds-react/styles.css'; // component styles",
             "import { Button, TextField } from '@open-earth-foundation/gds-react';",
           ].join('\n')}
         </pre>
         <p className={styles.text}>
-          The packages are on GitHub Packages. Dark mode follows the reader&apos;s system setting;{' '}
-          <Code>data-theme</Code> on the root element forces one. Installing is described in{' '}
-          <Out href={`${REPO}/blob/main/docs/releasing.md`}>docs/releasing.md</Out>.
+          The packages are on GitHub Packages. A screen takes the colours of its tool from{' '}
+          <Code>data-gds-tool</Code> on the root element or on any region. Installing is described
+          in <Out href={`${REPO}/blob/main/docs/releasing.md`}>docs/releasing.md</Out>.
         </p>
       </section>
 
       <section className={styles.section}>
         <h2 className={styles.heading}>Where it stands</h2>
         <p className={styles.text}>
-          The colours and typefaces shown here are placeholders (Radix Colors, Okabe-Ito, system
-          fonts). The GCoM brand replaces the primitive values only: the roles, the components and
-          every screen built on them stay as they are.
+          GDS 1.0 is the design system 1508 delivered in Figma: the same variables, text styles and
+          components, under the same names. What the service needs and the Figma file does not have
+          yet (status colours, a destructive action, radios, switches, tabs, chart series) is kept
+          from GDS 0.1 on the new tokens and marked &quot;not in Figma&quot;. There is no dark mode:
+          a dark surface is the inverse layer.
         </p>
         <p className={styles.text}>
           <Out href={REPO}>The repository</Out> ·{' '}
@@ -128,7 +132,7 @@ export const Welcome: Story = {
   ),
 };
 
-const CHAINS = ['button.primary.bg', 'input.radius', 'card.padding', 'badge.good.fg'];
+const CHAINS = ['button.action.bg', 'tag.radius', 'step.radius', 'badge.good.fg'];
 
 export const Architecture: Story = {
   render: () => (
@@ -148,15 +152,15 @@ export const Architecture: Story = {
           steps={[
             {
               name: '1 · Primitives',
-              text: 'Raw values: colour ramps, sizes, font families. The only thing a brand replaces.',
+              text: 'Raw values: colour ramps, sizes, font families, as the Figma file holds them.',
             },
             {
               name: '2 · Semantic roles',
-              text: 'A job, not a value: surface.base, text.secondary, space.inset.md. Roles come in ladders, so "a bit darker" has one answer everywhere. Light and dark live here.',
+              text: 'A job, not a value: surface.default.subtle, content.default.secondary, space.inset.md. Roles come in ladders and say which ground they are for. The seven tool themes live here.',
             },
             {
               name: '3 · Component aliases',
-              text: 'button.primary.bg, input.radius. They point at roles, never at values.',
+              text: 'button.action.bg, tag.radius. They point at roles, never at values.',
             },
             {
               name: 'Component styles',
@@ -173,7 +177,7 @@ export const Architecture: Story = {
       <section className={styles.section}>
         <h2 className={styles.heading}>Follow a token</h2>
         <p className={styles.text}>
-          Read from the token source files as they are now, in light mode.
+          Read from the token files as they are now, with the default tool.
         </p>
         <Table.Root>
           <Table.Head>
@@ -219,11 +223,11 @@ export const Architecture: Story = {
           steps={[
             {
               name: 'Token files',
-              text: 'W3C design-token JSON: primitives, semantic (base, light, dark), components.',
+              text: 'W3C design-token JSON, one file per Figma collection: primitives, semantic (base, colour, a file per tool), components.',
             },
             {
               name: 'Check and build',
-              text: 'Tiers, light and dark parity, naming and contrast are checked, then the outputs are generated.',
+              text: 'Tiers, tool parity, naming, contrast and parity with the Figma file are checked, then the outputs are generated.',
             },
             {
               name: 'Outputs',
@@ -282,11 +286,14 @@ export const Architecture: Story = {
         <h2 className={styles.heading}>What fails the build</h2>
         <ul className={styles.list}>
           <li>
-            A raw value outside the primitives, a token that references the wrong tier, or a role
-            that exists in light but not in dark.
+            A raw value outside the primitives, a token that references the wrong tier, a role one
+            tool has and another lacks, or a token that no longer matches the Figma file.
           </li>
-          <li>A raw colour, length or duration in a component stylesheet.</li>
-          <li>A contrast ratio below the rule for its ramp step.</li>
+          <li>
+            A raw colour, length or duration, a primitive, or a token name that does not exist, in a
+            component stylesheet.
+          </li>
+          <li>A contrast ratio below the minimum for a pair of roles we own.</li>
         </ul>
       </section>
 

@@ -1,0 +1,316 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of table: the Figma parts (Table header, Table row, Table total row) have no variables of their own. References tier 2 only.",
+  "table": {
+    "header": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.interactive.item.bg}",
+        "$description": "No fill: the header sits on the ground the table sits on.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.secondary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.divider.strong}",
+        "$description": "The line under the header.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.label-s}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding-top": {
+        "$type": "dimension",
+        "$value": "{space.inset.md}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding-bottom": {
+        "$type": "dimension",
+        "$value": "{space.inset.control}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "row": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.interactive.item.bg}",
+        "$description": "No fill: a row sits on the ground the table sits on.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "striped": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.surface.default.subtle}",
+          "$description": "Not in Figma.",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
+      },
+      "hover": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.interactive.item.bg-hover}",
+          "$description": "An editable row under the pointer.",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
+      },
+      "selected": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.interactive.item.bg-selected}",
+          "$description": "Not in Figma.",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
+      },
+      "active": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.surface.default.subtle}",
+          "$description": "The row being edited, with its edit strip.",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
+      },
+      "expanded": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.surface.default.subtle}",
+          "$description": "The row opened into its details.",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.container}",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.divider.default}",
+        "$description": "The line under a row.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "cell": {
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.inset.md}",
+        "$description": "The inset at the two ends of a row.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding-y": {
+        "$type": "dimension",
+        "$value": "{space.inset.md}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.gap.lg}",
+        "$description": "The space between two columns.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.primary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.body-m}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "numeric-type": {
+        "$type": "typography",
+        "$value": "{type.body-m}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "note": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.secondary}",
+        "$description": "The note under a cell's first line, and a secondary cell.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.body-s}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.gap.xs}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "detail": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.inset.md}",
+        "$description": "The edit strip and the details under a row.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "expanded-padding-top": {
+        "$type": "dimension",
+        "$value": "{space.inset.sm}",
+        "$description": "The details of an expanded row sit closer to its cells.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "total": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.default.subtle}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.divider.strong}",
+        "$description": "The line over the total row.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.tab}",
+        "$description": "The two bottom corners.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.body-m-strong}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "empty": {
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default.secondary}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,7 +1,8 @@
 import { useId, useRef, useState } from 'react';
 import type { ChangeEvent, ComponentProps, DragEvent, ReactNode } from 'react';
-import { FileIcon, UploadIcon } from '../../icons';
+import { UploadIcon } from '../../icons';
 import { join } from '../../utils';
+import { Icon } from '../Icon/Icon';
 import styles from './FileUpload.module.css';
 
 /** Why a file was not accepted. */
@@ -217,9 +218,7 @@ export interface FileUploadItemProps extends Omit<ComponentProps<'li'>, 'classNa
 function Item({ name, meta, error, children, className, ...rest }: FileUploadItemProps) {
   return (
     <li className={join(styles.item, className)} data-invalid={error ? '' : undefined} {...rest}>
-      <span className={styles.fileIcon}>
-        <FileIcon />
-      </span>
+      <Icon name="file" className={styles.fileIcon} />
       <span className={styles.body}>
         <span className={styles.heading}>
           <span className={styles.name} title={name}>
@@ -237,5 +236,7 @@ function Item({ name, meta, error, children, className, ...rest }: FileUploadIte
 /**
  * FileUpload: a dropzone that picks or receives files and sorts them by `accept`, `maxSize` and
  * `multiple`, and a list to show them. The parent owns the files; the dropzone only reports them.
+ * Not in Figma. The zone and the rows are fields: the surface, outline and state colours of
+ * TextField, with a dashed outline on the zone. Buttons in a row are Button and IconButton.
  */
 export const FileUpload = { Dropzone, List, Item };

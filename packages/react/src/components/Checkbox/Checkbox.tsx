@@ -1,31 +1,48 @@
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import type { ComponentProps, ReactNode } from 'react';
-import { CheckIcon } from '../../icons';
+import type { On } from '../../on';
 import { join } from '../../utils';
+import { Icon } from '../Icon/Icon';
 import styles from './Checkbox.module.css';
 
 export interface CheckboxProps extends Omit<
   ComponentProps<typeof BaseCheckbox.Root>,
   'className' | 'children'
 > {
-  /** The visible label. Wraps the control so the whole row is the hit area. */
-  children: ReactNode;
+  /**
+   * The visible label. It wraps the control, so the whole row is the hit area.
+   * Leave it out only where the box stands alone, as in a table row, and pass `aria-label`.
+   */
+  children?: ReactNode;
+  /** The layer it sits on. `inverse` on a dark panel. */
+  on?: On;
   className?: string;
 }
 
 /**
- * Anatomy: label.root > box(indicator) + text
- * State from Base UI Checkbox.Root: data-checked, data-unchecked, data-indeterminate, data-disabled.
+ * Anatomy: label.root > box(indicator > check | dash) + text
+ * Props as data attributes: data-on (root).
+ * State from Base UI Checkbox.Root, on the box: data-checked, data-unchecked, data-indeterminate, data-disabled.
  */
-export function Checkbox({ children, className, ...rest }: CheckboxProps) {
+export function Checkbox({
+  children,
+  on = 'default',
+  indeterminate,
+  className,
+  ...rest
+}: CheckboxProps) {
   return (
-    <label className={join(styles.root, className)}>
-      <BaseCheckbox.Root className={styles.box} {...rest}>
+    <label className={join(styles.root, className)} data-on={on}>
+      <BaseCheckbox.Root className={styles.box} indeterminate={indeterminate} {...rest}>
         <BaseCheckbox.Indicator className={styles.indicator}>
-          <CheckIcon />
+          {indeterminate ? (
+            <span className={styles.dash} />
+          ) : (
+            <Icon name="check" className={styles.check} />
+          )}
         </BaseCheckbox.Indicator>
       </BaseCheckbox.Root>
-      <span className={styles.text}>{children}</span>
+      {children != null && <span className={styles.text}>{children}</span>}
     </label>
   );
 }

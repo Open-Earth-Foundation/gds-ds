@@ -1,0 +1,67 @@
+/* Two columns: the status icon, then everything else. The body starts under the title, not under the icon. */
+.root {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--gds-space-gap-sm) var(--gds-space-gap-md);
+  padding-block: var(--gds-space-inset-lg);
+  color: var(--gds-color-content-default-primary);
+}
+
+/* An empty line in the type of the title gives the icon the title's baseline. So the icon stays on
+   the first line of the title, also when the title row is taller or wraps. */
+.status {
+  display: flex;
+  grid-column: 1;
+  align-items: center;
+  font: var(--gds-type-body-m-strong);
+}
+.status::before {
+  content: '\200b';
+}
+
+/* The title row wraps where it is narrow: the actions drop under the title and stay at the end. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  align-items: center;
+  gap: var(--gds-space-gap-sm) var(--gds-space-gap-control);
+  min-width: 0;
+}
+.title {
+  min-width: 0;
+  margin: 0;
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+}
+.tag {
+  display: inline-flex;
+  flex: none;
+}
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  margin-inline-start: auto;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  grid-column: 2;
+  gap: var(--gds-space-gap-sm);
+  min-width: 0;
+}
+.bar {
+  padding-block-start: var(--gds-space-inset-xs);
+}
+.meta {
+  margin: 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}

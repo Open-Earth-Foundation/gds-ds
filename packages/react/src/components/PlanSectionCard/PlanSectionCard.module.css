@@ -1,0 +1,9 @@
+/* The card, its header and its body are styled by EmissionSectionCard. This file holds the two parts only a
+   plan card has. */
+.root .status {
+  flex: none;
+}
+.root .tag {
+  display: flex;
+  flex: none;
+}

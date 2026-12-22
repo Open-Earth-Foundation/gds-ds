@@ -1,0 +1,77 @@
+/* A row of a detail list: the title on the left, the value and what belongs to it on the right. */
+.root {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-lg);
+  padding-block: var(--gds-space-inset-md);
+  border-bottom: var(--gds-border-width-default) solid var(--gds-color-line-divider-default);
+}
+
+/* The same width in every row, so the values line up. It gives way on a narrow pane. */
+.header {
+  display: flex;
+  flex: 0 0 min(var(--gds-field-row-title-width), 40%);
+  flex-direction: column;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
+.title {
+  font: var(--gds-type-body-m);
+  letter-spacing: var(--gds-type-body-m-letter-spacing);
+  text-transform: var(--gds-type-body-m-text-transform);
+  color: var(--gds-color-content-default-secondary);
+  overflow-wrap: break-word;
+}
+.note {
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+  overflow-wrap: break-word;
+}
+
+/* Everything right of the title. On a narrow pane the status goes under the value, not over it. */
+.main {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gds-space-gap-sm) var(--gds-space-gap-lg);
+  min-width: 0;
+}
+.body {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  min-width: 0;
+}
+/* Plain text in the slot reads as a value. A control in the slot brings its own type. */
+.value {
+  min-width: 0;
+  font: var(--gds-type-subtitle);
+  letter-spacing: var(--gds-type-subtitle-letter-spacing);
+  text-transform: var(--gds-type-subtitle-text-transform);
+  color: var(--gds-color-content-default-primary);
+  overflow-wrap: break-word;
+}
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+}
+.status {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+/* Editing: the control takes the width that is left, the buttons keep theirs. */
+.root[data-state='editing'] .body,
+.root[data-state='editing'] .value {
+  flex: 1;
+}
+/* A missing value is flagged at the end of the row, where the eye checks a list. */
+.root[data-state='missing-value'] .status {
+  margin-inline-start: auto;
+}

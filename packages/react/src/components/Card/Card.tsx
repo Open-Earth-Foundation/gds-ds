@@ -1,22 +1,26 @@
 import type { ComponentProps, ReactNode } from 'react';
+import type { On } from '../../on';
 import { join } from '../../utils';
 import styles from './Card.module.css';
 
 export interface CardProps extends Omit<ComponentProps<'section'>, 'title' | 'className'> {
-  /** Small label above the title (a section, a sector). */
+  /** Small label above the title (a section, a sector). Written in sentence case; the style sets capitals. */
   eyebrow?: ReactNode;
   title?: ReactNode;
-  /** Right-aligned controls in the header: a menu, a link. */
+  /** Right-aligned content in the header: a tag, a menu, a link. */
   actions?: ReactNode;
+  /** Buttons under a divider, right-aligned. Put the main action last. */
   footer?: ReactNode;
-  /** Lift the card off the page with elevation.raised. Default: border only. */
+  /** Lift the card off the page with `elevation.raised`. Default: border only. */
   elevated?: boolean;
+  /** The layer the card sits on. `inverse` is a card on a dark panel. */
+  on?: On;
   className?: string;
 }
 
 /**
- * Anatomy: root > header(eyebrow?, title, actions?) + body + footer?
- * Props as data attributes: data-elevated.
+ * Anatomy: root > header(heading(eyebrow?, title?), actions?)? + body + footer?
+ * Props as data attributes: data-on, data-elevated.
  */
 export function Card({
   eyebrow,
@@ -24,6 +28,7 @@ export function Card({
   actions,
   footer,
   elevated,
+  on = 'default',
   className,
   children,
   ...rest
@@ -31,13 +36,14 @@ export function Card({
   const hasHeader = eyebrow || title || actions;
   return (
     <section
-      className={join(styles.root, className)}
-      data-elevated={elevated || undefined}
       {...rest}
+      className={join(styles.root, className)}
+      data-on={on}
+      data-elevated={elevated || undefined}
     >
       {hasHeader && (
         <header className={styles.header}>
-          <div>
+          <div className={styles.heading}>
             {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
             {title && <h3 className={styles.title}>{title}</h3>}
           </div>

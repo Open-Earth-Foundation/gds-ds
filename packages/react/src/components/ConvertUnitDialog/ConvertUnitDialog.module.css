@@ -1,0 +1,54 @@
+/* The root is the popup of Popover: this class only names it. The surface, the title, the actions
+   and the footnote are Popover's. */
+.root {
+  min-width: 0;
+}
+
+/* One row: the amount, its unit, an arrow and the converted figure. */
+.conversion {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  min-width: 0;
+}
+.value {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.unit {
+  flex: none;
+}
+.arrow {
+  display: inline-flex;
+  flex: none;
+  color: var(--gds-color-content-default-secondary);
+}
+.result {
+  flex: none;
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+  white-space: nowrap;
+  color: var(--gds-color-content-default-primary);
+}
+.result[data-empty] {
+  color: var(--gds-color-content-default-secondary);
+}
+
+/* The factor and its source. The body of Popover has no gap of its own between its children. */
+.note {
+  margin: var(--gds-space-gap-md) 0 0;
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+
+.root[data-on='inverse'] .arrow,
+.root[data-on='inverse'] .note,
+.root[data-on='inverse'] .result[data-empty] {
+  color: var(--gds-color-content-on-inverse-secondary);
+}
+.root[data-on='inverse'] .result {
+  color: var(--gds-color-content-on-inverse-primary);
+}

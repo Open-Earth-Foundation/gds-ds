@@ -1,0 +1,188 @@
+/* A value in a row: label, the value on its underline, helper. The same look as InlineEdit. */
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gds-space-gap-md);
+  min-width: 0;
+}
+.root[data-width='hug'] {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-sm);
+  max-width: 100%;
+}
+/* Off the screen, still read: the label stays the name of the value. */
+.labelRow[data-hidden] {
+  position: absolute;
+  width: var(--gds-border-width-default);
+  height: var(--gds-border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.label {
+  font: var(--gds-inline-select-label-type);
+  letter-spacing: var(--gds-inline-select-label-type-letter-spacing);
+  text-transform: var(--gds-inline-select-label-type-text-transform);
+  color: var(--gds-inline-select-label-fg);
+  white-space: nowrap;
+}
+
+/* The value and its underline are one button. No box until the list is open. */
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-gap-control);
+  width: 100%;
+  max-width: 100%;
+  padding: 0 0 var(--gds-space-gap-xs);
+  border: 0 solid var(--gds-inline-select-underline);
+  border-bottom-width: var(--gds-border-width-default);
+  border-radius: 0;
+  background: transparent;
+  color: var(--gds-inline-select-value-fg);
+  font: var(--gds-inline-select-value-type);
+  letter-spacing: var(--gds-inline-select-value-type-letter-spacing);
+  text-transform: var(--gds-inline-select-value-type-text-transform);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+.root[data-width='hug'] .trigger {
+  width: auto;
+}
+.value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A select with no value and no placeholder keeps the height of one line. */
+.value:empty::before {
+  content: '\200b';
+}
+.value[data-placeholder] {
+  color: var(--gds-inline-select-placeholder-fg);
+}
+/* The chevron keeps its place and shows when the value can be changed right now: on hover,
+   on focus, while the list is open, and while there is no value yet. */
+.chevron {
+  display: inline-flex;
+  flex: none;
+  opacity: 0;
+  transition:
+    opacity var(--gds-motion-duration-state) var(--gds-motion-easing-standard),
+    transform var(--gds-motion-duration-reveal) var(--gds-motion-easing-standard);
+}
+
+.help {
+  margin: 0;
+  font: var(--gds-inline-select-label-type);
+  letter-spacing: var(--gds-inline-select-label-type-letter-spacing);
+  text-transform: var(--gds-inline-select-label-type-text-transform);
+  color: var(--gds-inline-select-help-fg);
+}
+
+/* States. Later rules win: hover and empty, then open, then read-only, then disabled. */
+.trigger:hover,
+.trigger[data-placeholder] {
+  border-color: var(--gds-inline-select-underline-hover);
+}
+.trigger:hover .chevron,
+.trigger:focus-visible .chevron,
+.trigger[data-placeholder] .chevron,
+.trigger[data-popup-open] .chevron {
+  opacity: 1;
+}
+/* Open: the value becomes a focused field. Figma draws the border inside the box, so the padding
+   gives the border's width back. */
+.trigger[data-popup-open] {
+  padding: calc(var(--gds-inline-select-field-padding-y) - var(--gds-border-width-focus))
+    calc(var(--gds-inline-select-field-padding-x) - var(--gds-border-width-focus));
+  border-width: var(--gds-border-width-focus);
+  border-color: var(--gds-inline-select-field-border-focus);
+  border-radius: var(--gds-inline-select-field-radius);
+  background: var(--gds-inline-select-field-bg);
+  color: var(--gds-inline-select-field-fg);
+  outline: 0;
+}
+.trigger[data-popup-open] .value {
+  flex: 1;
+}
+.trigger[data-popup-open] .chevron {
+  transform: scaleY(-1);
+}
+/* Read-only: plain text, no underline, no chevron. */
+.trigger[data-readonly] {
+  padding: 0;
+  border-width: 0;
+  cursor: default;
+}
+.trigger[data-readonly] .chevron {
+  display: none;
+}
+.root[data-disabled] .trigger {
+  border-color: var(--gds-inline-select-underline);
+  color: var(--gds-inline-select-fg-disabled);
+  cursor: default;
+}
+.root[data-disabled] .value[data-placeholder],
+.root[data-disabled] .label,
+.root[data-disabled] .help {
+  color: var(--gds-inline-select-fg-disabled);
+}
+.root[data-disabled] .chevron {
+  opacity: 0;
+}
+
+/* On the inverse layer. Same rules, the inverse aliases. */
+.root[data-on='inverse'] .label {
+  color: var(--gds-inline-select-inverse-label-fg);
+}
+.root[data-on='inverse'] .help {
+  color: var(--gds-inline-select-inverse-help-fg);
+}
+.root[data-on='inverse'] .trigger {
+  border-color: var(--gds-inline-select-inverse-underline);
+  color: var(--gds-inline-select-inverse-value-fg);
+}
+.root[data-on='inverse'] .value[data-placeholder] {
+  color: var(--gds-inline-select-inverse-placeholder-fg);
+}
+.root[data-on='inverse'] .trigger:hover,
+.root[data-on='inverse'] .trigger[data-placeholder] {
+  border-color: var(--gds-inline-select-inverse-underline-hover);
+}
+.root[data-on='inverse'] .trigger[data-popup-open] {
+  border-color: var(--gds-inline-select-inverse-field-border-focus);
+  background: var(--gds-inline-select-inverse-field-bg);
+  color: var(--gds-inline-select-inverse-field-fg);
+}
+.root[data-on='inverse'][data-disabled] .trigger {
+  border-color: var(--gds-inline-select-inverse-underline);
+  color: var(--gds-inline-select-inverse-fg-disabled);
+}
+.root[data-on='inverse'][data-disabled] .value[data-placeholder],
+.root[data-on='inverse'][data-disabled] .label,
+.root[data-on='inverse'][data-disabled] .help {
+  color: var(--gds-inline-select-inverse-fg-disabled);
+}
+
+/* The list is the one Select opens. Here it sits closer to the value and has a width of its own:
+   the value it belongs to can be a single short word. */
+.positioner[data-side='bottom'] {
+  padding-top: var(--gds-inline-select-popup-offset);
+}
+.positioner[data-side='top'] {
+  padding-bottom: var(--gds-inline-select-popup-offset);
+}
+.positioner[data-side] > * {
+  min-width: min(var(--gds-inline-select-popup-min-width), var(--available-width));
+}

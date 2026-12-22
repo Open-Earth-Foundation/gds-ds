@@ -1,0 +1,23 @@
+.root {
+  display: grid;
+  gap: var(--gds-space-gap-sm);
+  width: 100%;
+}
+.label {
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-default-secondary);
+}
+.track {
+  height: var(--gds-progress-bar-height);
+  overflow: hidden;
+  border-radius: var(--gds-progress-bar-radius);
+  background: var(--gds-progress-bar-track);
+}
+/* Base UI sets the width of the fill from the value. */
+.fill {
+  border-radius: var(--gds-progress-bar-radius);
+  background: var(--gds-progress-bar-fill);
+  transition: width var(--gds-motion-duration-move) var(--gds-motion-easing-standard);
+}

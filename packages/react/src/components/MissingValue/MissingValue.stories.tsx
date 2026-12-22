@@ -23,7 +23,15 @@ const reasons: MissingReason[] = [
 
 export const AllReasons: Story = {
   render: () => (
-    <ul style={{ display: 'grid', gap: '0.75rem', margin: 0, padding: 0, listStyle: 'none' }}>
+    <ul
+      style={{
+        display: 'grid',
+        gap: 'var(--gds-space-gap-control)',
+        margin: 0,
+        padding: 0,
+        listStyle: 'none',
+      }}
+    >
       {reasons.map((r) => (
         <li key={r}>
           <MissingValue reason={r} />
@@ -80,8 +88,8 @@ export const InKeyFigure: Story = {
   render: () => (
     <Card style={{ width: '18rem' }}>
       <KeyFigure
-        label="AFOLU emissions"
         value={<MissingValue />}
+        description="AFOLU emissions"
         provenance="Not reported in the 2024 inventory"
       />
     </Card>

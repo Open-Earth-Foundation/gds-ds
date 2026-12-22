@@ -45,6 +45,9 @@ ul.gds-file-upload__list
     <FileUpload.Item key={f.id} name={f.name} meta={formatFileSize(f.size, lng)} error={f.error}>
       <Badge kind="warning">{t('details-needed')}</Badge>
       <Button variant="secondary" size="sm">{t('edit-details')}</Button>
+      <IconButton variant="tertiary" size="sm" aria-label={t('remove', { name: f.name })}>
+        <Icon name="close" />
+      </IconButton>
     </FileUpload.Item>
   ))}
 </FileUpload.List>
@@ -62,9 +65,13 @@ ul.gds-file-upload__list
 
 ## Tokens
 
-Zone: `border.default` dashed in `color.border.strong`, `radius.container`, `space.inset.xl` / `.lg`, `color.surface.base`, `color.surface.subtle` on hover, `color.border.focus` and `color.interactive.selected-subtle-bg` while dragging, `color.status.critical-border` when invalid, `color.surface.muted` and `color.text.disabled` when disabled. Focus uses the `focus-ring.*` tokens on the zone, because the input is hidden.
+It has no aliases of its own. It reads roles:
 
-Item: `color.border.subtle`, `radius.control`, `space.inset.sm` / `.md`, `type.label.md` for the name, `type.text.sm` and `color.text.secondary` for the meta, `color.status.critical-fg` for the error.
+- Zone: `color.interactive.field.bg`, a dashed `border.width.default` line in `color.line.border.strong`, `radius.container`, `space.inset.xl` above and below, `space.inset.lg` at the sides.
+- Zone states: `color.interactive.item.bg-hover` and `bg-active` under the pointer and pressed. While files are over it, a solid line in `color.interactive.field.border-focus`. Invalid: `color.status.critical.border`. Disabled: `color.interactive.field.bg-disabled`, `color.interactive.field.border`, `color.interactive.field.fg-disabled`. Focus: the `focus-ring.*` roles on the zone, because the input is hidden.
+- Zone text: `type.body-m-strong` for the label, `type.body-s` in `color.content.default.secondary` for the description, `type.body-s` in `color.status.critical.fg` for the error. Icon: `size.icon.lg`, `color.content.default.secondary`.
+- Item: `color.interactive.field.bg`, `color.interactive.field.border`, `radius.control`, `space.inset.sm` and `space.inset.md`, `color.status.critical.border` when invalid. `type.body-m-strong` for the name, `type.body-s` in `color.content.default.secondary` for the meta, `color.status.critical.fg` for the error. The file icon is `Icon` `file` at `size.icon.md`.
+- The name keeps a quarter of `size.measure.text` before the badges and buttons wrap under it.
 
 ## Do and don't
 
@@ -72,9 +79,28 @@ Item: `color.border.subtle`, `radius.control`, `space.inset.sm` / `.md`, `type.l
 - Error text says what to do: "Upload a PDF", "Upload a file up to 20 MB", not "Invalid file".
 - Show rejected files in the list with their error, so the person sees which file failed and why. Don't drop them silently.
 - Pass translated words: the component has no text of its own except the file name you give it.
-- An icon-only remove button needs an `aria-label` that names the file: "Remove Flood hazard map.pdf".
+- Buttons in a row are `Button` and `IconButton` at `size="sm"`: `secondary` for an action with a label, `tertiary` for the remove button. `variant="ghost"` and `iconOnly` on `Button` are deprecated.
+- A remove button is an `IconButton`, and its `aria-label` names the file: "Remove Flood hazard map.pdf".
 - Don't use it for a single image with a preview (an avatar); that needs a different component.
 
 ## Accessibility
 
 The input is named by the label and described by the description or the error, and it takes `aria-invalid` with an error. It keeps the keyboard focus, and the zone shows the focus ring. Dragging is a shortcut, never the only way: the zone always opens the picker. Announce changes to the list yourself, e.g. a polite live region with "2 documents added, 1 not added".
+
+## Not in Figma
+
+The 1508 Figma file has no file upload, so this component is gds-only. It is the sibling of `TextField` (Figma `Input`, [1326:614](https://www.figma.com/design/9GqW7XCrmBZMiABaC4AHJd/?node-id=1326-614)), and its buttons are `Button` and `IconButton`.
+
+It is built from:
+
+- The field roles of `TextField` for the zone and the rows: the field surface, the field outline and radius on a row, the focus colour while files are over the zone, the invalid and disabled colours.
+- The dashed line of the dashed `Tag` for the zone: `border.width.default`, dashed, in `color.line.border.strong`. Dashed means there is nothing here yet.
+- The hover and press fills of a surface you can click: `color.interactive.item.*`.
+- `Icon` `file` from the set for a row. The upload arrow of the zone is not in the Figma icon set: it is the gds-only `UploadIcon`.
+
+## Changes in 1.0
+
+- The zone turns to the item hover fill under the pointer, and has a pressed fill. While files are over it the outline is the focus colour and the fill is the hover fill; it was a grey fill.
+- A disabled zone is the disabled field: a grey fill with no visible outline.
+- The file icon of a row is the `file` icon of the set.
+- The name keeps a quarter of the reading width (200) before buttons wrap. It was a third of a narrower width (224).

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
+  "$description": "GDS tier 3, gds-only aliases of total-card: the Figma component has no variables of its own. References tier 2 only.",
+  "total-card": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.inverse.base}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "radius-top": {
+      "$type": "dimension",
+      "$value": "{radius.small}",
+      "$description": "Small at the top, where it meets the section cards.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "radius-bottom": {
+      "$type": "dimension",
+      "$value": "{radius.pane}",
+      "$description": "The radius of the pane at the bottom: the card closes the stack.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.xl}",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    },
+    "value-type": {
+      "$type": "typography",
+      "$value": "{type.number-m}",
+      "$description": "The grand total. One step above key-figure.value-type.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
+    }
+  }
+}

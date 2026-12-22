@@ -1,7 +1,61 @@
+/* A column: the text at the top, the action at the bottom. In a row of figures of different heights the
+   actions line up. */
 .root {
-  display: grid;
-  gap: var(--gds-space-gap-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-inline-end: var(--gds-space-inset-lg);
+  color: var(--gds-color-content-default-primary);
 }
+.root[data-divider] {
+  padding-inline-start: var(--gds-space-inset-lg);
+  border-inline-start: var(--gds-border-width-default) solid var(--gds-color-line-divider-default);
+}
+.root[data-on='inverse'] {
+  border-color: var(--gds-color-line-divider-on-inverse);
+  color: var(--gds-color-content-on-inverse-primary);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-gap-control);
+  width: 100%;
+  padding-block-end: var(--gds-space-gap-control);
+}
+.value {
+  margin: 0;
+  font: var(--gds-key-figure-value-type);
+  letter-spacing: var(--gds-key-figure-value-type-letter-spacing);
+  text-transform: var(--gds-key-figure-value-type-text-transform);
+  white-space: nowrap;
+}
+.description {
+  margin: 0;
+  font: var(--gds-type-body-m);
+  letter-spacing: var(--gds-type-body-m-letter-spacing);
+  text-transform: var(--gds-type-body-m-text-transform);
+}
+.root[data-size='small'] .description {
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+}
+.action {
+  display: flex;
+}
+
+/* Not in Figma: where the number comes from. */
+.provenance {
+  margin: 0;
+  font: var(--gds-provenance-type);
+  letter-spacing: var(--gds-provenance-type-letter-spacing);
+  text-transform: var(--gds-provenance-type-text-transform);
+  color: var(--gds-provenance-fg);
+}
+
+/* Deprecated parts, kept for 0.1.2: the label above the figure, the unit after it and the delta. */
 .label {
   margin: 0;
   font: var(--gds-key-figure-label-type);
@@ -9,22 +63,17 @@
   text-transform: uppercase;
   color: var(--gds-key-figure-label-fg);
 }
-.value {
-  margin: 0;
-  font: var(--gds-key-figure-value-type);
-  letter-spacing: var(--gds-key-figure-value-type-letter-spacing);
-  font-variant-numeric: tabular-nums;
-  color: var(--gds-color-text-primary);
-}
 .unit {
-  font: var(--gds-type-text-md);
-  color: var(--gds-color-text-secondary);
+  font: var(--gds-type-body-m);
+  letter-spacing: var(--gds-type-body-m-letter-spacing);
+  color: var(--gds-color-content-default-secondary);
 }
 .delta {
   margin: 0;
-  font: var(--gds-type-numeric-sm);
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
   font-variant-numeric: tabular-nums;
-  color: var(--gds-color-text-secondary);
+  color: var(--gds-color-content-default-secondary);
 }
 .delta[data-tone='good'] {
   color: var(--gds-key-figure-delta-good);
@@ -32,8 +81,9 @@
 .delta[data-tone='bad'] {
   color: var(--gds-key-figure-delta-bad);
 }
-.provenance {
-  margin: 0;
-  font: var(--gds-provenance-type);
-  color: var(--gds-provenance-fg);
+.root[data-on='inverse'] .provenance,
+.root[data-on='inverse'] .label,
+.root[data-on='inverse'] .unit,
+.root[data-on='inverse'] .delta {
+  color: var(--gds-color-content-on-inverse-secondary);
 }

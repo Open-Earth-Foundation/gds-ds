@@ -1,0 +1,27 @@
+.root {
+  display: inline-block;
+  flex: none;
+  width: var(--gds-status-icon-size);
+  height: var(--gds-status-icon-size);
+  vertical-align: middle;
+}
+.root[data-status='complete'] {
+  color: var(--gds-status-icon-complete-bg);
+}
+.root[data-status='in-progress'] {
+  color: var(--gds-status-icon-in-progress-fg);
+}
+.root[data-status='not-started'] {
+  color: var(--gds-status-icon-not-started-fg);
+}
+
+.disc,
+.half {
+  fill: currentColor;
+}
+.ring {
+  stroke: currentColor;
+}
+.check {
+  stroke: var(--gds-status-icon-complete-fg);
+}

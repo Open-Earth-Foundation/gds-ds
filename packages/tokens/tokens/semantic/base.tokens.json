@@ -1,260 +1,842 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/tokens.json",
-  "$description": "GDS tier 2, mode-independent roles: typography, space, radius, border, elevation, motion. References tier 1 only.",
+  "$description": "GDS tier 2, the same for every tool: type, space, size, radius, line width, elevation, motion. Mirrors the Semantic Base collection and the text and effect styles of the 1508 Figma file. References tier 1 only.",
   "type": {
-    "$type": "typography",
-    "$description": "Two roles. display: titles and labels read at a glance. text: bodies, legends, descriptions read slowly. numeric: figures in tables and tiles, tabular.",
-    "display": {
-      "xl": {
-        "$value": {
-          "fontFamily": "{font.family.display}",
-          "fontSize": "{font.size.800}",
-          "fontWeight": "{font.weight.semibold}",
-          "lineHeight": "{font.line-height.tight}",
-          "letterSpacing": "{font.letter-spacing.tight}"
-        },
-        "$description": "Page title on public dashboards"
+    "$description": "The 18 Figma text styles, one composite each, named after the style. Upper-case styles carry $extensions.gds.textTransform; the build writes it as --gds-type-<name>-text-transform.",
+    "serif-xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": "{font.size.px.200}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.90}",
+        "letterSpacing": "{font.letter-spacing.minus-3}"
       },
-      "lg": {
-        "$value": {
-          "fontFamily": "{font.family.display}",
-          "fontSize": "{font.size.600}",
-          "fontWeight": "{font.weight.semibold}",
-          "lineHeight": "{font.line-height.tight}",
-          "letterSpacing": "{font.letter-spacing.tight}"
-        },
-        "$description": "Page title"
-      },
-      "md": {
-        "$value": {
-          "fontFamily": "{font.family.display}",
-          "fontSize": "{font.size.400}",
-          "fontWeight": "{font.weight.semibold}",
-          "lineHeight": "{font.line-height.snug}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        },
-        "$description": "Section title"
-      },
-      "sm": {
-        "$value": {
-          "fontFamily": "{font.family.display}",
-          "fontSize": "{font.size.300}",
-          "fontWeight": "{font.weight.semibold}",
-          "lineHeight": "{font.line-height.snug}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        },
-        "$description": "Card and panel title"
-      },
-      "xs": {
-        "$value": {
-          "fontFamily": "{font.family.display}",
-          "fontSize": "{font.size.200}",
-          "fontWeight": "{font.weight.semibold}",
-          "lineHeight": "{font.line-height.snug}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        },
-        "$description": "Group title, table header"
+      "$description": "Largest serif headline.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Serif XL"
+        }
       }
     },
-    "text": {
-      "lg": {
-        "$value": {
-          "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.300}",
-          "fontWeight": "{font.weight.regular}",
-          "lineHeight": "{font.line-height.relaxed}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        },
-        "$description": "Lead paragraph"
+    "serif-l": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": "{font.size.px.128}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.90}",
+        "letterSpacing": "{font.letter-spacing.minus-3}"
       },
-      "md": {
-        "$value": {
-          "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.200}",
-          "fontWeight": "{font.weight.regular}",
-          "lineHeight": "{font.line-height.normal}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        },
-        "$description": "Body. The default."
+      "$description": "Page titles and hero headlines.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Serif L"
+        }
+      }
+    },
+    "serif-m": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": "{font.size.px.104}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.96}",
+        "letterSpacing": "{font.letter-spacing.minus-3}"
       },
-      "sm": {
-        "$value": {
-          "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.100}",
-          "fontWeight": "{font.weight.regular}",
-          "lineHeight": "{font.line-height.normal}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        },
-        "$description": "Secondary text, table cells, chart legends"
+      "$description": "Large serif headline.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Serif M"
+        }
+      }
+    },
+    "serif-s": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": "{font.size.px.72}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.100}",
+        "letterSpacing": "{font.letter-spacing.minus-1}"
       },
-      "xs": {
-        "$value": {
-          "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.50}",
-          "fontWeight": "{font.weight.regular}",
-          "lineHeight": "{font.line-height.normal}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        },
-        "$description": "Captions, chart axis labels. Minimum size in the system."
+      "$description": "Section titles.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Serif S"
+        }
+      }
+    },
+    "serif-xs": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": "{font.size.px.40}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.100}",
+        "letterSpacing": "{font.letter-spacing.minus-1}"
+      },
+      "$description": "Smallest serif heading.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Serif XS"
+        }
+      }
+    },
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.px.72}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.line-height.100}",
+        "letterSpacing": "{font.letter-spacing.minus-3}"
+      },
+      "$description": "Large sans headline.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Display"
+        }
+      }
+    },
+    "title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.px.24}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.line-height.140}",
+        "letterSpacing": "{font.letter-spacing.minus-1}"
+      },
+      "$description": "Card and block titles.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Title"
+        }
+      }
+    },
+    "subtitle": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.px.18}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.line-height.130}",
+        "letterSpacing": "{font.letter-spacing.0}"
+      },
+      "$description": "Sub-headings and chart subtitles.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Subtitle"
+        }
+      }
+    },
+    "body-m": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.px.16}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.150}",
+        "letterSpacing": "{font.letter-spacing.0}"
+      },
+      "$description": "Running text.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Body M"
+        }
+      }
+    },
+    "body-m-strong": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.px.16}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.line-height.150}",
+        "letterSpacing": "{font.letter-spacing.0}"
+      },
+      "$description": "Emphasis in running text; labels of large controls.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Body M strong"
+        }
+      }
+    },
+    "body-s": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.px.14}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.145}",
+        "letterSpacing": "{font.letter-spacing.0}"
+      },
+      "$description": "Small text: helper lines, table cells.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Body S"
+        }
+      }
+    },
+    "body-s-strong": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.px.14}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.line-height.145}",
+        "letterSpacing": "{font.letter-spacing.0}"
+      },
+      "$description": "Small emphasis; labels of small controls.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Body S strong"
+        }
       }
     },
     "label": {
-      "md": {
-        "$value": {
-          "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.200}",
-          "fontWeight": "{font.weight.medium}",
-          "lineHeight": "{font.line-height.snug}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        },
-        "$description": "Buttons, inputs, tabs"
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font.size.px.12}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.130}",
+        "letterSpacing": "{font.letter-spacing.6}"
       },
-      "sm": {
-        "$value": {
-          "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.100}",
-          "fontWeight": "{font.weight.medium}",
-          "lineHeight": "{font.line-height.snug}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        },
-        "$description": "Badges, small controls"
-      },
-      "overline": {
-        "$value": {
-          "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.50}",
-          "fontWeight": "{font.weight.medium}",
-          "lineHeight": "{font.line-height.snug}",
-          "letterSpacing": "{font.letter-spacing.wide}"
-        },
-        "$description": "Uppercase eyebrows and section markers"
+      "$description": "Mono eyebrows and meta lines.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Label"
+        }
       }
     },
-    "numeric": {
-      "$description": "Always rendered with font-variant-numeric: tabular-nums. The build adds it to the CSS output of this group.",
-      "xl": {
-        "$value": {
-          "fontFamily": "{font.family.display}",
-          "fontSize": "{font.size.700}",
-          "fontWeight": "{font.weight.semibold}",
-          "lineHeight": "{font.line-height.tight}",
-          "letterSpacing": "{font.letter-spacing.tight}"
-        },
-        "$description": "Key figure tile"
+    "label-s": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font.size.px.10}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.line-height.130}",
+        "letterSpacing": "{font.letter-spacing.3}"
       },
-      "md": {
-        "$value": {
-          "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.200}",
-          "fontWeight": "{font.weight.regular}",
-          "lineHeight": "{font.line-height.normal}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        },
-        "$description": "Table figures"
-      },
-      "sm": {
-        "$value": {
-          "fontFamily": "{font.family.text}",
-          "fontSize": "{font.size.100}",
-          "fontWeight": "{font.weight.regular}",
-          "lineHeight": "{font.line-height.normal}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        },
-        "$description": "Dense table figures, chart values"
+      "$description": "Smallest mono label, upper case.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Label S",
+          "textTransform": "uppercase"
+        }
       }
     },
-    "code": {
-      "md": {
-        "$value": {
-          "fontFamily": "{font.family.mono}",
-          "fontSize": "{font.size.100}",
-          "fontWeight": "{font.weight.regular}",
-          "lineHeight": "{font.line-height.normal}",
-          "letterSpacing": "{font.letter-spacing.normal}"
+    "link": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.px.14}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.line-height.145}",
+        "letterSpacing": "{font.letter-spacing.0}"
+      },
+      "$description": "Text link: Small strong with the Bright Sun underline (offset 25%, thickness 20%).",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Link"
+        }
+      }
+    },
+    "number-m": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.px.52}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.line-height.105}",
+        "letterSpacing": "{font.letter-spacing.minus-2}"
+      },
+      "$description": "Key figures.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Number M"
+        }
+      }
+    },
+    "number-s": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.px.32}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.line-height.105}",
+        "letterSpacing": "{font.letter-spacing.minus-2}"
+      },
+      "$description": "Smaller key figure, same proportions as Pane/Number.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Number S"
+        }
+      }
+    },
+    "wordmark": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.text}",
+        "fontSize": "{font.size.px.15}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.line-height.130}",
+        "letterSpacing": "{font.letter-spacing.15}"
+      },
+      "$description": "App name in the compact header. Wordmark at 15 px.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Wordmark",
+          "textTransform": "uppercase"
         }
       }
     }
   },
   "space": {
-    "$type": "dimension",
+    "$description": "inset is padding inside a container, gap is the space between siblings; the rest are page-level.",
     "inset": {
-      "$description": "Padding inside a container.",
-      "xs": { "$value": "{space.1}" },
-      "sm": { "$value": "{space.2}" },
-      "md": { "$value": "{space.4}" },
-      "lg": { "$value": "{space.6}" },
-      "xl": { "$value": "{space.8}" }
+      "xs": {
+        "$type": "dimension",
+        "$value": "{space.1}",
+        "$description": "Padding inside a container, 4"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.2}",
+        "$description": "Padding inside a container, 8"
+      },
+      "control": {
+        "$type": "dimension",
+        "$value": "{space.3}",
+        "$description": "Padding inside small controls and step tabs, 12"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.4}",
+        "$description": "Padding inside a container, 16"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.6}",
+        "$description": "Padding inside a container, 24"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{space.8}",
+        "$description": "Card padding, 32"
+      },
+      "input-pane": {
+        "$type": "dimension",
+        "$value": "{space.12}",
+        "$description": "Padding of the Z2 input pane, 48"
+      },
+      "pane": {
+        "$type": "dimension",
+        "$value": "{space.20}",
+        "$description": "Padding of the Z1 content pane, 80"
+      },
+      "pane-bottom": {
+        "$type": "dimension",
+        "$value": "{space.24}",
+        "$description": "Bottom padding of the Z1 content pane, 96"
+      }
     },
     "gap": {
-      "$description": "Distance between siblings.",
-      "xs": { "$value": "{space.1}" },
-      "sm": { "$value": "{space.2}" },
-      "md": { "$value": "{space.4}" },
-      "lg": { "$value": "{space.6}" },
-      "xl": { "$value": "{space.10}" }
+      "hairline": {
+        "$type": "dimension",
+        "$value": "{space.0-5}",
+        "$description": "Gap between the done and the remaining part of a progress line, 2"
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "{space.1}",
+        "$description": "Gap between siblings, 4"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.2}",
+        "$description": "Gap between siblings, 8 (tight)"
+      },
+      "control": {
+        "$type": "dimension",
+        "$value": "{space.3}",
+        "$description": "Gap between icon and label inside a control, 12"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.4}",
+        "$description": "Gap between siblings, 16 (row)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.6}",
+        "$description": "Gap between siblings, 24 (group)"
+      },
+      "nav": {
+        "$type": "dimension",
+        "$value": "{space.8}",
+        "$description": "Gap between navigation items (top bar, footer links), 32"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{space.10}",
+        "$description": "Gap between siblings, 40"
+      },
+      "layout": {
+        "$type": "dimension",
+        "$value": "{space.12}",
+        "$description": "Gap between major blocks of a layout (hero columns and stack), 48"
+      }
     },
-    "section": { "$value": "{space.12}", "$description": "Between page sections" },
-    "gutter": { "$value": "{space.6}", "$description": "Page side margin" }
+    "page-edge": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Edge of the page frame, 16"
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$description": "Grid gutter, 24"
+    },
+    "section": {
+      "$type": "dimension",
+      "$value": "{space.14}",
+      "$description": "Between page sections, 56"
+    },
+    "page-margin": {
+      "$type": "dimension",
+      "$value": "{space.24}",
+      "$description": "Page side margin, 96"
+    }
   },
   "size": {
-    "$type": "dimension",
+    "$description": "Heights of controls, icon sizes and the fixed widths of floating things.",
     "control": {
-      "sm": { "$value": "{size.px.32}" },
-      "md": { "$value": "{size.px.40}" },
-      "lg": { "$value": "{size.px.48}" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.px.36}",
+        "$description": "Small control height (button S)"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.px.44}",
+        "$description": "Medium control height (button M)"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.px.56}",
+        "$description": "Large control height (button L)"
+      },
+      "check": {
+        "$type": "dimension",
+        "$value": "{size.px.20}",
+        "$description": "Checkbox and radio box, 20"
+      },
+      "compact": {
+        "$type": "dimension",
+        "$value": "{size.px.40}",
+        "$description": "Controls inside the compact header (segments, icon switcher)."
+      }
     },
     "icon": {
-      "sm": { "$value": "{size.px.16}" },
-      "md": { "$value": "{size.px.20}" },
-      "lg": { "$value": "{size.px.24}" }
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.px.14}",
+        "$description": "Small interface icon"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.px.16}",
+        "$description": "Medium interface icon"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.px.28}",
+        "$description": "Tool symbol in the compact header."
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{size.px.48}",
+        "$description": "Tool symbol and M logo as drawn.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
     },
-    "touch-target": { "$value": "{size.px.44}", "$description": "WCAG 2.2 minimum" },
-    "reading-width": {
-      "$value": "{size.rem.42}",
-      "$description": "About 65 characters at body size"
+    "tab": {
+      "default": {
+        "$type": "dimension",
+        "$value": "{size.px.78}",
+        "$description": "Height of a tab that sits on the tool ground."
+      },
+      "current": {
+        "$type": "dimension",
+        "$value": "{size.px.84}",
+        "$description": "Height of the current tab: 6 px taller so it merges into the pane below."
+      }
+    },
+    "avatar": {
+      "$type": "dimension",
+      "$value": "{size.px.40}",
+      "$description": "User avatar circle."
+    },
+    "bar": {
+      "top": {
+        "$type": "dimension",
+        "$value": "{size.px.56}",
+        "$description": "Height of the top bar."
+      }
+    },
+    "measure": {
+      "text": {
+        "$type": "dimension",
+        "$value": "{size.px.800}",
+        "$description": "Max line length for running text at 24 px (about 65–70 characters). Use as max width on descriptions."
+      }
+    },
+    "modal": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.px.520}",
+        "$description": "Small modal width — focused tasks: log in, app menu, confirmations"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.px.1040}",
+        "$description": "Large modal width — two-column or data-heavy dialogs: import, review"
+      }
+    },
+    "dialog": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.px.320}",
+        "$description": "Small dialog / popover anchored to a control (confirmations, short pickers)."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.px.400}",
+        "$description": "Medium dialog / popover anchored to a control (e.g. unit converter on an inline value)."
+      }
+    },
+    "tooltip": {
+      "max": {
+        "$type": "dimension",
+        "$value": "{size.px.312}",
+        "$description": "Width of a tooltip (312)."
+      }
+    },
+    "touch-target": {
+      "$type": "dimension",
+      "$value": "{size.px.44}",
+      "$description": "Smallest target a finger can hit.",
+      "$extensions": {
+        "gds": {
+          "figma": false
+        }
+      }
     },
     "layout": {
-      "sidebar": { "$value": "{size.px.264}" },
-      "topbar": { "$value": "{size.px.56}" },
-      "content-max": { "$value": "{size.px.1440}" }
+      "sidebar": {
+        "$type": "dimension",
+        "$value": "{size.px.264}",
+        "$description": "Width of the app shell sidebar.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "content-max": {
+        "$type": "dimension",
+        "$value": "{size.px.1440}",
+        "$description": "Widest the content area gets.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
     }
   },
   "radius": {
-    "$type": "dimension",
-    "control": { "$value": "{radius.3}", "$description": "Inputs, chips, menu items" },
-    "container": { "$value": "{radius.4}", "$description": "Cards, panels, dialogs" },
-    "overlay": { "$value": "{radius.4}", "$description": "Popovers, toasts" },
-    "pill": { "$value": "{radius.full}" }
+    "$description": "Corner roles.",
+    "mark": {
+      "$type": "dimension",
+      "$value": "{radius.1}",
+      "$description": "Chips, thin bars and progress lines"
+    },
+    "small": {
+      "$type": "dimension",
+      "$value": "{radius.2}",
+      "$description": "Small controls: checkbox"
+    },
+    "control": {
+      "$type": "dimension",
+      "$value": "{radius.3}",
+      "$description": "Inputs, menu items"
+    },
+    "container": {
+      "$type": "dimension",
+      "$value": "{radius.4}",
+      "$description": "Cards, popovers"
+    },
+    "tab": {
+      "$type": "dimension",
+      "$value": "{radius.5}",
+      "$description": "Tab tops"
+    },
+    "pane": {
+      "$type": "dimension",
+      "$value": "{radius.6}",
+      "$description": "Z1 and Z2 panes, black total card"
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Buttons, pills, focus ring"
+    }
   },
   "border": {
-    "$type": "dimension",
-    "default": { "$value": "{border.width.1}" },
-    "focus": { "$value": "{border.width.2}" }
+    "$description": "Line-width roles.",
+    "width": {
+      "default": {
+        "$type": "dimension",
+        "$value": "{border.width.1}",
+        "$description": "Default lines"
+      },
+      "focus": {
+        "$type": "dimension",
+        "$value": "{border.width.2}",
+        "$description": "Focus ring"
+      },
+      "icon": {
+        "default": {
+          "$type": "dimension",
+          "$value": "{border.width.1-2}",
+          "$description": "Tool icon stroke on the default layer"
+        },
+        "on-tool": {
+          "$type": "dimension",
+          "$value": "{border.width.1-5}",
+          "$description": "Tool icon stroke on the tool ground and the inverse layer"
+        }
+      },
+      "control": {
+        "$type": "dimension",
+        "$value": "{border.width.1-5}",
+        "$description": "Outline of small controls (checkbox off)"
+      },
+      "progress": {
+        "$type": "dimension",
+        "$value": "{border.width.2}",
+        "$description": "Progress line"
+      },
+      "chart": {
+        "line": {
+          "$type": "dimension",
+          "$value": "{border.width.2}",
+          "$description": "Data lines and point markers in charts (reported values)."
+        },
+        "projection": {
+          "$type": "dimension",
+          "$value": "{border.width.2-5}",
+          "$description": "Dotted projection / target lines in charts."
+        }
+      },
+      "selected": {
+        "$type": "dimension",
+        "$value": "{border.width.2}",
+        "$description": "Border of a selected element (e.g. a selected card or option), 2 px."
+      },
+      "active": {
+        "$type": "dimension",
+        "$value": "{border.width.2}",
+        "$description": "Border width of an active (open / expanded) container, 2 px."
+      }
+    }
   },
   "elevation": {
-    "$type": "shadow",
-    "raised": { "$value": "{shadow.1}", "$description": "Cards that lift on hover" },
-    "overlay": { "$value": "{shadow.2}", "$description": "Popovers, menus, toasts" },
-    "modal": { "$value": "{shadow.3}", "$description": "Dialogs, drawers" }
+    "$description": "The four Figma effect styles Elevation/*. Elevation follows the layer: pane on the tool ground, input-pane for the dark input pane, float for menus and popovers, raised for dark panels.",
+    "pane": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{shadow.1.color}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": "{shadow.1.offset-y}",
+        "blur": "{shadow.1.blur}",
+        "spread": "{shadow.1.spread}"
+      },
+      "$description": "Z1 content pane",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Elevation/pane"
+        }
+      }
+    },
+    "input-pane": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{shadow.2.key.color}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": "{shadow.2.key.offset-y}",
+          "blur": "{shadow.2.key.blur}",
+          "spread": "{shadow.2.key.spread}"
+        },
+        {
+          "color": "{shadow.2.ambient.color}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": "{shadow.2.ambient.offset-y}",
+          "blur": "{shadow.2.ambient.blur}",
+          "spread": "{shadow.2.ambient.spread}"
+        }
+      ],
+      "$description": "Z2 input pane",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Elevation/input-pane"
+        }
+      }
+    },
+    "float": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{shadow.3.key.color}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": "{shadow.3.key.offset-y}",
+          "blur": "{shadow.3.key.blur}",
+          "spread": "{shadow.3.key.spread}"
+        },
+        {
+          "color": "{shadow.3.ambient.color}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": "{shadow.3.ambient.offset-y}",
+          "blur": "{shadow.3.ambient.blur}",
+          "spread": "{shadow.3.ambient.spread}"
+        }
+      ],
+      "$description": "Menus, popovers and floating panels",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Elevation/float"
+        }
+      }
+    },
+    "raised": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{shadow.4.color}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": "{shadow.4.offset-y}",
+        "blur": "{shadow.4.blur}",
+        "spread": "{shadow.4.spread}"
+      },
+      "$description": "Dark panels raised on the tool ground or the content pane",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Elevation/raised"
+        }
+      }
+    }
+  },
+  "blur": {
+    "$description": "Overlay/scrim effect style.",
+    "scrim": {
+      "$type": "dimension",
+      "$value": "{blur.6}",
+      "$description": "Background blur on the scrim behind dialogs and overlays. Use with color.surface.overlay.",
+      "$extensions": {
+        "gds": {
+          "figmaStyle": "Overlay/scrim"
+        }
+      }
+    }
   },
   "motion": {
+    "$description": "gds-only: the Figma file has no motion.",
     "duration": {
-      "$type": "duration",
-      "state": { "$value": "{motion.duration.fast}", "$description": "Hover, focus, pressed" },
+      "state": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Hover, focus, pressed",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
       "reveal": {
+        "$type": "duration",
         "$value": "{motion.duration.base}",
-        "$description": "Menus, tooltips, accordions"
+        "$description": "Menus, tooltips, accordions",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
       },
       "move": {
+        "$type": "duration",
         "$value": "{motion.duration.slow}",
-        "$description": "Drawers, dialogs, page transitions"
+        "$description": "Drawers, dialogs, page transitions",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
       }
     },
     "easing": {
-      "$type": "cubicBezier",
-      "standard": { "$value": "{motion.curve.standard}" },
-      "enter": { "$value": "{motion.curve.enter}" },
-      "exit": { "$value": "{motion.curve.exit}" }
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": "{motion.curve.standard}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "enter": {
+        "$type": "cubicBezier",
+        "$value": "{motion.curve.enter}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "exit": {
+        "$type": "cubicBezier",
+        "$value": "{motion.curve.exit}",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
     }
   }
 }
