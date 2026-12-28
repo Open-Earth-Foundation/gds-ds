@@ -51,6 +51,141 @@
           "figma": false
         }
       }
+    },
+    "panel": {
+      "$description": "The app menu. Figma draws it on the final screens (node 1296:60172) with tier 2 variables; it is not a component there.",
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.inverse.base}",
+        "$description": "The panel, on the inverse layer.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.pane}",
+        "$description": "Corners of the panel.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "elevation": {
+        "$type": "shadow",
+        "$value": "{elevation.float}",
+        "$description": "Shadow of the panel.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{size.modal.sm}",
+        "$description": "Width of the panel, when the screen has it.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.inset.xl}",
+        "$description": "Inside the panel.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.gap.lg}",
+        "$description": "Between the head, the cards and the row home.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
+    },
+    "card": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.interactive.item-on-inverse.bg}",
+        "$description": "Card of an app.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.interactive.item-on-inverse.bg-hover}",
+        "$description": "Card under the pointer. Figma draws no hover.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "bg-active": {
+        "$type": "color",
+        "$value": "{color.interactive.item-on-inverse.bg-active}",
+        "$description": "Card pressed. Figma draws no pressed state.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "bg-current": {
+        "$type": "color",
+        "$value": "{color.interactive.item-on-inverse.bg-selected}",
+        "$description": "Card of the app you are in.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line.border.on-inverse-subtle}",
+        "$description": "Outline of a card.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "border-current": {
+        "$type": "color",
+        "$value": "{color.line.border.on-inverse}",
+        "$description": "Outline of the card of the app you are in.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.container}",
+        "$description": "Corners of a card.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
+        }
+      }
     }
   }
 }

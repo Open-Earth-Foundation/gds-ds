@@ -7,12 +7,20 @@ import styles from './AppShell.module.css';
  * The shell owns the ground and the places; the application passes what goes in them.
  *
  * Anatomy: root > top(TopBar, Steps?) + side-nav?(nav-group*, nav-item*) + main (the pane) + Footer?
- * Props as data attributes: data-joins on main. State: data-current on the current nav item.
+ * Props as data attributes: data-sheen on the root, data-joins on main. State: data-current on the current nav item.
  */
 
-type RootProps = Omit<ComponentProps<'div'>, 'className'> & { className?: string };
-const Root = ({ className, ...rest }: RootProps) => (
-  <div className={join(styles.root, className)} {...rest} />
+type RootProps = Omit<ComponentProps<'div'>, 'className'> & {
+  className?: string;
+  /**
+   * The soft light of the final screens over the tool ground. White text in the light corner drops
+   * below 4.5:1 on every tool but Report, so it is off unless asked for.
+   * @default false
+   */
+  sheen?: boolean;
+};
+const Root = ({ className, sheen = false, ...rest }: RootProps) => (
+  <div className={join(styles.root, className)} data-sheen={sheen || undefined} {...rest} />
 );
 
 type TopProps = Omit<ComponentProps<'div'>, 'className'> & { className?: string };

@@ -83,6 +83,7 @@ The values are the Figma file's. A value is never adjusted in code: when somethi
 
 - The neutral scale runs from `color.neutral.0` (white) to `color.neutral.11` (black). Ten hues have 11 steps, 1 the lightest and 11 the darkest: `navy`, `blue`, `green`, `lime`, `yellow`, `red`, `purple`, `orange`, `pink`, `azure`.
 - `color.alpha.<hue>-<step>.<percent>` is a ramp step at that opacity: `color.alpha.neutral-1.16` is neutral 1 at 16%.
+- The light over the tool ground is `color.surface.ground-sheen.light` and `.dark`. Figma draws it as a layer with no variable, so the two are gds-only and carry its values. `AppShell` paints them when it has `sheen`; a page frame of your own takes the gradient from there.
 - A shadow is held the way Figma holds it: one number or colour per variable (`shadow.1.offset-y`, `shadow.1.blur`, `shadow.1.spread`, `shadow.1.color`). Tier 2 `elevation.*` joins them into the shadow a component uses.
 
 Contrast is checked where colours meet: on the pairs of roles a component puts together, and for the tool roles on every tool. Body text on its surface, the label on a filled control, a status `fg` on its `bg`: 4.5:1. Large text, icons, the focus ring and the edge or fill that makes a control recognisable: 3:1. The list is `PAIRS` and `TOOL_PAIRS` in `tools/check.py`; a new role that carries text or an edge is added to it in the same pull request.

@@ -207,7 +207,7 @@ A component never needs a text from GDS to work, but a few carry an English defa
 | `ConvertUnitDialog`                       | "Convert to …", "Value", "Unit", "Use …", "Cancel", the footnote | `title`, `valueLabel`, `unitLabel`, `useLabel`, `cancelLabel`, `footnote` |
 | `TopBar`                                  | "part of Digital Service", "Service" (name of the links)         | `tagline`, `navLabel`                                                     |
 | `TopBar`, `CompactHeader`, `ToolSwitcher` | The names of the seven tools                                     | `toolName`; `label` on a `ToolSwitcher` item                              |
-| `ToolSwitcher`                            | "Switch tool"                                                    | `aria-label`                                                              |
+| `ToolSwitcher`                            | "Switch tool", "Your apps", "Close"                              | `aria-label`, `heading`, `closeLabel`                                     |
 | `CompactHeader`, `Footer`                 | "Steps", "Footer" (names of the navigation)                      | `navLabel`                                                                |
 | `AppShell.SideNav`, `AppShell.Breadcrumb` | "Main", "Breadcrumb"                                             | `aria-label`                                                              |
 | `Logo`                                    | "GCoM Digital Service"                                           | `label`                                                                   |

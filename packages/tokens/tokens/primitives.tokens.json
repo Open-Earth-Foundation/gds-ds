@@ -652,6 +652,16 @@
           "$value": "#ffffff33",
           "$description": "Neutral 0 (white) at 18% · selected item on a tool ground"
         },
+        "28": {
+          "$type": "color",
+          "$value": "#ffffff47",
+          "$description": "White at 28%. The light end of the ground sheen: the Figma layer \"Ground sheen\" has the value and no variable.",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
         "40": {
           "$type": "color",
           "$value": "#ffffff66",
@@ -674,6 +684,19 @@
           "$type": "color",
           "$value": "#1b1b1b4d",
           "$description": "Neutral 10 (Black 1) at 30% · scrim behind dialogs and overlays"
+        }
+      }
+    },
+    "sheen": {
+      "$description": "gds-only. A colour of the ground sheen that is not on a ramp, as the shadow colours are not.",
+      "dark": {
+        "$type": "color",
+        "$value": "#00003340",
+        "$description": "Blue-black (#000033) at 25%. The dark end of the ground sheen: the Figma layer \"Ground sheen\" has the value and no variable.",
+        "$extensions": {
+          "gds": {
+            "figma": false
+          }
         }
       }
     }

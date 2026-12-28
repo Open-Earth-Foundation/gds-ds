@@ -239,6 +239,7 @@ TOOL_PAIRS = [
     ("content.on-tool.primary", "surface.tool.base", 4.5, None),
     ("content.on-tool-accent.primary", "surface.tool.accent", 4.5, None),
     ("content.on-tool.primary", "surface.on-tool.selected", 4.5, TOOL),
+    ("content.on-tool.primary", "surface.ground-sheen.light", 4.5, TOOL),  # the corner where the sheen is lightest
     ("data.accent", "surface.default.base", 3.0, None),
     ("data.accent", "surface.inverse.base", 3.0, None),
     ("interactive.highlight.bg", "surface.tool.base", 3.0, None),  # the yellow action and signal on the tool ground
@@ -260,9 +261,11 @@ AS_DELIVERED = [
 # For every tool: white text on the 20% white fill of the selected tab and tool. Six of the seven grounds are too
 # light for it at 4.5; Report (navy 7) passes. And the off-white text of the inverse layer on the tool ground
 # itself, where Figma places the inverse Button and Tag: white (content.on-tool.primary) passes there, off-white
-# does not on every ground.
+# does not on every ground. The ground sheen lightens the start corner by 28%, where the city's name stands: white
+# text passes there on Report only, and gains contrast along the diagonal.
 AS_DELIVERED_TOOL = [
     ("content.on-tool.primary", "surface.on-tool.selected"),
+    ("content.on-tool.primary", "surface.ground-sheen.light"),
     ("content.on-inverse.primary", "surface.tool.base"),
 ]
 WATCH = [

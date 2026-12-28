@@ -168,6 +168,7 @@ Nothing below was fixed by changing a Figma value. Each line says what the file 
 16. **Off-white on the Digital Service ground.** The inverse Button, Tag and Link use `content/on-inverse/primary` (`#f7f5f2`). On the Digital Service ground that is 4.17:1; white (`content/on-tool/primary`) is 4.53:1. The other six grounds pass.
 17. **Secondary text on the tinted fills of the inverse layer** is 4.25:1: the meta line of a subtle Banner (`surface/on-inverse/subtle`) and of a selected card (`interactive/item-on-inverse/bg-selected`). On the plain inverse surfaces it passes.
 18. **Small text below 4.5:1 as drawn:** the tagline of the top bar (10px at 72% opacity, 2.9:1 to 3.9:1 depending on the tool) and the year without a report (`interactive/disabled/fg` on white, 2.5:1).
+19. **The ground sheen lightens the corner where the city's name and the first step stand.** White text there is 3.0:1 to 3.5:1 on six of the seven grounds; Report has 5.2:1. The contrast grows along the diagonal and passes before the middle of the page.
 
 The measured values are in [figma-parity-tokens.md, section 5](./figma-parity-tokens.md#5-contrast-and-colour-vision-as-delivered).
 
@@ -232,8 +233,9 @@ The measured values are in [figma-parity-tokens.md, section 5](./figma-parity-to
 
 **Tool switcher, Page header, Footer**
 
-- Tool switcher: the Open variant draws no list, and the tool list is not drawn anywhere. Code uses the Figma Menu with a Tool icon in each row. The description names `tool-switcher/*` tokens the file does not have. No hover, focus or disabled.
+- Tool switcher: the panel it opens is drawn on the final screens ("Z2 · App menu", 1296:60172) and is not a component. Code: `ToolSwitcher` with `view="panel"`; without it the pill opens the list published in 1.0.0. The frame shows it in the middle of the page; the prototype opens it at the top right, and code follows the prototype. The description names `tool-switcher/*` tokens the file does not have. No hover, focus or disabled.
 - Tool switcher: the row draws a 16 icon where the smallest Tool icon is 28.
+- App menu: the outline of the current card is 2 and of the others 1, so its symbol sits 1 lower and to the right.
 - Page header: the description says 56px between the context row and the title; the drawing has a 24 gap after a 44 row. The description says the breadcrumb is in Body; the drawing uses Label S. Code follows the drawing.
 - Page header: nothing narrower than 1248 is drawn, and the 128px title has no smaller step.
 - Footer: no fill is bound to a variable. The Brand text property conflicts with the logo being a fixed lockup. No hover or focus for its links, no narrow layout.
@@ -308,7 +310,7 @@ The measured values are in [figma-parity-tokens.md, section 5](./figma-parity-to
 - Public is drawn for the Digital Service bar only. No account menu, no hover or focus, nothing narrower than the desktop width.
 - Compact header: the round 40 tool switcher is not a variant of Tool switcher. Code: `<ToolSwitcher compact>`.
 - Compact header: a segment has no status or progress, so what Steps shows is lost once the page is scrolled.
-- The pages have a "Ground sheen" layer with no token. Code paints a flat tool ground.
+- The pages have a "Ground sheen" layer with no variable. Code paints it when `AppShell.Root` has `sheen`, from two gds-only tokens, `color.surface.ground-sheen.light` and `.dark`. It lightens the start corner by 28%, where the city's name and the first step stand: white text there is 3.0:1 to 3.5:1 on six of the seven grounds (Report 5.2:1).
 
 **Dialog · Convert unit**
 

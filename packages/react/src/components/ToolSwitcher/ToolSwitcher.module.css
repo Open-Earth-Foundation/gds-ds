@@ -145,3 +145,228 @@
   width: var(--gds-menu-item-icon-size);
   height: var(--gds-menu-item-icon-size);
 }
+
+/* Not in Figma, which draws one width. In a TopBar on a phone the pill is the round button with the icon: the
+   city's name needs the room, and the button keeps the tool in its name. */
+@media (max-width: 48rem) {
+  :global(.gds-top-bar) .root {
+    justify-content: center;
+    width: var(--gds-size-control-lg);
+    padding: 0;
+  }
+  :global(.gds-top-bar) .label,
+  :global(.gds-top-bar) .chevron {
+    display: none;
+  }
+}
+
+/* view="panel" */
+
+/* The scrim of Dialog: the overlay colour with the page blurred behind it. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--gds-z-overlay);
+  background: var(--gds-dialog-scrim);
+  -webkit-backdrop-filter: blur(var(--gds-dialog-scrim-blur));
+  backdrop-filter: blur(var(--gds-dialog-scrim-blur));
+  transition: opacity var(--gds-dialog-duration) var(--gds-motion-easing-enter);
+}
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+.backdrop[data-ending-style] {
+  transition-timing-function: var(--gds-motion-easing-exit);
+}
+
+/* The panel (Figma "Z2 · App menu"): on the inverse layer, at the side of the pill, one page edge from the
+   screen. When the screen is lower than the panel, the panel scrolls. */
+.panel {
+  position: fixed;
+  top: var(--gds-space-page-edge);
+  right: var(--gds-space-page-edge);
+  z-index: var(--gds-z-overlay);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-tool-switcher-panel-gap);
+  width: min(var(--gds-tool-switcher-panel-width), calc(100% - var(--gds-space-page-edge) * 2));
+  max-height: calc(100% - var(--gds-space-page-edge) * 2);
+  padding: var(--gds-tool-switcher-panel-padding);
+  overflow-y: auto;
+  scrollbar-color: var(--gds-color-line-border-on-inverse) transparent;
+  border-radius: var(--gds-tool-switcher-panel-radius);
+  background: var(--gds-tool-switcher-panel-bg);
+  box-shadow: var(--gds-tool-switcher-panel-elevation);
+  color: var(--gds-color-content-on-inverse-primary);
+  transition: translate var(--gds-dialog-duration) var(--gds-motion-easing-enter);
+
+  --focus-ring-on-layer: var(--gds-focus-ring-color-on-inverse);
+}
+.panel[data-starting-style],
+.panel[data-ending-style] {
+  translate: calc(100% + var(--gds-space-page-edge) * 2) 0;
+}
+.panel[data-ending-style] {
+  transition-timing-function: var(--gds-motion-easing-exit);
+}
+
+.head {
+  display: flex;
+  gap: var(--gds-space-gap-md);
+  align-items: flex-start;
+}
+.heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gds-space-gap-xs);
+  min-width: 0;
+}
+.context,
+.status {
+  margin: 0;
+  font: var(--gds-type-label-s);
+  letter-spacing: var(--gds-type-label-s-letter-spacing);
+  text-transform: uppercase;
+}
+.context {
+  color: var(--gds-color-content-on-inverse-secondary);
+}
+.title {
+  margin: 0;
+  font: var(--gds-type-serif-s);
+  letter-spacing: var(--gds-type-serif-s-letter-spacing);
+  text-transform: var(--gds-type-serif-s-text-transform);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-tool-switcher-panel-gap);
+}
+/* Two columns, as Figma draws them. One column when a card would be narrower than half a small dialog. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(var(--gds-size-dialog-md) / 2)), 1fr)
+  );
+  gap: var(--gds-space-gap-lg) var(--gds-space-gap-control);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entry {
+  display: flex;
+}
+
+/* A card and the row home share the reset: each is a link or a button. */
+.card,
+.home {
+  display: flex;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.card {
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gds-space-gap-control);
+  align-items: stretch;
+  min-width: 0;
+  padding: var(--gds-space-inset-md);
+  border: var(--gds-border-width-default) solid var(--gds-tool-switcher-card-border);
+  border-radius: var(--gds-tool-switcher-card-radius);
+  background: var(--gds-tool-switcher-card-bg);
+  transition: background-color var(--gds-motion-duration-state) var(--gds-motion-easing-standard);
+}
+/* Not in Figma: hover and pressed, from the item roles of the inverse layer. */
+.card:hover {
+  background: var(--gds-tool-switcher-card-bg-hover);
+}
+.card:active {
+  background: var(--gds-tool-switcher-card-bg-active);
+}
+/* The tool you are in. The outline is thicker, so the padding gives the difference back and the symbols
+   of a column stay in line. */
+.card[data-current] {
+  padding: calc(
+    var(--gds-space-inset-md) + var(--gds-border-width-default) - var(--gds-border-width-focus)
+  );
+  border-width: var(--gds-border-width-focus);
+  border-color: var(--gds-tool-switcher-card-border-current);
+  background: var(--gds-tool-switcher-card-bg-current);
+}
+.top {
+  display: flex;
+  gap: var(--gds-space-gap-sm);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+/* The app's symbol on a square of its own ground: data-gds-tool on the tile sets the colour. */
+.tile {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--gds-size-control-md);
+  height: var(--gds-size-control-md);
+  border-radius: var(--gds-radius-control);
+  background: var(--gds-color-surface-tool-base);
+}
+.tile > :global(svg) {
+  width: calc(var(--gds-size-control-md) - var(--gds-space-inset-control));
+  height: calc(var(--gds-size-control-md) - var(--gds-space-inset-control));
+}
+.status {
+  text-align: end;
+}
+.cardLabel {
+  overflow-wrap: break-word;
+  font: var(--gds-type-body-m-strong);
+  letter-spacing: var(--gds-type-body-m-strong-letter-spacing);
+  text-transform: var(--gds-type-body-m-strong-text-transform);
+}
+.description {
+  font: var(--gds-type-body-s);
+  letter-spacing: var(--gds-type-body-s-letter-spacing);
+  text-transform: var(--gds-type-body-s-text-transform);
+  color: var(--gds-color-content-on-inverse-secondary);
+}
+
+.foot {
+  padding-top: var(--gds-tool-switcher-panel-gap);
+  border-top: var(--gds-border-width-default) solid var(--gds-color-line-divider-on-inverse);
+}
+.home {
+  gap: var(--gds-space-gap-md);
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border-radius: var(--gds-radius-control);
+}
+/* Not in Figma: the row shows its underline under the pointer, as a link of the top bar does. */
+.home:hover .cardLabel {
+  text-decoration: underline;
+  text-underline-offset: var(--gds-space-gap-xs);
+}
+.homeIcon {
+  width: var(--gds-space-gap-lg);
+  height: var(--gds-space-gap-lg);
+}
+.homeText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-gap-hairline);
+  min-width: 0;
+}
+
+@media (max-width: 48rem) {
+  .panel {
+    padding: var(--gds-space-inset-lg);
+  }
+}

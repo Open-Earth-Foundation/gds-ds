@@ -52,6 +52,17 @@ describe('AppShell', () => {
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
 
+  it('paints the sheen only when asked', () => {
+    const { rerender } = render(<AppShell.Root data-testid="shell">Page</AppShell.Root>);
+    expect(screen.getByTestId('shell')).not.toHaveAttribute('data-sheen');
+    rerender(
+      <AppShell.Root data-testid="shell" sheen>
+        Page
+      </AppShell.Root>,
+    );
+    expect(screen.getByTestId('shell')).toHaveAttribute('data-sheen');
+  });
+
   it('says which top corner of the pane the current step joins', () => {
     const { rerender } = render(<AppShell.Main joins="start">Page</AppShell.Main>);
     expect(screen.getByRole('main')).toHaveAttribute('data-joins', 'start');

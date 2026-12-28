@@ -52,6 +52,29 @@
           "$value": "{color.alpha.neutral-1.16}",
           "$description": "Light translucent fill for elements sitting on dark or coloured surfaces. Neutral 1 at 16%."
         }
+      },
+      "ground-sheen": {
+        "$description": "The soft light over the tool ground of a page: light at the top start corner, none across the middle, dark at the bottom end corner. Figma draws it on every final screen as the layer \"Ground sheen\", with no variable. The ground of the tool shows through both.",
+        "light": {
+          "$type": "color",
+          "$value": "{color.alpha.neutral-0.28}",
+          "$description": "The light end of the sheen.",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "{color.sheen.dark}",
+          "$description": "The dark end of the sheen.",
+          "$extensions": {
+            "gds": {
+              "figma": false
+            }
+          }
+        }
       }
     },
     "content": {
