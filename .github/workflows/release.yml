@@ -2,7 +2,8 @@ name: Release
 
 # Opens or updates a "Version packages" pull request from pending changesets; publishes to
 # GitHub Packages (npm.pkg.github.com, scope @open-earth-foundation) when that pull request is
-# merged. The workflow's own GITHUB_TOKEN is enough to publish; no extra secret.
+# merged, with one GitHub release for the version (v1.2.0). The workflow's own GITHUB_TOKEN is enough to publish; no
+# extra secret.
 on:
   push:
     branches: [main]
@@ -31,15 +32,18 @@ jobs:
           python-version: '3.12'
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - uses: changesets/action@v1
+      # v2 goes with @changesets/cli 3. v1 looks for the text the older CLI printed: it publishes, but never reports it,
+      # so the steps below would not run. One release for the three packages, not one each: made below, not here.
+      - uses: changesets/action@v2.2.0
         id: changesets
         with:
-          publish: pnpm release
-          version: pnpm version-packages
-          title: 'Version packages'
-          commit: 'Version packages'
+          publish-script: pnpm release
+          version-script: pnpm version-packages
+          pr-title: 'Version packages'
+          commit-message: 'Version packages'
+          create-github-releases: false
+          push-git-tags: false
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # A new version is out: tell the Prototype Lab (gcom-ds-prototype-lab), which imports it and opens its own pull
       # request. Without the secret, or if the call fails, nothing breaks here: the lab finds the version on its
@@ -58,3 +62,19 @@ jobs:
             https://api.github.com/repos/Open-Earth-Foundation/gcom-ds-prototype-lab/dispatches \
             -d '{"event_type":"gds-release"}' \
             || echo "::warning::Could not tell the Prototype Lab; it picks this version up on its daily check."
+      # The version on main is published (no changeset is waiting): make sure its GitHub release exists, with the token
+      # outputs attached. Does nothing if it is there, so running the job again after a failure is safe.
+      - name: GitHub release
+        if: steps.changesets.outputs.has-changesets == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node tools/release-notes.mjs --version)
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$version" --silent 2>/dev/null; then
+            echo "v$version already has its release."
+            exit 0
+          fi
+          node tools/release-notes.mjs > "$RUNNER_TEMP/notes.md"
+          (cd packages/tokens && zip -qr "$RUNNER_TEMP/gds-tokens-dist-$version.zip" dist)
+          gh release create "v$version" "$RUNNER_TEMP/gds-tokens-dist-$version.zip" \
+            --target "$GITHUB_SHA" --title "v$version" --latest --notes-file "$RUNNER_TEMP/notes.md"
