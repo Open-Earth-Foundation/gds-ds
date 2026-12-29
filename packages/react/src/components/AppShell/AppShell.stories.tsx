@@ -50,14 +50,16 @@ const figures = (
 function Page({
   tool,
   current = 0,
+  sheen,
   children,
 }: {
   tool: Tool;
   current?: number;
+  sheen?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <AppShell.Root data-gds-tool={tool}>
+    <AppShell.Root data-gds-tool={tool} sheen={sheen}>
       <AppShell.Top>
         <TopBar
           tool={tool}
@@ -119,6 +121,9 @@ export const CurrentInTheMiddle: Story = { render: () => <Page tool="report" cur
 export const CurrentAtTheEnd: Story = {
   render: () => <Page tool="monitor" current={steps.length - 1} />,
 };
+
+/** `sheen`: the soft light of the final screens over the tool ground. Off by default: white text in the light corner is below 4.5:1 on most tools. */
+export const WithSheen: Story = { render: () => <Page tool="report" sheen /> };
 
 /** The shell follows the tool of `data-gds-tool`. One page per tool. */
 export const AcrossTools: Story = {

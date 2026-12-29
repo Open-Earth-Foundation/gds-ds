@@ -179,8 +179,8 @@ a.account:hover .accountName {
 }
 
 /* On a phone the bar has room for the symbols only: the lines beside the city leave the screen and
-   stay for assistive technology, the tool switcher cuts its name, and the links move to a second
-   line when they do not fit. */
+   stay for assistive technology, the tool switcher is its round button, so the city's name can be
+   read, and the links move to a second line when they do not fit. */
 @media (max-width: 48rem) {
   .root {
     flex-wrap: wrap;

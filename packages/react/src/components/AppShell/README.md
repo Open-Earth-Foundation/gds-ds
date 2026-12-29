@@ -55,7 +55,7 @@ Give the root the height of the page (`min-height: 100vh` on it or `height: 100%
 
 | Part                  | Element  | Props                                                                                                    |
 | --------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| `AppShell.Root`       | `div`    | Any `div` prop. Set `data-gds-tool` here                                                                 |
+| `AppShell.Root`       | `div`    | Any `div` prop. Set `data-gds-tool` here. `sheen`: boolean, the soft light of the final screens          |
 | `AppShell.Top`        | `div`    | `children`: `TopBar`, then `Steps`                                                                       |
 | `AppShell.Main`       | `main`   | `joins`: `start` `end`. The top corner the current step sits over, when it is the first or the last step |
 | `AppShell.SideNav`    | `nav`    | Any `nav` prop. Named "Main"; pass `aria-label` for another name                                         |
@@ -114,7 +114,7 @@ The `nav.*` aliases were published in 0.1.2 and keep their names. Since 1.0 they
 
 What differs from those pages:
 
-- The ground is flat `color.surface.tool.base`. The pages have a soft sheen over it (a layer called "Ground sheen") that has no token.
+- The ground is flat `color.surface.tool.base`. `sheen` on `AppShell.Root` adds the soft light of the pages (the layer "Ground sheen"): light at the top start corner, dark at the bottom end corner. It is off by default because white text in the light corner is 3.0:1 to 3.5:1 on every tool but Report. Figma has no variable for it; the two ends are the gds-only `color.surface.ground-sheen.light` and `.dark`.
 - 1508's pages have no sidebar. `AppShell.SideNav`, `NavGroup` and `NavItem` are kept from 0.1 and sit on the tool ground beside the pane.
 - With no steps, the pane sits `space.inset.lg` under the top bar. The tool pages always have steps.
 - Under 48rem the pane's padding is `space.inset.lg` and the side navigation is hidden. Figma draws 1440 only.

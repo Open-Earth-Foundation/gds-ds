@@ -13,6 +13,16 @@
   background: var(--gds-nav-bg);
   color: var(--gds-color-content-on-tool-primary);
 }
+/* The Figma layer "Ground sheen": it spans the page, corner to corner, and the stops are where Figma's
+   gradient starts, clears and ends along that diagonal. */
+.root[data-sheen] {
+  background-image: linear-gradient(
+    to bottom right,
+    var(--gds-color-surface-ground-sheen-light) 7.14%,
+    transparent 42.86%,
+    var(--gds-color-surface-ground-sheen-dark) 78.57%
+  );
+}
 /* Not in Figma: with a side navigation the pane sits beside it. */
 .root:has(> .sideNav) {
   display: grid;
