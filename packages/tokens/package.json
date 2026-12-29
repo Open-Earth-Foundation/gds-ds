@@ -1,6 +1,6 @@
 {
   "name": "@open-earth-foundation/gds-tokens",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "GDS design tokens: W3C DTCG source files and the generated CSS variables, TypeScript constants, Figma variables, Highcharts theme and the brand font files.",
   "license": "MIT",
   "author": "Carlos Graffi <carlos.graffi@gmail.com>",

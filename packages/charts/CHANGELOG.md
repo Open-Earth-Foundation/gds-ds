@@ -1,5 +1,13 @@
 # @open-earth-foundation/gds-charts
 
+## 1.1.0
+
+### Patch Changes
+
+- Updated dependencies [3a1f081]
+  - @open-earth-foundation/gds-react@1.1.0
+  - @open-earth-foundation/gds-tokens@1.1.0
+
 ## 1.0.0
 
 ### Major Changes
