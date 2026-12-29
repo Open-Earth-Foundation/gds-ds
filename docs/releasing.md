@@ -17,7 +17,7 @@ Nobody creates a release by hand. Versions come out of the work through [changes
 
 3. **Merge the pull request.** Nothing is versioned yet.
 4. **The release workflow opens a pull request named "Version packages"** and keeps it updated as more changesets land: version bumps for the three packages together (they are linked and always share a number), changelog entries, changeset files removed.
-5. **Merging "Version packages" is the release.** The workflow tags the commit (`v0.2.0`), publishes the packages once a registry and token are configured, and the tag can carry a GitHub release with the generated outputs attached for designers: `variables.css`, `fonts.css`, `figma.variables.json`, `highcharts.ts`.
+5. **Merging "Version packages" is the release.** The workflow publishes the packages, then creates one GitHub release for the version (`v1.2.0`): the tag, notes taken from the changelogs (`tools/release-notes.mjs`) and a zip of the generated outputs for designers: `variables.css`, `fonts.css` with the font files, `figma.variables.json`, `highcharts.ts`, `tokens.ts`. If the job fails halfway, run it again: it publishes and creates only what is missing.
 
 ## Planned versions
 
